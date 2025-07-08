@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/tooltip"
 import { MailCompose } from "./mail-compose"
 import { UserNav } from "./user-nav"
+import type { Account } from "@/lib/types"
 
 interface NavProps {
   isCollapsed: boolean
@@ -21,23 +22,29 @@ interface NavProps {
     icon: LucideIcon
     variant: "default" | "ghost"
   }[]
+  account?: Account
+  showHeader?: boolean
 }
 
-export function MailNav({ links, isCollapsed }: NavProps) {
+export function MailNav({ links, isCollapsed, account, showHeader = true }: NavProps) {
   return (
     <div
       data-collapsed={isCollapsed}
-      className="group flex flex-col gap-4 py-2 data-[collapsed=true]:py-2 h-full bg-background"
+      className="group flex flex-col gap-4 py-2 data-[collapsed=true]:py-2 bg-background"
     >
-      <div className="flex items-center justify-between px-2">
-         {!isCollapsed && <h1 className="text-xl font-bold">neup mail</h1>}
-         <div className={cn(isCollapsed && "w-full flex justify-center")}>
-            <UserNav isCollapsed={isCollapsed} />
-         </div>
-      </div>
-      <div className="px-2">
-        <MailCompose isCollapsed={isCollapsed} />
-      </div>
+      {showHeader && (
+        <>
+          <div className="flex items-center justify-between px-2">
+            {!isCollapsed && <h1 className="text-xl font-bold">neup mail</h1>}
+            <div className={cn(isCollapsed && "w-full flex justify-center")}>
+                <UserNav isCollapsed={isCollapsed} account={account} />
+            </div>
+          </div>
+          <div className="px-2">
+            <MailCompose isCollapsed={isCollapsed} />
+          </div>
+        </>
+      )}
       <nav className="grid gap-1 px-2 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
         {links.map((link, index) =>
           isCollapsed ? (

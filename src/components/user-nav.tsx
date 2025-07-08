@@ -17,28 +17,37 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
+import type { Account } from "@/lib/types"
 
 interface UserNavProps {
   isCollapsed: boolean
+  account?: Account
 }
 
-export function UserNav({ isCollapsed }: UserNavProps) {
+export function UserNav({ isCollapsed, account }: UserNavProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className={cn("relative h-8 w-8 rounded-full", isCollapsed && "h-9 w-9")}>
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40" alt="@shadcn" />
-            <AvatarFallback>NM</AvatarFallback>
+            <AvatarImage alt={account?.name} />
+            <AvatarFallback>
+              {account?.name
+                ? account.name
+                    .split(" ")
+                    .map((chunk) => chunk[0])
+                    .join("")
+                : "NM"}
+            </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">neup mail</p>
+            <p className="text-sm font-medium leading-none">{account?.name || "neup mail"}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              user@example.com
+              {account?.email || "user@example.com"}
             </p>
           </div>
         </DropdownMenuLabel>

@@ -14,7 +14,6 @@ import {
   Trash2,
   Users2,
 } from "lucide-react"
-import Cookies from "js-cookie"
 
 import { cn } from "@/lib/utils"
 import { Account, Mail as MailType } from "@/lib/types"
@@ -49,6 +48,13 @@ export function Mail({
 }: MailProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
   const [mail] = useMail()
+
+  const unreadCount = React.useMemo(() => mails.filter((item) => !item.read).length, [mails])
+  const socialCount = React.useMemo(() => mails.filter((m) => m.labels.includes("social")).length, [mails])
+  const updatesCount = React.useMemo(() => mails.filter((m) => m.labels.includes("updates")).length, [mails])
+  const forumsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("forums")).length, [mails])
+  const shoppingCount = React.useMemo(() => mails.filter((m) => m.labels.includes("shopping")).length, [mails])
+  const promotionsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("promotions")).length, [mails])
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -86,16 +92,17 @@ export function Mail({
         >
           <MailNav
             isCollapsed={isCollapsed}
+            account={accounts.length > 0 ? accounts[0] : undefined}
             links={[
               {
                 title: "Inbox",
-                label: "128",
+                label: mails.length.toString(),
                 icon: Inbox,
                 variant: "default",
               },
               {
                 title: "Drafts",
-                label: "9",
+                label: "",
                 icon: File,
                 variant: "ghost",
               },
@@ -107,7 +114,7 @@ export function Mail({
               },
               {
                 title: "Junk",
-                label: "23",
+                label: "",
                 icon: ArchiveX,
                 variant: "ghost",
               },
@@ -128,34 +135,35 @@ export function Mail({
           <Separator />
           <MailNav
             isCollapsed={isCollapsed}
+            showHeader={false}
             links={[
               {
                 title: "Social",
-                label: "972",
+                label: socialCount ? socialCount.toString() : "",
                 icon: Users2,
                 variant: "ghost",
               },
               {
                 title: "Updates",
-                label: "342",
+                label: updatesCount ? updatesCount.toString() : "",
                 icon: AlertCircle,
                 variant: "ghost",
               },
               {
                 title: "Forums",
-                label: "128",
+                label: forumsCount ? forumsCount.toString() : "",
                 icon: MessagesSquare,
                 variant: "ghost",
               },
               {
                 title: "Shopping",
-                label: "8",
+                label: shoppingCount ? shoppingCount.toString() : "",
                 icon: ShoppingCart,
                 variant: "ghost",
               },
               {
                 title: "Promotions",
-                label: "21",
+                label: promotionsCount ? promotionsCount.toString() : "",
                 icon: Archive,
                 variant: "ghost",
               },
@@ -178,7 +186,7 @@ export function Mail({
                   value="unread"
                   className="text-zinc-600 dark:text-zinc-200"
                 >
-                  Unread
+                  Unread {unreadCount > 0 && `(${unreadCount})`}
                 </TabsTrigger>
               </TabsList>
             </div>

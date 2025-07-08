@@ -1,7 +1,7 @@
 'use server';
 
 import { z } from 'zod';
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 import { addMail } from '@/services/mail';
 
 const sendEmailSchema = z.object({
@@ -11,19 +11,29 @@ const sendEmailSchema = z.object({
 });
 
 export async function sendEmail(input: z.infer<typeof sendEmailSchema>) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  const fromEmail = process.env.FROM_EMAIL;
+  const fromEmail = process.env.SMTP_FROM_EMAIL;
 
   if (!fromEmail) {
-    return { success: false, error: "FROM_EMAIL environment variable is not set." };
+    return { success: false, error: "SMTP_FROM_EMAIL environment variable is not set." };
   }
+  
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: parseInt(process.env.SMTP_PORT || '587', 10),
+    secure: (process.env.SMTP_PORT || '587') === '465', // true for 465, false for other ports
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASSWORD,
+    },
+  });
 
   try {
-    await resend.emails.send({
+    await transporter.sendMail({
       from: fromEmail,
       to: input.to,
       subject: input.subject,
       html: input.body.replace(/\n/g, '<br>'),
+      text: input.body,
     });
 
     await addMail({

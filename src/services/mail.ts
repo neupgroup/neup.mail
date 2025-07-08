@@ -1,4 +1,4 @@
-import { collection, getDocs, Timestamp } from 'firebase/firestore';
+import { collection, getDocs, addDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Account, Mail } from '@/lib/types';
 
@@ -35,3 +35,17 @@ export async function getMails(): Promise<Mail[]> {
     return [];
   }
 }
+
+export async function addMail(mail: Omit<Mail, 'id' | 'date' | 'read'>): Promise<void> {
+    try {
+      const mailsCollection = collection(db, 'mails');
+      await addDoc(mailsCollection, {
+        ...mail,
+        date: serverTimestamp(),
+        read: false,
+      });
+    } catch (error) {
+      console.error("Error adding mail: ", error);
+      throw new Error("Could not save email to database.");
+    }
+  }

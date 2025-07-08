@@ -1,5 +1,10 @@
 "use client"
 import * as React from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { FilePlus2 } from "lucide-react"
+
 import {
   Dialog,
   DialogContent,
@@ -9,19 +14,64 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { FilePlus2 } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
+import { sendEmail } from "@/app/actions"
 
 interface MailComposeProps {
   isCollapsed: boolean
 }
 
+const formSchema = z.object({
+  to: z.string().email({ message: "Invalid email address." }),
+  subject: z.string().min(1, { message: "Subject is required." }),
+  body: z.string().min(1, { message: "Email body cannot be empty." }),
+})
+
 export function MailCompose({ isCollapsed }: MailComposeProps) {
   const [open, setOpen] = React.useState(false)
+  const { toast } = useToast()
+  
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      to: "",
+      subject: "",
+      body: "",
+    },
+  })
+
+  const { isSubmitting } = form.formState
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const result = await sendEmail(values)
+
+    if (result.success) {
+      toast({
+        title: "Email Sent!",
+        description: "Your email has been sent successfully.",
+      })
+      setOpen(false)
+      form.reset()
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Failed to Send Email",
+        description: result.error || "An unknown error occurred.",
+      })
+    }
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -47,30 +97,61 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>New Message</DialogTitle>
-          <DialogDescription>
-            Compose a new email to send to your contacts.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="to" className="text-right">
-              To
-            </Label>
-            <Input id="to" placeholder="recipient@example.com" className="col-span-3" />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="subject" className="text-right">
-              Subject
-            </Label>
-            <Input id="subject" placeholder="Subject" className="col-span-3" />
-          </div>
-          <Textarea rows={15} placeholder="Your message..." />
-        </div>
-        <DialogFooter>
-          <Button type="submit" onClick={() => setOpen(false)}>Send</Button>
-        </DialogFooter>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <DialogHeader>
+              <DialogTitle>New Message</DialogTitle>
+              <DialogDescription>
+                Compose a new email to send to your contacts.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <FormField
+                control={form.control}
+                name="to"
+                render={({ field }) => (
+                  <FormItem className="grid grid-cols-4 items-center gap-4">
+                    <FormLabel className="text-right">To</FormLabel>
+                    <FormControl>
+                      <Input placeholder="recipient@example.com" className="col-span-3" {...field} />
+                    </FormControl>
+                    <FormMessage className="col-span-4 text-right" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="subject"
+                render={({ field }) => (
+                  <FormItem className="grid grid-cols-4 items-center gap-4">
+                    <FormLabel className="text-right">Subject</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Subject" className="col-span-3" {...field} />
+                    </FormControl>
+                    <FormMessage className="col-span-4 text-right" />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="body"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Textarea rows={15} placeholder="Your message..." {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <DialogFooter>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Sending..." : "Send"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Neu Pöst',
+  title: 'neup mail',
   description: 'A modern email client application.',
 };
 

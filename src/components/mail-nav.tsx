@@ -30,7 +30,7 @@ export function MailNav({ links, isCollapsed }: NavProps) {
       className="group flex flex-col gap-4 py-2 data-[collapsed=true]:py-2 h-full bg-background"
     >
       <div className="flex items-center justify-between px-2">
-         {!isCollapsed && <h1 className="text-xl font-bold">Neu Pöst</h1>}
+         {!isCollapsed && <h1 className="text-xl font-bold">neup mail</h1>}
          <div className={cn(isCollapsed && "w-full flex justify-center")}>
             <UserNav isCollapsed={isCollapsed} />
          </div>

@@ -29,14 +29,14 @@ export function UserNav({ isCollapsed }: UserNavProps) {
         <Button variant="ghost" className={cn("relative h-8 w-8 rounded-full", isCollapsed && "h-9 w-9")}>
           <Avatar className="h-8 w-8">
             <AvatarImage src="https://placehold.co/40x40" alt="@shadcn" />
-            <AvatarFallback>NP</AvatarFallback>
+            <AvatarFallback>NM</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Neu Pöst</p>
+            <p className="text-sm font-medium leading-none">neup mail</p>
             <p className="text-xs leading-none text-muted-foreground">
               user@example.com
             </p>

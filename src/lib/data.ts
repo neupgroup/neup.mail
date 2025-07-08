@@ -2,8 +2,8 @@ import { Account, Mail } from "./types"
 
 export const accounts: Account[] = [
   {
-    email: "user@example.com",
-    name: "William Smith",
+    email: "neupkishor@neupgroup.com",
+    name: "Neup Kishor",
     icon: "/avatars/01.png",
   },
   {
@@ -21,14 +21,14 @@ export const accounts: Account[] = [
 export const mails: Mail[] = [
   {
     id: "6c84fb90-12c4-11e1-840d-7b25c5ee775a",
-    name: "William Smith",
-    email: "william.smith@example.com",
+    name: "Neup Kishor",
+    email: "neupkishor@neupgroup.com",
     subject: "Meeting Tomorrow",
     text: "Hi team, let's meet tomorrow at 10am to discuss the new project. Please come prepared.",
     date: "2023-10-22T09:00:00",
     read: true,
     labels: ["meeting", "work"],
-    body: "Hi team,\n\nJust a reminder that we have a meeting scheduled for tomorrow at 10 AM to discuss the new project. Please ensure you have reviewed the project brief and come prepared with your ideas and questions.\n\nLooking forward to a productive session.\n\nBest,\nWilliam",
+    body: "Hi team,\n\nJust a reminder that we have a meeting scheduled for tomorrow at 10 AM to discuss the new project. Please ensure you have reviewed the project brief and come prepared with your ideas and questions.\n\nLooking forward to a productive session.\n\nBest,\nNeup Kishor",
   },
   {
     id: "110e8400-e29b-11d4-a716-446655440000",

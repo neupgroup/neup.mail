@@ -1,8 +1,18 @@
 import { collection, getDocs, addDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Account, Mail } from '@/lib/types';
+import { accounts as mockAccounts, mails as mockMails } from '@/lib/data';
+
+// A check to see if the Firebase project ID is available in the environment variables.
+const isFirestoreConfigured = !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
 
 export async function getAccounts(): Promise<Account[]> {
+  // If Firebase is not configured, return mock data to allow the app to run.
+  if (!isFirestoreConfigured) {
+    console.log("Firebase not configured. Using mock accounts.");
+    return mockAccounts;
+  }
+
   try {
     const accountsCollection = collection(db, 'accounts');
     const accountSnapshot = await getDocs(accountsCollection);
@@ -17,6 +27,12 @@ export async function getAccounts(): Promise<Account[]> {
 }
 
 export async function getMails(): Promise<Mail[]> {
+  // If Firebase is not configured, return mock data.
+  if (!isFirestoreConfigured) {
+    console.log("Firebase not configured. Using mock mail data.");
+    return mockMails;
+  }
+
   try {
     const mailsCollection = collection(db, 'mails');
     const mailSnapshot = await getDocs(mailsCollection);
@@ -37,6 +53,11 @@ export async function getMails(): Promise<Mail[]> {
 }
 
 export async function addMail(mail: Omit<Mail, 'id' | 'date' | 'read'>): Promise<void> {
+    // If Firebase is not configured, log and do not attempt to add the document.
+    if (!isFirestoreConfigured) {
+      console.log("Firebase not configured. Skipping addMail.");
+      return;
+    }
     try {
       const mailsCollection = collection(db, 'mails');
       await addDoc(mailsCollection, {
@@ -48,4 +69,4 @@ export async function addMail(mail: Omit<Mail, 'id' | 'date' | 'read'>): Promise
       console.error("Error adding mail: ", error);
       throw new Error("Could not save email to database.");
     }
-  }
+}

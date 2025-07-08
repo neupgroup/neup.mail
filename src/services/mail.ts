@@ -7,7 +7,11 @@ import { simpleParser } from 'mailparser';
 
 // A check to see if services are configured.
 const isFirestoreConfigured = !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-const isImapConfigured = !!process.env.IMAP_HOST && !!process.env.IMAP_USER && !!process.env.IMAP_PASSWORD;
+// Check if IMAP is configured and not using placeholder values.
+const isImapConfigured = !!process.env.IMAP_HOST &&
+                         process.env.IMAP_HOST !== 'your-imap-server.com' &&
+                         !!process.env.IMAP_USER &&
+                         !!process.env.IMAP_PASSWORD;
 
 async function fetchMailsFromImap(): Promise<Mail[]> {
   console.log("Attempting to fetch emails from IMAP server...");

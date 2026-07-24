@@ -18,6 +18,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  * 
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
+/**
+ * Model Mailbox
+ * 
+ */
+export type Mailbox = $Result.DefaultSelection<Prisma.$MailboxPayload>
+/**
+ * Model MailBody
+ * 
+ */
+export type MailBody = $Result.DefaultSelection<Prisma.$MailBodyPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -151,6 +161,26 @@ export class PrismaClient<
     * ```
     */
   get account(): Prisma.AccountDelegate<ExtArgs>;
+
+  /**
+   * `prisma.mailbox`: Exposes CRUD operations for the **Mailbox** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Mailboxes
+    * const mailboxes = await prisma.mailbox.findMany()
+    * ```
+    */
+  get mailbox(): Prisma.MailboxDelegate<ExtArgs>;
+
+  /**
+   * `prisma.mailBody`: Exposes CRUD operations for the **MailBody** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MailBodies
+    * const mailBodies = await prisma.mailBody.findMany()
+    * ```
+    */
+  get mailBody(): Prisma.MailBodyDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -592,7 +622,9 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    Account: 'Account'
+    Account: 'Account',
+    Mailbox: 'Mailbox',
+    MailBody: 'MailBody'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -608,7 +640,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "account"
+      modelProps: "account" | "mailbox" | "mailBody"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -679,6 +711,146 @@ export namespace Prisma {
           count: {
             args: Prisma.AccountCountArgs<ExtArgs>
             result: $Utils.Optional<AccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      Mailbox: {
+        payload: Prisma.$MailboxPayload<ExtArgs>
+        fields: Prisma.MailboxFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MailboxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MailboxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          findFirst: {
+            args: Prisma.MailboxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MailboxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          findMany: {
+            args: Prisma.MailboxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>[]
+          }
+          create: {
+            args: Prisma.MailboxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          createMany: {
+            args: Prisma.MailboxCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MailboxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>[]
+          }
+          delete: {
+            args: Prisma.MailboxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          update: {
+            args: Prisma.MailboxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          deleteMany: {
+            args: Prisma.MailboxDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MailboxUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MailboxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
+          }
+          aggregate: {
+            args: Prisma.MailboxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMailbox>
+          }
+          groupBy: {
+            args: Prisma.MailboxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MailboxGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MailboxCountArgs<ExtArgs>
+            result: $Utils.Optional<MailboxCountAggregateOutputType> | number
+          }
+        }
+      }
+      MailBody: {
+        payload: Prisma.$MailBodyPayload<ExtArgs>
+        fields: Prisma.MailBodyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MailBodyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MailBodyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          findFirst: {
+            args: Prisma.MailBodyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MailBodyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          findMany: {
+            args: Prisma.MailBodyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>[]
+          }
+          create: {
+            args: Prisma.MailBodyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          createMany: {
+            args: Prisma.MailBodyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MailBodyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>[]
+          }
+          delete: {
+            args: Prisma.MailBodyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          update: {
+            args: Prisma.MailBodyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          deleteMany: {
+            args: Prisma.MailBodyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MailBodyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MailBodyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>
+          }
+          aggregate: {
+            args: Prisma.MailBodyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMailBody>
+          }
+          groupBy: {
+            args: Prisma.MailBodyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MailBodyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MailBodyCountArgs<ExtArgs>
+            result: $Utils.Optional<MailBodyCountAggregateOutputType> | number
           }
         }
       }
@@ -841,6 +1013,36 @@ export namespace Prisma {
    * Count Types
    */
 
+
+  /**
+   * Count Type MailboxCountOutputType
+   */
+
+  export type MailboxCountOutputType = {
+    mailBodies: number
+  }
+
+  export type MailboxCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mailBodies?: boolean | MailboxCountOutputTypeCountMailBodiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MailboxCountOutputType without action
+   */
+  export type MailboxCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailboxCountOutputType
+     */
+    select?: MailboxCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MailboxCountOutputType without action
+   */
+  export type MailboxCountOutputTypeCountMailBodiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MailBodyWhereInput
+  }
 
 
   /**
@@ -1750,6 +1952,1927 @@ export namespace Prisma {
 
 
   /**
+   * Model Mailbox
+   */
+
+  export type AggregateMailbox = {
+    _count: MailboxCountAggregateOutputType | null
+    _min: MailboxMinAggregateOutputType | null
+    _max: MailboxMaxAggregateOutputType | null
+  }
+
+  export type MailboxMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    createdOn: Date | null
+    lastChecked: Date | null
+  }
+
+  export type MailboxMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    createdOn: Date | null
+    lastChecked: Date | null
+  }
+
+  export type MailboxCountAggregateOutputType = {
+    id: number
+    email: number
+    createdOn: number
+    lastChecked: number
+    _all: number
+  }
+
+
+  export type MailboxMinAggregateInputType = {
+    id?: true
+    email?: true
+    createdOn?: true
+    lastChecked?: true
+  }
+
+  export type MailboxMaxAggregateInputType = {
+    id?: true
+    email?: true
+    createdOn?: true
+    lastChecked?: true
+  }
+
+  export type MailboxCountAggregateInputType = {
+    id?: true
+    email?: true
+    createdOn?: true
+    lastChecked?: true
+    _all?: true
+  }
+
+  export type MailboxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Mailbox to aggregate.
+     */
+    where?: MailboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Mailboxes to fetch.
+     */
+    orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MailboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Mailboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Mailboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Mailboxes
+    **/
+    _count?: true | MailboxCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MailboxMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MailboxMaxAggregateInputType
+  }
+
+  export type GetMailboxAggregateType<T extends MailboxAggregateArgs> = {
+        [P in keyof T & keyof AggregateMailbox]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMailbox[P]>
+      : GetScalarType<T[P], AggregateMailbox[P]>
+  }
+
+
+
+
+  export type MailboxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MailboxWhereInput
+    orderBy?: MailboxOrderByWithAggregationInput | MailboxOrderByWithAggregationInput[]
+    by: MailboxScalarFieldEnum[] | MailboxScalarFieldEnum
+    having?: MailboxScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MailboxCountAggregateInputType | true
+    _min?: MailboxMinAggregateInputType
+    _max?: MailboxMaxAggregateInputType
+  }
+
+  export type MailboxGroupByOutputType = {
+    id: string
+    email: string
+    createdOn: Date
+    lastChecked: Date | null
+    _count: MailboxCountAggregateOutputType | null
+    _min: MailboxMinAggregateOutputType | null
+    _max: MailboxMaxAggregateOutputType | null
+  }
+
+  type GetMailboxGroupByPayload<T extends MailboxGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MailboxGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MailboxGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MailboxGroupByOutputType[P]>
+            : GetScalarType<T[P], MailboxGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MailboxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    createdOn?: boolean
+    lastChecked?: boolean
+    mailBodies?: boolean | Mailbox$mailBodiesArgs<ExtArgs>
+    _count?: boolean | MailboxCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mailbox"]>
+
+  export type MailboxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    createdOn?: boolean
+    lastChecked?: boolean
+  }, ExtArgs["result"]["mailbox"]>
+
+  export type MailboxSelectScalar = {
+    id?: boolean
+    email?: boolean
+    createdOn?: boolean
+    lastChecked?: boolean
+  }
+
+  export type MailboxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mailBodies?: boolean | Mailbox$mailBodiesArgs<ExtArgs>
+    _count?: boolean | MailboxCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type MailboxIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $MailboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Mailbox"
+    objects: {
+      mailBodies: Prisma.$MailBodyPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      createdOn: Date
+      lastChecked: Date | null
+    }, ExtArgs["result"]["mailbox"]>
+    composites: {}
+  }
+
+  type MailboxGetPayload<S extends boolean | null | undefined | MailboxDefaultArgs> = $Result.GetResult<Prisma.$MailboxPayload, S>
+
+  type MailboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MailboxFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MailboxCountAggregateInputType | true
+    }
+
+  export interface MailboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Mailbox'], meta: { name: 'Mailbox' } }
+    /**
+     * Find zero or one Mailbox that matches the filter.
+     * @param {MailboxFindUniqueArgs} args - Arguments to find a Mailbox
+     * @example
+     * // Get one Mailbox
+     * const mailbox = await prisma.mailbox.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MailboxFindUniqueArgs>(args: SelectSubset<T, MailboxFindUniqueArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Mailbox that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MailboxFindUniqueOrThrowArgs} args - Arguments to find a Mailbox
+     * @example
+     * // Get one Mailbox
+     * const mailbox = await prisma.mailbox.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MailboxFindUniqueOrThrowArgs>(args: SelectSubset<T, MailboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Mailbox that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxFindFirstArgs} args - Arguments to find a Mailbox
+     * @example
+     * // Get one Mailbox
+     * const mailbox = await prisma.mailbox.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MailboxFindFirstArgs>(args?: SelectSubset<T, MailboxFindFirstArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Mailbox that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxFindFirstOrThrowArgs} args - Arguments to find a Mailbox
+     * @example
+     * // Get one Mailbox
+     * const mailbox = await prisma.mailbox.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MailboxFindFirstOrThrowArgs>(args?: SelectSubset<T, MailboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Mailboxes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Mailboxes
+     * const mailboxes = await prisma.mailbox.findMany()
+     * 
+     * // Get first 10 Mailboxes
+     * const mailboxes = await prisma.mailbox.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mailboxWithIdOnly = await prisma.mailbox.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MailboxFindManyArgs>(args?: SelectSubset<T, MailboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Mailbox.
+     * @param {MailboxCreateArgs} args - Arguments to create a Mailbox.
+     * @example
+     * // Create one Mailbox
+     * const Mailbox = await prisma.mailbox.create({
+     *   data: {
+     *     // ... data to create a Mailbox
+     *   }
+     * })
+     * 
+     */
+    create<T extends MailboxCreateArgs>(args: SelectSubset<T, MailboxCreateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Mailboxes.
+     * @param {MailboxCreateManyArgs} args - Arguments to create many Mailboxes.
+     * @example
+     * // Create many Mailboxes
+     * const mailbox = await prisma.mailbox.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MailboxCreateManyArgs>(args?: SelectSubset<T, MailboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Mailboxes and returns the data saved in the database.
+     * @param {MailboxCreateManyAndReturnArgs} args - Arguments to create many Mailboxes.
+     * @example
+     * // Create many Mailboxes
+     * const mailbox = await prisma.mailbox.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Mailboxes and only return the `id`
+     * const mailboxWithIdOnly = await prisma.mailbox.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MailboxCreateManyAndReturnArgs>(args?: SelectSubset<T, MailboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Mailbox.
+     * @param {MailboxDeleteArgs} args - Arguments to delete one Mailbox.
+     * @example
+     * // Delete one Mailbox
+     * const Mailbox = await prisma.mailbox.delete({
+     *   where: {
+     *     // ... filter to delete one Mailbox
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MailboxDeleteArgs>(args: SelectSubset<T, MailboxDeleteArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Mailbox.
+     * @param {MailboxUpdateArgs} args - Arguments to update one Mailbox.
+     * @example
+     * // Update one Mailbox
+     * const mailbox = await prisma.mailbox.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MailboxUpdateArgs>(args: SelectSubset<T, MailboxUpdateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Mailboxes.
+     * @param {MailboxDeleteManyArgs} args - Arguments to filter Mailboxes to delete.
+     * @example
+     * // Delete a few Mailboxes
+     * const { count } = await prisma.mailbox.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MailboxDeleteManyArgs>(args?: SelectSubset<T, MailboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Mailboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Mailboxes
+     * const mailbox = await prisma.mailbox.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MailboxUpdateManyArgs>(args: SelectSubset<T, MailboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Mailbox.
+     * @param {MailboxUpsertArgs} args - Arguments to update or create a Mailbox.
+     * @example
+     * // Update or create a Mailbox
+     * const mailbox = await prisma.mailbox.upsert({
+     *   create: {
+     *     // ... data to create a Mailbox
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Mailbox we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MailboxUpsertArgs>(args: SelectSubset<T, MailboxUpsertArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Mailboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxCountArgs} args - Arguments to filter Mailboxes to count.
+     * @example
+     * // Count the number of Mailboxes
+     * const count = await prisma.mailbox.count({
+     *   where: {
+     *     // ... the filter for the Mailboxes we want to count
+     *   }
+     * })
+    **/
+    count<T extends MailboxCountArgs>(
+      args?: Subset<T, MailboxCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MailboxCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Mailbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MailboxAggregateArgs>(args: Subset<T, MailboxAggregateArgs>): Prisma.PrismaPromise<GetMailboxAggregateType<T>>
+
+    /**
+     * Group by Mailbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailboxGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MailboxGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MailboxGroupByArgs['orderBy'] }
+        : { orderBy?: MailboxGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MailboxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMailboxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Mailbox model
+   */
+  readonly fields: MailboxFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Mailbox.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MailboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    mailBodies<T extends Mailbox$mailBodiesArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$mailBodiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Mailbox model
+   */ 
+  interface MailboxFieldRefs {
+    readonly id: FieldRef<"Mailbox", 'String'>
+    readonly email: FieldRef<"Mailbox", 'String'>
+    readonly createdOn: FieldRef<"Mailbox", 'DateTime'>
+    readonly lastChecked: FieldRef<"Mailbox", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Mailbox findUnique
+   */
+  export type MailboxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter, which Mailbox to fetch.
+     */
+    where: MailboxWhereUniqueInput
+  }
+
+  /**
+   * Mailbox findUniqueOrThrow
+   */
+  export type MailboxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter, which Mailbox to fetch.
+     */
+    where: MailboxWhereUniqueInput
+  }
+
+  /**
+   * Mailbox findFirst
+   */
+  export type MailboxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter, which Mailbox to fetch.
+     */
+    where?: MailboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Mailboxes to fetch.
+     */
+    orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Mailboxes.
+     */
+    cursor?: MailboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Mailboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Mailboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Mailboxes.
+     */
+    distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
+  }
+
+  /**
+   * Mailbox findFirstOrThrow
+   */
+  export type MailboxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter, which Mailbox to fetch.
+     */
+    where?: MailboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Mailboxes to fetch.
+     */
+    orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Mailboxes.
+     */
+    cursor?: MailboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Mailboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Mailboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Mailboxes.
+     */
+    distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
+  }
+
+  /**
+   * Mailbox findMany
+   */
+  export type MailboxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter, which Mailboxes to fetch.
+     */
+    where?: MailboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Mailboxes to fetch.
+     */
+    orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Mailboxes.
+     */
+    cursor?: MailboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Mailboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Mailboxes.
+     */
+    skip?: number
+    distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
+  }
+
+  /**
+   * Mailbox create
+   */
+  export type MailboxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Mailbox.
+     */
+    data: XOR<MailboxCreateInput, MailboxUncheckedCreateInput>
+  }
+
+  /**
+   * Mailbox createMany
+   */
+  export type MailboxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Mailboxes.
+     */
+    data: MailboxCreateManyInput | MailboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Mailbox createManyAndReturn
+   */
+  export type MailboxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Mailboxes.
+     */
+    data: MailboxCreateManyInput | MailboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Mailbox update
+   */
+  export type MailboxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Mailbox.
+     */
+    data: XOR<MailboxUpdateInput, MailboxUncheckedUpdateInput>
+    /**
+     * Choose, which Mailbox to update.
+     */
+    where: MailboxWhereUniqueInput
+  }
+
+  /**
+   * Mailbox updateMany
+   */
+  export type MailboxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Mailboxes.
+     */
+    data: XOR<MailboxUpdateManyMutationInput, MailboxUncheckedUpdateManyInput>
+    /**
+     * Filter which Mailboxes to update
+     */
+    where?: MailboxWhereInput
+  }
+
+  /**
+   * Mailbox upsert
+   */
+  export type MailboxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Mailbox to update in case it exists.
+     */
+    where: MailboxWhereUniqueInput
+    /**
+     * In case the Mailbox found by the `where` argument doesn't exist, create a new Mailbox with this data.
+     */
+    create: XOR<MailboxCreateInput, MailboxUncheckedCreateInput>
+    /**
+     * In case the Mailbox was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MailboxUpdateInput, MailboxUncheckedUpdateInput>
+  }
+
+  /**
+   * Mailbox delete
+   */
+  export type MailboxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+    /**
+     * Filter which Mailbox to delete.
+     */
+    where: MailboxWhereUniqueInput
+  }
+
+  /**
+   * Mailbox deleteMany
+   */
+  export type MailboxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Mailboxes to delete
+     */
+    where?: MailboxWhereInput
+  }
+
+  /**
+   * Mailbox.mailBodies
+   */
+  export type Mailbox$mailBodiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    where?: MailBodyWhereInput
+    orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
+    cursor?: MailBodyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
+  }
+
+  /**
+   * Mailbox without action
+   */
+  export type MailboxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailboxInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MailBody
+   */
+
+  export type AggregateMailBody = {
+    _count: MailBodyCountAggregateOutputType | null
+    _min: MailBodyMinAggregateOutputType | null
+    _max: MailBodyMaxAggregateOutputType | null
+  }
+
+  export type MailBodyMinAggregateOutputType = {
+    id: string | null
+    owner: string | null
+    subject: string | null
+    body: string | null
+    direction: string | null
+    folder: string | null
+    doneOn: Date | null
+    status: string | null
+  }
+
+  export type MailBodyMaxAggregateOutputType = {
+    id: string | null
+    owner: string | null
+    subject: string | null
+    body: string | null
+    direction: string | null
+    folder: string | null
+    doneOn: Date | null
+    status: string | null
+  }
+
+  export type MailBodyCountAggregateOutputType = {
+    id: number
+    owner: number
+    subject: number
+    body: number
+    attachments: number
+    direction: number
+    folder: number
+    tags: number
+    doneOn: number
+    status: number
+    _all: number
+  }
+
+
+  export type MailBodyMinAggregateInputType = {
+    id?: true
+    owner?: true
+    subject?: true
+    body?: true
+    direction?: true
+    folder?: true
+    doneOn?: true
+    status?: true
+  }
+
+  export type MailBodyMaxAggregateInputType = {
+    id?: true
+    owner?: true
+    subject?: true
+    body?: true
+    direction?: true
+    folder?: true
+    doneOn?: true
+    status?: true
+  }
+
+  export type MailBodyCountAggregateInputType = {
+    id?: true
+    owner?: true
+    subject?: true
+    body?: true
+    attachments?: true
+    direction?: true
+    folder?: true
+    tags?: true
+    doneOn?: true
+    status?: true
+    _all?: true
+  }
+
+  export type MailBodyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MailBody to aggregate.
+     */
+    where?: MailBodyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MailBodies to fetch.
+     */
+    orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MailBodyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MailBodies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MailBodies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MailBodies
+    **/
+    _count?: true | MailBodyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MailBodyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MailBodyMaxAggregateInputType
+  }
+
+  export type GetMailBodyAggregateType<T extends MailBodyAggregateArgs> = {
+        [P in keyof T & keyof AggregateMailBody]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMailBody[P]>
+      : GetScalarType<T[P], AggregateMailBody[P]>
+  }
+
+
+
+
+  export type MailBodyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MailBodyWhereInput
+    orderBy?: MailBodyOrderByWithAggregationInput | MailBodyOrderByWithAggregationInput[]
+    by: MailBodyScalarFieldEnum[] | MailBodyScalarFieldEnum
+    having?: MailBodyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MailBodyCountAggregateInputType | true
+    _min?: MailBodyMinAggregateInputType
+    _max?: MailBodyMaxAggregateInputType
+  }
+
+  export type MailBodyGroupByOutputType = {
+    id: string
+    owner: string
+    subject: string
+    body: string
+    attachments: JsonValue[]
+    direction: string
+    folder: string
+    tags: JsonValue[]
+    doneOn: Date | null
+    status: string
+    _count: MailBodyCountAggregateOutputType | null
+    _min: MailBodyMinAggregateOutputType | null
+    _max: MailBodyMaxAggregateOutputType | null
+  }
+
+  type GetMailBodyGroupByPayload<T extends MailBodyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MailBodyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MailBodyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MailBodyGroupByOutputType[P]>
+            : GetScalarType<T[P], MailBodyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MailBodySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    owner?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    direction?: boolean
+    folder?: boolean
+    tags?: boolean
+    doneOn?: boolean
+    status?: boolean
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mailBody"]>
+
+  export type MailBodySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    owner?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    direction?: boolean
+    folder?: boolean
+    tags?: boolean
+    doneOn?: boolean
+    status?: boolean
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mailBody"]>
+
+  export type MailBodySelectScalar = {
+    id?: boolean
+    owner?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    direction?: boolean
+    folder?: boolean
+    tags?: boolean
+    doneOn?: boolean
+    status?: boolean
+  }
+
+  export type MailBodyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+  export type MailBodyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+
+  export type $MailBodyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MailBody"
+    objects: {
+      mailbox: Prisma.$MailboxPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      owner: string
+      subject: string
+      body: string
+      attachments: Prisma.JsonValue[]
+      direction: string
+      folder: string
+      tags: Prisma.JsonValue[]
+      doneOn: Date | null
+      status: string
+    }, ExtArgs["result"]["mailBody"]>
+    composites: {}
+  }
+
+  type MailBodyGetPayload<S extends boolean | null | undefined | MailBodyDefaultArgs> = $Result.GetResult<Prisma.$MailBodyPayload, S>
+
+  type MailBodyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MailBodyFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MailBodyCountAggregateInputType | true
+    }
+
+  export interface MailBodyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MailBody'], meta: { name: 'MailBody' } }
+    /**
+     * Find zero or one MailBody that matches the filter.
+     * @param {MailBodyFindUniqueArgs} args - Arguments to find a MailBody
+     * @example
+     * // Get one MailBody
+     * const mailBody = await prisma.mailBody.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MailBodyFindUniqueArgs>(args: SelectSubset<T, MailBodyFindUniqueArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one MailBody that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MailBodyFindUniqueOrThrowArgs} args - Arguments to find a MailBody
+     * @example
+     * // Get one MailBody
+     * const mailBody = await prisma.mailBody.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MailBodyFindUniqueOrThrowArgs>(args: SelectSubset<T, MailBodyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first MailBody that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyFindFirstArgs} args - Arguments to find a MailBody
+     * @example
+     * // Get one MailBody
+     * const mailBody = await prisma.mailBody.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MailBodyFindFirstArgs>(args?: SelectSubset<T, MailBodyFindFirstArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first MailBody that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyFindFirstOrThrowArgs} args - Arguments to find a MailBody
+     * @example
+     * // Get one MailBody
+     * const mailBody = await prisma.mailBody.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MailBodyFindFirstOrThrowArgs>(args?: SelectSubset<T, MailBodyFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more MailBodies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MailBodies
+     * const mailBodies = await prisma.mailBody.findMany()
+     * 
+     * // Get first 10 MailBodies
+     * const mailBodies = await prisma.mailBody.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mailBodyWithIdOnly = await prisma.mailBody.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MailBodyFindManyArgs>(args?: SelectSubset<T, MailBodyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a MailBody.
+     * @param {MailBodyCreateArgs} args - Arguments to create a MailBody.
+     * @example
+     * // Create one MailBody
+     * const MailBody = await prisma.mailBody.create({
+     *   data: {
+     *     // ... data to create a MailBody
+     *   }
+     * })
+     * 
+     */
+    create<T extends MailBodyCreateArgs>(args: SelectSubset<T, MailBodyCreateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many MailBodies.
+     * @param {MailBodyCreateManyArgs} args - Arguments to create many MailBodies.
+     * @example
+     * // Create many MailBodies
+     * const mailBody = await prisma.mailBody.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MailBodyCreateManyArgs>(args?: SelectSubset<T, MailBodyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MailBodies and returns the data saved in the database.
+     * @param {MailBodyCreateManyAndReturnArgs} args - Arguments to create many MailBodies.
+     * @example
+     * // Create many MailBodies
+     * const mailBody = await prisma.mailBody.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MailBodies and only return the `id`
+     * const mailBodyWithIdOnly = await prisma.mailBody.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MailBodyCreateManyAndReturnArgs>(args?: SelectSubset<T, MailBodyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a MailBody.
+     * @param {MailBodyDeleteArgs} args - Arguments to delete one MailBody.
+     * @example
+     * // Delete one MailBody
+     * const MailBody = await prisma.mailBody.delete({
+     *   where: {
+     *     // ... filter to delete one MailBody
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MailBodyDeleteArgs>(args: SelectSubset<T, MailBodyDeleteArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one MailBody.
+     * @param {MailBodyUpdateArgs} args - Arguments to update one MailBody.
+     * @example
+     * // Update one MailBody
+     * const mailBody = await prisma.mailBody.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MailBodyUpdateArgs>(args: SelectSubset<T, MailBodyUpdateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more MailBodies.
+     * @param {MailBodyDeleteManyArgs} args - Arguments to filter MailBodies to delete.
+     * @example
+     * // Delete a few MailBodies
+     * const { count } = await prisma.mailBody.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MailBodyDeleteManyArgs>(args?: SelectSubset<T, MailBodyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MailBodies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MailBodies
+     * const mailBody = await prisma.mailBody.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MailBodyUpdateManyArgs>(args: SelectSubset<T, MailBodyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MailBody.
+     * @param {MailBodyUpsertArgs} args - Arguments to update or create a MailBody.
+     * @example
+     * // Update or create a MailBody
+     * const mailBody = await prisma.mailBody.upsert({
+     *   create: {
+     *     // ... data to create a MailBody
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MailBody we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MailBodyUpsertArgs>(args: SelectSubset<T, MailBodyUpsertArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of MailBodies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyCountArgs} args - Arguments to filter MailBodies to count.
+     * @example
+     * // Count the number of MailBodies
+     * const count = await prisma.mailBody.count({
+     *   where: {
+     *     // ... the filter for the MailBodies we want to count
+     *   }
+     * })
+    **/
+    count<T extends MailBodyCountArgs>(
+      args?: Subset<T, MailBodyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MailBodyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MailBody.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MailBodyAggregateArgs>(args: Subset<T, MailBodyAggregateArgs>): Prisma.PrismaPromise<GetMailBodyAggregateType<T>>
+
+    /**
+     * Group by MailBody.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MailBodyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MailBodyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MailBodyGroupByArgs['orderBy'] }
+        : { orderBy?: MailBodyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MailBodyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMailBodyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MailBody model
+   */
+  readonly fields: MailBodyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MailBody.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MailBodyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MailBody model
+   */ 
+  interface MailBodyFieldRefs {
+    readonly id: FieldRef<"MailBody", 'String'>
+    readonly owner: FieldRef<"MailBody", 'String'>
+    readonly subject: FieldRef<"MailBody", 'String'>
+    readonly body: FieldRef<"MailBody", 'String'>
+    readonly attachments: FieldRef<"MailBody", 'Json[]'>
+    readonly direction: FieldRef<"MailBody", 'String'>
+    readonly folder: FieldRef<"MailBody", 'String'>
+    readonly tags: FieldRef<"MailBody", 'Json[]'>
+    readonly doneOn: FieldRef<"MailBody", 'DateTime'>
+    readonly status: FieldRef<"MailBody", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MailBody findUnique
+   */
+  export type MailBodyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter, which MailBody to fetch.
+     */
+    where: MailBodyWhereUniqueInput
+  }
+
+  /**
+   * MailBody findUniqueOrThrow
+   */
+  export type MailBodyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter, which MailBody to fetch.
+     */
+    where: MailBodyWhereUniqueInput
+  }
+
+  /**
+   * MailBody findFirst
+   */
+  export type MailBodyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter, which MailBody to fetch.
+     */
+    where?: MailBodyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MailBodies to fetch.
+     */
+    orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MailBodies.
+     */
+    cursor?: MailBodyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MailBodies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MailBodies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MailBodies.
+     */
+    distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
+  }
+
+  /**
+   * MailBody findFirstOrThrow
+   */
+  export type MailBodyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter, which MailBody to fetch.
+     */
+    where?: MailBodyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MailBodies to fetch.
+     */
+    orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MailBodies.
+     */
+    cursor?: MailBodyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MailBodies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MailBodies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MailBodies.
+     */
+    distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
+  }
+
+  /**
+   * MailBody findMany
+   */
+  export type MailBodyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter, which MailBodies to fetch.
+     */
+    where?: MailBodyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MailBodies to fetch.
+     */
+    orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MailBodies.
+     */
+    cursor?: MailBodyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MailBodies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MailBodies.
+     */
+    skip?: number
+    distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
+  }
+
+  /**
+   * MailBody create
+   */
+  export type MailBodyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MailBody.
+     */
+    data: XOR<MailBodyCreateInput, MailBodyUncheckedCreateInput>
+  }
+
+  /**
+   * MailBody createMany
+   */
+  export type MailBodyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MailBodies.
+     */
+    data: MailBodyCreateManyInput | MailBodyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MailBody createManyAndReturn
+   */
+  export type MailBodyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many MailBodies.
+     */
+    data: MailBodyCreateManyInput | MailBodyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MailBody update
+   */
+  export type MailBodyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MailBody.
+     */
+    data: XOR<MailBodyUpdateInput, MailBodyUncheckedUpdateInput>
+    /**
+     * Choose, which MailBody to update.
+     */
+    where: MailBodyWhereUniqueInput
+  }
+
+  /**
+   * MailBody updateMany
+   */
+  export type MailBodyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MailBodies.
+     */
+    data: XOR<MailBodyUpdateManyMutationInput, MailBodyUncheckedUpdateManyInput>
+    /**
+     * Filter which MailBodies to update
+     */
+    where?: MailBodyWhereInput
+  }
+
+  /**
+   * MailBody upsert
+   */
+  export type MailBodyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MailBody to update in case it exists.
+     */
+    where: MailBodyWhereUniqueInput
+    /**
+     * In case the MailBody found by the `where` argument doesn't exist, create a new MailBody with this data.
+     */
+    create: XOR<MailBodyCreateInput, MailBodyUncheckedCreateInput>
+    /**
+     * In case the MailBody was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MailBodyUpdateInput, MailBodyUncheckedUpdateInput>
+  }
+
+  /**
+   * MailBody delete
+   */
+  export type MailBodyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+    /**
+     * Filter which MailBody to delete.
+     */
+    where: MailBodyWhereUniqueInput
+  }
+
+  /**
+   * MailBody deleteMany
+   */
+  export type MailBodyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MailBodies to delete
+     */
+    where?: MailBodyWhereInput
+  }
+
+  /**
+   * MailBody without action
+   */
+  export type MailBodyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -1774,6 +3897,32 @@ export namespace Prisma {
   };
 
   export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+  export const MailboxScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    createdOn: 'createdOn',
+    lastChecked: 'lastChecked'
+  };
+
+  export type MailboxScalarFieldEnum = (typeof MailboxScalarFieldEnum)[keyof typeof MailboxScalarFieldEnum]
+
+
+  export const MailBodyScalarFieldEnum: {
+    id: 'id',
+    owner: 'owner',
+    subject: 'subject',
+    body: 'body',
+    attachments: 'attachments',
+    direction: 'direction',
+    folder: 'folder',
+    tags: 'tags',
+    doneOn: 'doneOn',
+    status: 'status'
+  };
+
+  export type MailBodyScalarFieldEnum = (typeof MailBodyScalarFieldEnum)[keyof typeof MailBodyScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -1830,6 +3979,20 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json[]'
+   */
+  export type ListJsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
@@ -1912,6 +4075,136 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Account"> | string
   }
 
+  export type MailboxWhereInput = {
+    AND?: MailboxWhereInput | MailboxWhereInput[]
+    OR?: MailboxWhereInput[]
+    NOT?: MailboxWhereInput | MailboxWhereInput[]
+    id?: StringFilter<"Mailbox"> | string
+    email?: StringFilter<"Mailbox"> | string
+    createdOn?: DateTimeFilter<"Mailbox"> | Date | string
+    lastChecked?: DateTimeNullableFilter<"Mailbox"> | Date | string | null
+    mailBodies?: MailBodyListRelationFilter
+  }
+
+  export type MailboxOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    createdOn?: SortOrder
+    lastChecked?: SortOrderInput | SortOrder
+    mailBodies?: MailBodyOrderByRelationAggregateInput
+  }
+
+  export type MailboxWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MailboxWhereInput | MailboxWhereInput[]
+    OR?: MailboxWhereInput[]
+    NOT?: MailboxWhereInput | MailboxWhereInput[]
+    email?: StringFilter<"Mailbox"> | string
+    createdOn?: DateTimeFilter<"Mailbox"> | Date | string
+    lastChecked?: DateTimeNullableFilter<"Mailbox"> | Date | string | null
+    mailBodies?: MailBodyListRelationFilter
+  }, "id">
+
+  export type MailboxOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    createdOn?: SortOrder
+    lastChecked?: SortOrderInput | SortOrder
+    _count?: MailboxCountOrderByAggregateInput
+    _max?: MailboxMaxOrderByAggregateInput
+    _min?: MailboxMinOrderByAggregateInput
+  }
+
+  export type MailboxScalarWhereWithAggregatesInput = {
+    AND?: MailboxScalarWhereWithAggregatesInput | MailboxScalarWhereWithAggregatesInput[]
+    OR?: MailboxScalarWhereWithAggregatesInput[]
+    NOT?: MailboxScalarWhereWithAggregatesInput | MailboxScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Mailbox"> | string
+    email?: StringWithAggregatesFilter<"Mailbox"> | string
+    createdOn?: DateTimeWithAggregatesFilter<"Mailbox"> | Date | string
+    lastChecked?: DateTimeNullableWithAggregatesFilter<"Mailbox"> | Date | string | null
+  }
+
+  export type MailBodyWhereInput = {
+    AND?: MailBodyWhereInput | MailBodyWhereInput[]
+    OR?: MailBodyWhereInput[]
+    NOT?: MailBodyWhereInput | MailBodyWhereInput[]
+    id?: StringFilter<"MailBody"> | string
+    owner?: StringFilter<"MailBody"> | string
+    subject?: StringFilter<"MailBody"> | string
+    body?: StringFilter<"MailBody"> | string
+    attachments?: JsonNullableListFilter<"MailBody">
+    direction?: StringFilter<"MailBody"> | string
+    folder?: StringFilter<"MailBody"> | string
+    tags?: JsonNullableListFilter<"MailBody">
+    doneOn?: DateTimeNullableFilter<"MailBody"> | Date | string | null
+    status?: StringFilter<"MailBody"> | string
+    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+  }
+
+  export type MailBodyOrderByWithRelationInput = {
+    id?: SortOrder
+    owner?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    direction?: SortOrder
+    folder?: SortOrder
+    tags?: SortOrder
+    doneOn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    mailbox?: MailboxOrderByWithRelationInput
+  }
+
+  export type MailBodyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MailBodyWhereInput | MailBodyWhereInput[]
+    OR?: MailBodyWhereInput[]
+    NOT?: MailBodyWhereInput | MailBodyWhereInput[]
+    owner?: StringFilter<"MailBody"> | string
+    subject?: StringFilter<"MailBody"> | string
+    body?: StringFilter<"MailBody"> | string
+    attachments?: JsonNullableListFilter<"MailBody">
+    direction?: StringFilter<"MailBody"> | string
+    folder?: StringFilter<"MailBody"> | string
+    tags?: JsonNullableListFilter<"MailBody">
+    doneOn?: DateTimeNullableFilter<"MailBody"> | Date | string | null
+    status?: StringFilter<"MailBody"> | string
+    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+  }, "id">
+
+  export type MailBodyOrderByWithAggregationInput = {
+    id?: SortOrder
+    owner?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    direction?: SortOrder
+    folder?: SortOrder
+    tags?: SortOrder
+    doneOn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    _count?: MailBodyCountOrderByAggregateInput
+    _max?: MailBodyMaxOrderByAggregateInput
+    _min?: MailBodyMinOrderByAggregateInput
+  }
+
+  export type MailBodyScalarWhereWithAggregatesInput = {
+    AND?: MailBodyScalarWhereWithAggregatesInput | MailBodyScalarWhereWithAggregatesInput[]
+    OR?: MailBodyScalarWhereWithAggregatesInput[]
+    NOT?: MailBodyScalarWhereWithAggregatesInput | MailBodyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MailBody"> | string
+    owner?: StringWithAggregatesFilter<"MailBody"> | string
+    subject?: StringWithAggregatesFilter<"MailBody"> | string
+    body?: StringWithAggregatesFilter<"MailBody"> | string
+    attachments?: JsonNullableListFilter<"MailBody">
+    direction?: StringWithAggregatesFilter<"MailBody"> | string
+    folder?: StringWithAggregatesFilter<"MailBody"> | string
+    tags?: JsonNullableListFilter<"MailBody">
+    doneOn?: DateTimeNullableWithAggregatesFilter<"MailBody"> | Date | string | null
+    status?: StringWithAggregatesFilter<"MailBody"> | string
+  }
+
   export type AccountCreateInput = {
     id?: string
     connectionId: string
@@ -1979,6 +4272,149 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailboxCreateInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+    mailBodies?: MailBodyCreateNestedManyWithoutMailboxInput
+  }
+
+  export type MailboxUncheckedCreateInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+    mailBodies?: MailBodyUncheckedCreateNestedManyWithoutMailboxInput
+  }
+
+  export type MailboxUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mailBodies?: MailBodyUpdateManyWithoutMailboxNestedInput
+  }
+
+  export type MailboxUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mailBodies?: MailBodyUncheckedUpdateManyWithoutMailboxNestedInput
+  }
+
+  export type MailboxCreateManyInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+  }
+
+  export type MailboxUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MailboxUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MailBodyCreateInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+    mailbox: MailboxCreateNestedOneWithoutMailBodiesInput
+  }
+
+  export type MailBodyUncheckedCreateInput = {
+    id?: string
+    owner: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+  }
+
+  export type MailBodyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    mailbox?: MailboxUpdateOneRequiredWithoutMailBodiesNestedInput
+  }
+
+  export type MailBodyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailBodyCreateManyInput = {
+    id?: string
+    owner: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+  }
+
+  export type MailBodyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailBodyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
   }
 
@@ -2108,6 +4544,116 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type MailBodyListRelationFilter = {
+    every?: MailBodyWhereInput
+    some?: MailBodyWhereInput
+    none?: MailBodyWhereInput
+  }
+
+  export type MailBodyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MailboxCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    createdOn?: SortOrder
+    lastChecked?: SortOrder
+  }
+
+  export type MailboxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    createdOn?: SortOrder
+    lastChecked?: SortOrder
+  }
+
+  export type MailboxMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    createdOn?: SortOrder
+    lastChecked?: SortOrder
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+  export type JsonNullableListFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableListFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableListFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel> | null
+    has?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    hasEvery?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
+    hasSome?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type MailboxRelationFilter = {
+    is?: MailboxWhereInput
+    isNot?: MailboxWhereInput
+  }
+
+  export type MailBodyCountOrderByAggregateInput = {
+    id?: SortOrder
+    owner?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    direction?: SortOrder
+    folder?: SortOrder
+    tags?: SortOrder
+    doneOn?: SortOrder
+    status?: SortOrder
+  }
+
+  export type MailBodyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    owner?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    direction?: SortOrder
+    folder?: SortOrder
+    doneOn?: SortOrder
+    status?: SortOrder
+  }
+
+  export type MailBodyMinOrderByAggregateInput = {
+    id?: SortOrder
+    owner?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    direction?: SortOrder
+    folder?: SortOrder
+    doneOn?: SortOrder
+    status?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -2118,6 +4664,84 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type MailBodyCreateNestedManyWithoutMailboxInput = {
+    create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
+    createMany?: MailBodyCreateManyMailboxInputEnvelope
+    connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+  }
+
+  export type MailBodyUncheckedCreateNestedManyWithoutMailboxInput = {
+    create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
+    createMany?: MailBodyCreateManyMailboxInputEnvelope
+    connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type MailBodyUpdateManyWithoutMailboxNestedInput = {
+    create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
+    upsert?: MailBodyUpsertWithWhereUniqueWithoutMailboxInput | MailBodyUpsertWithWhereUniqueWithoutMailboxInput[]
+    createMany?: MailBodyCreateManyMailboxInputEnvelope
+    set?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    disconnect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    delete?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    update?: MailBodyUpdateWithWhereUniqueWithoutMailboxInput | MailBodyUpdateWithWhereUniqueWithoutMailboxInput[]
+    updateMany?: MailBodyUpdateManyWithWhereWithoutMailboxInput | MailBodyUpdateManyWithWhereWithoutMailboxInput[]
+    deleteMany?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
+  }
+
+  export type MailBodyUncheckedUpdateManyWithoutMailboxNestedInput = {
+    create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
+    upsert?: MailBodyUpsertWithWhereUniqueWithoutMailboxInput | MailBodyUpsertWithWhereUniqueWithoutMailboxInput[]
+    createMany?: MailBodyCreateManyMailboxInputEnvelope
+    set?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    disconnect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    delete?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+    update?: MailBodyUpdateWithWhereUniqueWithoutMailboxInput | MailBodyUpdateWithWhereUniqueWithoutMailboxInput[]
+    updateMany?: MailBodyUpdateManyWithWhereWithoutMailboxInput | MailBodyUpdateManyWithWhereWithoutMailboxInput[]
+    deleteMany?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
+  }
+
+  export type MailBodyCreateattachmentsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type MailBodyCreatetagsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type MailboxCreateNestedOneWithoutMailBodiesInput = {
+    create?: XOR<MailboxCreateWithoutMailBodiesInput, MailboxUncheckedCreateWithoutMailBodiesInput>
+    connectOrCreate?: MailboxCreateOrConnectWithoutMailBodiesInput
+    connect?: MailboxWhereUniqueInput
+  }
+
+  export type MailBodyUpdateattachmentsInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type MailBodyUpdatetagsInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type MailboxUpdateOneRequiredWithoutMailBodiesNestedInput = {
+    create?: XOR<MailboxCreateWithoutMailBodiesInput, MailboxUncheckedCreateWithoutMailBodiesInput>
+    connectOrCreate?: MailboxCreateOrConnectWithoutMailBodiesInput
+    upsert?: MailboxUpsertWithoutMailBodiesInput
+    connect?: MailboxWhereUniqueInput
+    update?: XOR<XOR<MailboxUpdateToOneWithWhereWithoutMailBodiesInput, MailboxUpdateWithoutMailBodiesInput>, MailboxUncheckedUpdateWithoutMailBodiesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -2229,15 +4853,210 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type MailBodyCreateWithoutMailboxInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+  }
+
+  export type MailBodyUncheckedCreateWithoutMailboxInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+  }
+
+  export type MailBodyCreateOrConnectWithoutMailboxInput = {
+    where: MailBodyWhereUniqueInput
+    create: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput>
+  }
+
+  export type MailBodyCreateManyMailboxInputEnvelope = {
+    data: MailBodyCreateManyMailboxInput | MailBodyCreateManyMailboxInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MailBodyUpsertWithWhereUniqueWithoutMailboxInput = {
+    where: MailBodyWhereUniqueInput
+    update: XOR<MailBodyUpdateWithoutMailboxInput, MailBodyUncheckedUpdateWithoutMailboxInput>
+    create: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput>
+  }
+
+  export type MailBodyUpdateWithWhereUniqueWithoutMailboxInput = {
+    where: MailBodyWhereUniqueInput
+    data: XOR<MailBodyUpdateWithoutMailboxInput, MailBodyUncheckedUpdateWithoutMailboxInput>
+  }
+
+  export type MailBodyUpdateManyWithWhereWithoutMailboxInput = {
+    where: MailBodyScalarWhereInput
+    data: XOR<MailBodyUpdateManyMutationInput, MailBodyUncheckedUpdateManyWithoutMailboxInput>
+  }
+
+  export type MailBodyScalarWhereInput = {
+    AND?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
+    OR?: MailBodyScalarWhereInput[]
+    NOT?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
+    id?: StringFilter<"MailBody"> | string
+    owner?: StringFilter<"MailBody"> | string
+    subject?: StringFilter<"MailBody"> | string
+    body?: StringFilter<"MailBody"> | string
+    attachments?: JsonNullableListFilter<"MailBody">
+    direction?: StringFilter<"MailBody"> | string
+    folder?: StringFilter<"MailBody"> | string
+    tags?: JsonNullableListFilter<"MailBody">
+    doneOn?: DateTimeNullableFilter<"MailBody"> | Date | string | null
+    status?: StringFilter<"MailBody"> | string
+  }
+
+  export type MailboxCreateWithoutMailBodiesInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+  }
+
+  export type MailboxUncheckedCreateWithoutMailBodiesInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+  }
+
+  export type MailboxCreateOrConnectWithoutMailBodiesInput = {
+    where: MailboxWhereUniqueInput
+    create: XOR<MailboxCreateWithoutMailBodiesInput, MailboxUncheckedCreateWithoutMailBodiesInput>
+  }
+
+  export type MailboxUpsertWithoutMailBodiesInput = {
+    update: XOR<MailboxUpdateWithoutMailBodiesInput, MailboxUncheckedUpdateWithoutMailBodiesInput>
+    create: XOR<MailboxCreateWithoutMailBodiesInput, MailboxUncheckedCreateWithoutMailBodiesInput>
+    where?: MailboxWhereInput
+  }
+
+  export type MailboxUpdateToOneWithWhereWithoutMailBodiesInput = {
+    where?: MailboxWhereInput
+    data: XOR<MailboxUpdateWithoutMailBodiesInput, MailboxUncheckedUpdateWithoutMailBodiesInput>
+  }
+
+  export type MailboxUpdateWithoutMailBodiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MailboxUncheckedUpdateWithoutMailBodiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MailBodyCreateManyMailboxInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: MailBodyCreateattachmentsInput | InputJsonValue[]
+    direction: string
+    folder: string
+    tags?: MailBodyCreatetagsInput | InputJsonValue[]
+    doneOn?: Date | string | null
+    status: string
+  }
+
+  export type MailBodyUpdateWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailBodyUncheckedUpdateWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailBodyUncheckedUpdateManyWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: MailBodyUpdateattachmentsInput | InputJsonValue[]
+    direction?: StringFieldUpdateOperationsInput | string
+    folder?: StringFieldUpdateOperationsInput | string
+    tags?: MailBodyUpdatetagsInput | InputJsonValue[]
+    doneOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
 
 
   /**
    * Aliases for legacy arg types
    */
     /**
+     * @deprecated Use MailboxCountOutputTypeDefaultArgs instead
+     */
+    export type MailboxCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailboxCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use AccountDefaultArgs instead
      */
     export type AccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AccountDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MailboxDefaultArgs instead
+     */
+    export type MailboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailboxDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MailBodyDefaultArgs instead
+     */
+    export type MailBodyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailBodyDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

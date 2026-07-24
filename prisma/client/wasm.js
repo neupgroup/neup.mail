@@ -100,6 +100,26 @@ exports.Prisma.AccountScalarFieldEnum = {
   status: 'status'
 };
 
+exports.Prisma.MailboxScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdOn: 'createdOn',
+  lastChecked: 'lastChecked'
+};
+
+exports.Prisma.MailBodyScalarFieldEnum = {
+  id: 'id',
+  owner: 'owner',
+  subject: 'subject',
+  body: 'body',
+  attachments: 'attachments',
+  direction: 'direction',
+  folder: 'folder',
+  tags: 'tags',
+  doneOn: 'doneOn',
+  status: 'status'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -117,7 +137,9 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Account: 'Account'
+  Account: 'Account',
+  Mailbox: 'Mailbox',
+  MailBody: 'MailBody'
 };
 /**
  * Create the Client
@@ -169,13 +191,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider        = \"prisma-client-js\"\n  output          = \"./client\"\n  previewFeatures = [\"driverAdapters\"]\n}\n\ndatasource db {\n  provider          = \"postgresql\"\n  url               = env(\"DATABASE_URL\")\n  shadowDatabaseUrl = env(\"SHADOW_DATABASE_URL\")\n}\n\nmodel Account {\n  id           String    @id @default(cuid())\n  connectionId String\n  neupid       String\n  displayName  String\n  displayImage String?\n  lastActive   DateTime?\n  status       String\n\n  @@map(\"account\")\n}\n",
-  "inlineSchemaHash": "f00238253ed58f9da6ad242a4e87ab638e43371178f836540b3ef893396e1af4",
+  "inlineSchema": "generator client {\n  provider        = \"prisma-client-js\"\n  output          = \"./client\"\n  previewFeatures = [\"driverAdapters\"]\n}\n\ndatasource db {\n  provider          = \"postgresql\"\n  url               = env(\"DATABASE_URL\")\n  shadowDatabaseUrl = env(\"SHADOW_DATABASE_URL\")\n}\n\nmodel Account {\n  id           String    @id @default(cuid())\n  connectionId String\n  neupid       String\n  displayName  String\n  displayImage String?\n  lastActive   DateTime?\n  status       String\n\n  @@map(\"account\")\n}\n\nmodel Mailbox {\n  id          String     @id @default(cuid())\n  email       String\n  createdOn   DateTime\n  lastChecked DateTime?\n  mailBodies  MailBody[]\n\n  @@map(\"mailbox\")\n}\n\nmodel MailBody {\n  id          String    @id @default(cuid())\n  owner       String\n  mailbox     Mailbox   @relation(fields: [owner], references: [id])\n  subject     String\n  body        String\n  attachments Json[]\n  direction   String\n  folder      String\n  tags        Json[]\n  doneOn      DateTime?\n  status      String\n\n  @@map(\"mailbody\")\n}\n",
+  "inlineSchemaHash": "97f7bbfe69f7c18a9c66efa404d3c9f1d2380ab6523d5d5ba84fcb027b5844f2",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Account\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"connectionId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"neupid\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"displayName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"displayImage\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastActive\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":\"account\"}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Account\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"connectionId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"neupid\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"displayName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"displayImage\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastActive\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":\"account\"},\"Mailbox\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdOn\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"lastChecked\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"mailBodies\",\"kind\":\"object\",\"type\":\"MailBody\",\"relationName\":\"MailBodyToMailbox\"}],\"dbName\":\"mailbox\"},\"MailBody\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"owner\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"mailbox\",\"kind\":\"object\",\"type\":\"Mailbox\",\"relationName\":\"MailBodyToMailbox\"},{\"name\":\"subject\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"body\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"attachments\",\"kind\":\"scalar\",\"type\":\"Json\"},{\"name\":\"direction\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"folder\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tags\",\"kind\":\"scalar\",\"type\":\"Json\"},{\"name\":\"doneOn\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":\"mailbody\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: () => require('./query_engine_bg.js'),

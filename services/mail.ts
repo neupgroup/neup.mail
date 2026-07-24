@@ -1,11 +1,25 @@
-import { collection, getDocs, Timestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import type { Account, Mail } from '@/lib/types';
-import { accounts as mockAccounts, mails as mockMails } from '@/lib/data';
+import { prisma } from '@/core/database/prisma';
 
-const isFirestoreConfigured = !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
 const mailerBaseUrl = process.env.MAILER_BASE_URL;
 const mailerApiToken = process.env.MAILER_API_TOKEN;
+
+type Account = {
+  name: string;
+  email: string;
+  icon: string;
+};
+
+type Mail = {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  text: string;
+  date: string;
+  read: boolean;
+  labels: string[];
+  body: string;
+};
 
 type MailerMessage = {
   id: string;
@@ -92,54 +106,59 @@ function parseMailerFrom(from: string) {
 }
 
 export async function getAccounts(): Promise<Account[]> {
-  // If Firebase is not configured, return mock data to allow the app to run.
-  if (!isFirestoreConfigured) {
-    console.log("Firebase not configured. Using mock accounts.");
-    return mockAccounts;
-  }
+  const mailboxes = await prisma.mailbox.findMany({
+    orderBy: {
+      createdOn: "asc",
+    },
+  });
 
-  try {
-    const accountsCollection = collection(db, 'accounts');
-    const accountSnapshot = await getDocs(accountsCollection);
-    const accountsList = accountSnapshot.docs.map(doc => ({
-      ...doc.data(),
-    } as Account));
-    return accountsList;
-  } catch (error) {
-    console.error("Error fetching accounts: ", error);
-    return [];
-  }
+  return mailboxes.map((mailbox) => ({
+    name: mailbox.email,
+    email: mailbox.email,
+    icon: "",
+  }));
 }
 
 export async function getMails(): Promise<Mail[]> {
-  if (mailerBaseUrl) {
-    return fetchMailsFromMailer();
+  const mails = await prisma.mailBody.findMany({
+    include: {
+      mailbox: true,
+    },
+    orderBy: {
+      doneOn: "desc",
+    },
+  });
+
+  return mails.map((mail) => {
+    const labels = mail.tags
+      .map((tag) => parseTagName(tag))
+      .filter((tag): tag is string => Boolean(tag));
+
+    return {
+      id: mail.id,
+      name: mail.mailbox.email,
+      email: mail.mailbox.email,
+      subject: mail.subject || "No Subject",
+      text: mail.body,
+      body: mail.body,
+      date: (mail.doneOn ?? new Date()).toISOString(),
+      read: mail.status.toLowerCase() === "read",
+      labels,
+    };
+  });
+}
+
+function parseTagName(tag: unknown): string | null {
+  if (typeof tag === "string") {
+    return tag;
   }
 
-  if (isFirestoreConfigured) {
-    console.log("Mailer not configured. Using Firestore for mail data.");
-    try {
-      const mailsCollection = collection(db, 'mails');
-      const mailSnapshot = await getDocs(mailsCollection);
-      const mailList = mailSnapshot.docs.map(doc => {
-        const data = doc.data();
-        const date = data.date instanceof Timestamp ? data.date.toDate().toISOString() : data.date;
-        return {
-          id: doc.id,
-          ...data,
-          date,
-        } as Mail;
-      });
-      return mailList.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    } catch (error) {
-      console.error("Error fetching mails from Firestore: ", error);
-      return [];
-    }
+  if (tag && typeof tag === "object" && "name" in tag) {
+    const name = (tag as { name?: unknown }).name;
+    return typeof name === "string" ? name : null;
   }
 
-  // If no mail service is configured, use mock data.
-  console.log("No mail service configured. Using mock mail data.");
-  return mockMails;
+  return null;
 }
 
 export async function sendMail(input: SendMailInput): Promise<void> {

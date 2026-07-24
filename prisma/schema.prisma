@@ -21,3 +21,29 @@ model Account {
 
   @@map("account")
 }
+
+model Mailbox {
+  id          String     @id @default(cuid())
+  email       String
+  createdOn   DateTime
+  lastChecked DateTime?
+  mailBodies  MailBody[]
+
+  @@map("mailbox")
+}
+
+model MailBody {
+  id          String    @id @default(cuid())
+  owner       String
+  mailbox     Mailbox   @relation(fields: [owner], references: [id])
+  subject     String
+  body        String
+  attachments Json[]
+  direction   String
+  folder      String
+  tags        Json[]
+  doneOn      DateTime?
+  status      String
+
+  @@map("mailbody")
+}

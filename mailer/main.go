@@ -23,23 +23,24 @@ import (
 )
 
 type config struct {
-	addr        string
-	apiToken    string
-	smtpHost    string
-	smtpPort    string
-	smtpUser    string
-	smtpPass    string
-	smtpFrom    string
-	smtpTLS     bool
-	imapHost    string
-	imapPort    string
-	imapUser    string
-	imapPass    string
-	imapTLS     bool
-	imapBox     string
-	imapLimit   int
-	readTimout  time.Duration
-	writeTimout time.Duration
+	addr           string
+	smtpListenAddr string
+	apiToken       string
+	smtpHost       string
+	smtpPort       string
+	smtpUser       string
+	smtpPass       string
+	smtpFrom       string
+	smtpTLS        bool
+	imapHost       string
+	imapPort       string
+	imapUser       string
+	imapPass       string
+	imapTLS        bool
+	imapBox        string
+	imapLimit      int
+	readTimout     time.Duration
+	writeTimout    time.Duration
 }
 
 type server struct {
@@ -86,31 +87,71 @@ func main() {
 		WriteTimeout: cfg.writeTimout,
 	}
 
-	log.Printf("mailer listening on %s", cfg.addr)
-	if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+	errs := make(chan error, 2)
+	go func() {
+		errs <- srv.listenSMTP()
+	}()
+	go func() {
+		log.Printf("mailer HTTP API listening on %s", cfg.addr)
+		if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			errs <- err
+			return
+		}
+		errs <- nil
+	}()
+
+	if err := <-errs; err != nil {
 		log.Fatal(err)
+	}
+}
+
+func (s *server) listenSMTP() error {
+	listener, err := net.Listen("tcp", s.cfg.smtpListenAddr)
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+
+	log.Printf("mailer SMTP listener accepting connections on %s", s.cfg.smtpListenAddr)
+	for {
+		conn, err := listener.Accept()
+		if err != nil {
+			return err
+		}
+
+		go s.handleSMTPConnection(conn)
+	}
+}
+
+func (s *server) handleSMTPConnection(conn net.Conn) {
+	defer conn.Close()
+
+	_ = conn.SetDeadline(time.Now().Add(10 * time.Second))
+	if _, err := io.WriteString(conn, "220 neup.email ESMTP ready\r\n"); err != nil {
+		log.Printf("SMTP greeting failed: %v", err)
 	}
 }
 
 func loadConfig() config {
 	return config{
-		addr:        env("MAILER_ADDR", ":8088"),
-		apiToken:    os.Getenv("MAILER_API_TOKEN"),
-		smtpHost:    os.Getenv("SMTP_HOST"),
-		smtpPort:    env("SMTP_PORT", "587"),
-		smtpUser:    os.Getenv("SMTP_USER"),
-		smtpPass:    os.Getenv("SMTP_PASSWORD"),
-		smtpFrom:    os.Getenv("SMTP_FROM_EMAIL"),
-		smtpTLS:     env("SMTP_TLS", "false") == "true",
-		imapHost:    os.Getenv("IMAP_HOST"),
-		imapPort:    env("IMAP_PORT", "993"),
-		imapUser:    os.Getenv("IMAP_USER"),
-		imapPass:    os.Getenv("IMAP_PASSWORD"),
-		imapTLS:     env("IMAP_TLS", "true") != "false",
-		imapBox:     env("IMAP_MAILBOX", "INBOX"),
-		imapLimit:   envInt("IMAP_LIMIT", 50),
-		readTimout:  15 * time.Second,
-		writeTimout: 60 * time.Second,
+		addr:           env("MAILER_ADDR", ":8088"),
+		smtpListenAddr: env("MAILER_SMTP_LISTEN_ADDR", ":1465"),
+		apiToken:       os.Getenv("MAILER_API_TOKEN"),
+		smtpHost:       os.Getenv("SMTP_HOST"),
+		smtpPort:       env("SMTP_PORT", "587"),
+		smtpUser:       os.Getenv("SMTP_USER"),
+		smtpPass:       os.Getenv("SMTP_PASSWORD"),
+		smtpFrom:       os.Getenv("SMTP_FROM_EMAIL"),
+		smtpTLS:        env("SMTP_TLS", "false") == "true",
+		imapHost:       os.Getenv("IMAP_HOST"),
+		imapPort:       env("IMAP_PORT", "993"),
+		imapUser:       os.Getenv("IMAP_USER"),
+		imapPass:       os.Getenv("IMAP_PASSWORD"),
+		imapTLS:        env("IMAP_TLS", "true") != "false",
+		imapBox:        env("IMAP_MAILBOX", "INBOX"),
+		imapLimit:      envInt("IMAP_LIMIT", 50),
+		readTimout:     15 * time.Second,
+		writeTimout:    60 * time.Second,
 	}
 }
 

@@ -19,10 +19,21 @@ go run .
 
 The service listens on `:8088` by default.
 
+## Generate Mail Keys
+
+Use this to generate a private and public key pair for mail-server setup tasks such as DKIM.
+
+```sh
+openssl genrsa -out mail.private.key 2048
+openssl rsa -in mail.private.key -pubout -out mail.public.key
+chmod 600 mail.private.key
+```
+
 ## Environment
 
 ```sh
 MAILER_ADDR=:8088
+MAILER_SMTP_LISTEN_ADDR=:1465
 MAILER_API_TOKEN=
 
 SMTP_HOST=smtp.example.com

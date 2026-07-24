@@ -2,6 +2,7 @@
 
 import {
   Archive,
+  Bot,
   Clock,
   Download,
   ExternalLink,
@@ -18,7 +19,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { format } from "date-fns"
-import React, { useEffect, useState } from "react"
+import React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -37,8 +38,6 @@ import {
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { getSmartReplySuggestions } from "@/ai/flows/smart-reply-suggestions"
-import { Skeleton } from "./ui/skeleton"
 import { useToast } from "@/hooks/use-toast"
 import { sendEmail } from "@/app/actions"
 import {
@@ -59,8 +58,6 @@ const formSchema = z.object({
 
 export function MailDisplay({ mail }: MailDisplayProps) {
   const { toast } = useToast()
-  const [suggestions, setSuggestions] = useState<string[]>([])
-  const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -70,25 +67,6 @@ export function MailDisplay({ mail }: MailDisplayProps) {
   })
 
   const { isSubmitting } = form.formState
-
-  useEffect(() => {
-    if (mail) {
-      form.reset({ body: "" });
-      setIsLoadingSuggestions(true)
-      setSuggestions([])
-      getSmartReplySuggestions({ emailContent: mail.body })
-        .then((output) => {
-          setSuggestions(output.suggestions || [])
-        })
-        .catch((error) => {
-          console.error("Error fetching smart replies:", error)
-          setSuggestions([])
-        })
-        .finally(() => {
-          setIsLoadingSuggestions(false)
-        })
-    }
-  }, [mail, form])
 
   if (!mail) {
     return (
@@ -271,26 +249,9 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                 )}
               />
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {isLoadingSuggestions &&
-                    Array.from({ length: 3 }).map((_, i) => (
-                      <Skeleton key={i} className="h-9 w-24 rounded-md" />
-                    ))}
-                  {!isLoadingSuggestions &&
-                    suggestions.map((suggestion) => (
-                      <Button
-                        key={suggestion}
-                        variant="secondary"
-                        size="sm"
-                        className="rounded-full"
-                        onClick={(e) => {
-                          e.preventDefault()
-                          form.setValue("body", suggestion)
-                        }}
-                      >
-                        {suggestion}
-                      </Button>
-                    ))}
+                <div className="flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm text-slate-600">
+                  <Bot className="h-4 w-4 text-primary" />
+                  <span>Hello there, I am Neup.AI, you're assistant.</span>
                 </div>
                 <Button
                   type="submit"

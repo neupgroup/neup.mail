@@ -1,64 +1,94 @@
-import { collection, getDocs, addDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { collection, getDocs, Timestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Account, Mail } from '@/lib/types';
 import { accounts as mockAccounts, mails as mockMails } from '@/lib/data';
-import imaps from 'imap-simple';
-import { simpleParser } from 'mailparser';
 
-// A check to see if services are configured.
 const isFirestoreConfigured = !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-// Check if IMAP is configured and not using placeholder values.
-const isImapConfigured = !!process.env.IMAP_HOST &&
-                         process.env.IMAP_HOST !== 'your-imap-server.com' &&
-                         !!process.env.IMAP_USER &&
-                         !!process.env.IMAP_PASSWORD;
+const mailerBaseUrl = process.env.MAILER_BASE_URL;
+const mailerApiToken = process.env.MAILER_API_TOKEN;
 
-async function fetchMailsFromImap(): Promise<Mail[]> {
-  console.log("Attempting to fetch emails from IMAP server...");
-  const config = {
-    imap: {
-      user: process.env.IMAP_USER!,
-      password: process.env.IMAP_PASSWORD!,
-      host: process.env.IMAP_HOST!,
-      port: parseInt(process.env.IMAP_PORT || '993', 10),
-      tls: process.env.IMAP_TLS !== 'false',
-      authTimeout: 5000,
-    },
+type MailerMessage = {
+  id: string;
+  from: string;
+  to: string[];
+  subject: string;
+  text: string;
+  date: string;
+  read: boolean;
+  labels: string[];
+};
+
+type SendMailInput = {
+  to: string;
+  subject: string;
+  body: string;
+};
+
+function mailerHeaders(): HeadersInit {
+  const headers: HeadersInit = {
+    Accept: "application/json",
   };
 
-  try {
-    const connection = await imaps.connect(config);
-    await connection.openBox('INBOX');
+  if (mailerApiToken) {
+    headers.Authorization = `Bearer ${mailerApiToken}`;
+  }
 
-    const searchCriteria = ['ALL'];
-    const fetchOptions = { bodies: [''] };
-    const messages = await connection.search(searchCriteria, fetchOptions);
-    
-    const mails: Mail[] = [];
-    for (const item of messages) {
-      const all = item.parts.find(part => part.which === '');
-      if (all) {
-        const parsed = await simpleParser(all.body);
-        mails.push({
-          id: `imap-${item.attributes.uid}`,
-          name: parsed.from?.text || 'No Sender',
-          email: parsed.from?.value[0]?.address || 'no-sender@example.com',
-          subject: parsed.subject || 'No Subject',
-          text: parsed.text || '',
-          body: parsed.html || parsed.textAsHtml || '',
-          date: parsed.date?.toISOString() || new Date().toISOString(),
-          read: item.attributes.flags.includes('\\Seen'),
-          labels: item.attributes.flags.map(f => f.replace(/^\\/, '')).filter(f => f.toLowerCase() !== 'seen'),
-        });
-      }
+  return headers;
+}
+
+async function fetchMailsFromMailer(): Promise<Mail[]> {
+  if (!mailerBaseUrl) {
+    return [];
+  }
+
+  try {
+    const response = await fetch(`${mailerBaseUrl}/v1/messages`, {
+      headers: mailerHeaders(),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      console.error("Mailer failed to fetch messages:", response.status, await response.text());
+      return [];
     }
 
-    connection.end();
-    return mails.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const messages = (await response.json()) as MailerMessage[];
+    return messages.map(mapMailerMessage);
   } catch (error) {
-    console.error("Failed to fetch emails via IMAP:", error);
-    return []; // Return empty array on failure
+    console.error("Failed to fetch messages from mailer:", error);
+    return [];
   }
+}
+
+function mapMailerMessage(message: MailerMessage): Mail {
+  const from = parseMailerFrom(message.from);
+
+  return {
+    id: message.id,
+    name: from.name,
+    email: from.email,
+    subject: message.subject || "No Subject",
+    text: message.text || "",
+    body: message.text || "",
+    date: message.date || new Date().toISOString(),
+    read: message.read,
+    labels: message.labels || [],
+  };
+}
+
+function parseMailerFrom(from: string) {
+  const match = from.match(/^(.*)<([^>]+)>$/);
+  if (!match) {
+    return {
+      name: from || "No Sender",
+      email: from || "no-sender@example.com",
+    };
+  }
+
+  return {
+    name: match[1].trim().replace(/^"|"$/g, "") || match[2].trim(),
+    email: match[2].trim(),
+  };
 }
 
 export async function getAccounts(): Promise<Account[]> {
@@ -82,14 +112,12 @@ export async function getAccounts(): Promise<Account[]> {
 }
 
 export async function getMails(): Promise<Mail[]> {
-  // If IMAP is configured, use it as the primary source for emails.
-  if (isImapConfigured) {
-    return fetchMailsFromImap();
+  if (mailerBaseUrl) {
+    return fetchMailsFromMailer();
   }
 
-  // If IMAP is not configured, fall back to Firestore.
   if (isFirestoreConfigured) {
-    console.log("IMAP not configured. Using Firestore for mail data.");
+    console.log("Mailer not configured. Using Firestore for mail data.");
     try {
       const mailsCollection = collection(db, 'mails');
       const mailSnapshot = await getDocs(mailsCollection);
@@ -114,21 +142,27 @@ export async function getMails(): Promise<Mail[]> {
   return mockMails;
 }
 
-export async function addMail(mail: Omit<Mail, 'id' | 'date' | 'read'>): Promise<void> {
-    // If Firebase is not configured, log and do not attempt to add the document.
-    if (!isFirestoreConfigured) {
-      console.log("Firebase not configured. Skipping addMail.");
-      return;
-    }
-    try {
-      const mailsCollection = collection(db, 'mails');
-      await addDoc(mailsCollection, {
-        ...mail,
-        date: serverTimestamp(),
-        read: true, // Sent mail is considered read
-      });
-    } catch (error) {
-      console.error("Error adding mail: ", error);
-      throw new Error("Could not save email to database.");
-    }
+export async function sendMail(input: SendMailInput): Promise<void> {
+  if (!mailerBaseUrl) {
+    throw new Error("MAILER_BASE_URL environment variable is not set.");
+  }
+
+  const response = await fetch(`${mailerBaseUrl}/v1/send`, {
+    method: "POST",
+    headers: {
+      ...mailerHeaders(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      to: [input.to],
+      subject: input.subject,
+      text: input.body,
+      html: input.body.replace(/\n/g, "<br>"),
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(error || "Mailer failed to send email.");
+  }
 }

@@ -29,7 +29,7 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-10 w-10 p-0")}>
+        <Button variant="ghost" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-9 w-9 p-0")}>
           <Avatar className="h-9 w-9">
             <AvatarImage alt={account?.name} />
             <AvatarFallback className="bg-slate-900 text-xs font-semibold text-white">

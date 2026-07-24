@@ -14,13 +14,13 @@ export default async function MailPage() {
   const mails = await getMails()
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#eef1f5] p-2">
+    <div className="h-screen w-screen overflow-hidden bg-white">
       <Mail
         accounts={accounts}
         mails={mails}
         defaultLayout={defaultLayout}
         defaultCollapsed={defaultCollapsed}
-        navCollapsedSize={4}
+        navCollapsedSize={3}
       />
     </div>
   )

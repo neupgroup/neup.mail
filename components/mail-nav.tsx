@@ -11,8 +11,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { MailCompose } from "./mail-compose"
-import { UserNav } from "./user-nav"
-import type { Account } from "@/lib/types"
 
 interface NavProps {
   isCollapsed: boolean
@@ -22,16 +20,18 @@ interface NavProps {
     icon: LucideIcon
     variant: "default" | "ghost"
   }[]
-  account?: Account
   showHeader?: boolean
   sectionTitle?: string
 }
 
-export function MailNav({ links, isCollapsed, account, showHeader = true, sectionTitle }: NavProps) {
+export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }: NavProps) {
   return (
     <div
       data-collapsed={isCollapsed}
-      className="group flex flex-col gap-4 bg-white px-4 py-4 data-[collapsed=true]:px-2 data-[collapsed=true]:py-3"
+      className={cn(
+        "group flex flex-col gap-4 bg-white px-4 py-4",
+        isCollapsed && "items-center gap-3 px-0 py-4"
+      )}
     >
       {showHeader && (
         <>
@@ -41,11 +41,8 @@ export function MailNav({ links, isCollapsed, account, showHeader = true, sectio
                 neup<span className="text-primary">.email</span>
               </h1>
             )}
-            <div className={cn(isCollapsed ? "flex w-full justify-center" : "hidden")}>
-              <UserNav isCollapsed={isCollapsed} account={account} />
-            </div>
           </div>
-          <div>
+          <div className={cn(isCollapsed && "flex w-full justify-center")}>
             <MailCompose isCollapsed={isCollapsed} />
           </div>
         </>
@@ -56,7 +53,7 @@ export function MailNav({ links, isCollapsed, account, showHeader = true, sectio
           <Plus className="h-4 w-4" />
         </div>
       )}
-      <nav className="grid gap-1 group-[[data-collapsed=true]]:justify-center">
+      <nav className={cn("grid gap-1", isCollapsed && "w-full justify-items-center gap-3")}>
         {links.map((link, index) =>
           isCollapsed ? (
             <Tooltip key={index} delayDuration={0}>
@@ -65,7 +62,7 @@ export function MailNav({ links, isCollapsed, account, showHeader = true, sectio
                   href="#"
                   className={cn(
                     buttonVariants({ variant: link.variant, size: "icon" }),
-                    "h-10 w-10 rounded-xl text-slate-600",
+                    "h-9 w-9 rounded-lg p-0 text-slate-600",
                     link.variant === "default" &&
                       "bg-primary text-white shadow-sm hover:bg-primary/90 hover:text-white"
                   )}

@@ -80,7 +80,7 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
           variant="default"
           className={cn(
             "h-12 w-full rounded-lg bg-primary text-base font-semibold shadow-[0_10px_30px_rgba(79,70,229,0.30)] hover:bg-primary/90",
-            isCollapsed && "h-10 w-10 p-0"
+            isCollapsed && "h-9 w-9 rounded-lg p-0"
           )}
         >
           {isCollapsed ? (

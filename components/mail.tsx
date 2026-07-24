@@ -70,7 +70,7 @@ export function Mail({
             sizes
           )}`
         }}
-        className="h-full max-h-screen items-stretch overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_20px_80px_rgba(15,23,42,0.10)]"
+        className="h-full max-h-screen items-stretch overflow-hidden bg-white"
       >
         <ResizablePanel
           defaultSize={defaultLayout[0]}
@@ -93,12 +93,11 @@ export function Mail({
           className={cn(
             "flex flex-col bg-white",
             isCollapsed &&
-              "min-w-[50px] transition-all duration-300 ease-in-out"
+              "min-w-[56px] transition-all duration-300 ease-in-out"
           )}
         >
           <MailNav
             isCollapsed={isCollapsed}
-            account={accounts.length > 0 ? accounts[0] : undefined}
             links={[
               {
                 title: "Inbox",

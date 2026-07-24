@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   AlertCircle,
   Archive,
@@ -99,9 +100,11 @@ export function Mail({
               <HelpCircle className="h-5 w-5" />
               <span className="sr-only">Help</span>
             </Button>
-            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
-              <Settings className="h-5 w-5" />
-              <span className="sr-only">Settings</span>
+            <Button asChild variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+              <Link href="/settings/accounts">
+                <Settings className="h-5 w-5" />
+                <span className="sr-only">Settings</span>
+              </Link>
             </Button>
             <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
               <Moon className="h-5 w-5" />

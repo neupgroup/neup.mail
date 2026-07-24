@@ -1,13 +1,13 @@
 "use client"
 
-import { ComponentProps } from "react"
-import { formatDistanceToNow } from "date-fns"
+import { format, formatDistanceToNow, isThisYear, isToday, isYesterday } from "date-fns"
+import { Paperclip, Star } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useMail } from "@/hooks/use-mail"
 import type { Mail } from "@/lib/types"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 interface MailListProps {
   items: Mail[]
@@ -17,14 +17,14 @@ export function MailList({ items }: MailListProps) {
   const [mail, setMail] = useMail()
 
   return (
-    <ScrollArea className="h-screen">
-      <div className="flex flex-col gap-2 p-4 pt-0">
+    <ScrollArea className="h-full">
+      <div className="flex flex-col">
         {items.map((item) => (
           <button
             key={item.id}
             className={cn(
-              "flex flex-col items-start gap-2 rounded-lg border p-3 text-left text-sm transition-all hover:bg-accent",
-              mail.selected === item.id && "bg-accent"
+              "group flex min-h-[104px] items-center gap-4 border-b border-border/70 px-5 py-4 text-left transition-colors hover:bg-slate-50",
+              mail.selected === item.id && "bg-primary/5 shadow-[inset_4px_0_0_hsl(var(--primary))]"
             )}
             onClick={() =>
               setMail({
@@ -33,41 +33,35 @@ export function MailList({ items }: MailListProps) {
               })
             }
           >
-            <div className="flex w-full flex-col gap-1">
-              <div className="flex items-center">
-                <div className="flex items-center gap-2">
-                  <div className="font-semibold">{item.name}</div>
-                  {!item.read && (
-                    <span className="flex h-2 w-2 rounded-full bg-blue-600" />
-                  )}
+            <span
+              className={cn(
+                "h-2.5 w-2.5 shrink-0 rounded-full",
+                item.read ? "bg-transparent" : "bg-primary"
+              )}
+            />
+            <Avatar className="h-10 w-10 shrink-0">
+              <AvatarFallback className={cn("font-semibold text-white", avatarTone(item.name))}>
+                {getInitials(item.name)}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold text-slate-950">{item.name}</div>
+                  <div className="mt-1 truncate text-sm font-semibold text-slate-900">{item.subject}</div>
                 </div>
-                <div
-                  className={cn(
-                    "ml-auto text-xs",
-                    mail.selected === item.id
-                      ? "text-foreground"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {formatDistanceToNow(new Date(item.date), {
-                    addSuffix: true,
-                  })}
+                <div className="shrink-0 text-xs text-slate-500">
+                  {formatMailDate(item.date)}
                 </div>
               </div>
-              <div className="text-xs font-medium">{item.subject}</div>
-            </div>
-            <div className="line-clamp-2 text-xs text-muted-foreground">
-              {item.text.substring(0, 300)}
-            </div>
-            {item.labels.length ? (
-              <div className="flex items-center gap-2">
-                {item.labels.map((label) => (
-                  <Badge key={label} variant={getBadgeVariantFromLabel(label)}>
-                    {label}
-                  </Badge>
-                ))}
+              <div className="mt-1 line-clamp-1 text-sm text-slate-500">
+                {item.text}
               </div>
-            ) : null}
+            </div>
+            {item.labels.includes("updates") && (
+              <Paperclip className="h-4 w-4 shrink-0 text-slate-400" />
+            )}
+            <Star className="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-amber-400" />
           </button>
         ))}
       </div>
@@ -75,16 +69,40 @@ export function MailList({ items }: MailListProps) {
   )
 }
 
-function getBadgeVariantFromLabel(
-  label: string
-): ComponentProps<typeof Badge>["variant"] {
-  if (["work"].includes(label.toLowerCase())) {
-    return "default"
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .map((chunk) => chunk[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
+}
+
+function avatarTone(seed: string) {
+  const tones = [
+    "bg-violet-500",
+    "bg-emerald-400",
+    "bg-sky-500",
+    "bg-rose-500",
+    "bg-orange-500",
+  ]
+  return tones[seed.length % tones.length]
+}
+
+function formatMailDate(date: string) {
+  const value = new Date(date)
+
+  if (isToday(value)) {
+    return format(value, "p")
   }
 
-  if (["personal"].includes(label.toLowerCase())) {
-    return "outline"
+  if (isYesterday(value)) {
+    return "Yesterday"
   }
 
-  return "secondary"
+  if (isThisYear(value)) {
+    return formatDistanceToNow(value, { addSuffix: true })
+  }
+
+  return format(value, "MMM d")
 }

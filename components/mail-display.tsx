@@ -2,11 +2,20 @@
 
 import {
   Archive,
-  ArchiveX,
+  Clock,
+  Download,
+  ExternalLink,
+  FileText,
+  Folder,
   Forward,
+  Inbox,
   MoreVertical,
-  Reply,
   ReplyAll,
+  Reply,
+  ShieldCheck,
+  Star,
+  Tag,
+  Trash2,
 } from "lucide-react"
 import { format } from "date-fns"
 import React, { useEffect, useState } from "react"
@@ -27,7 +36,6 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { getSmartReplySuggestions } from "@/ai/flows/smart-reply-suggestions"
 import { Skeleton } from "./ui/skeleton"
@@ -84,7 +92,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
 
   if (!mail) {
     return (
-      <div className="p-8 text-center text-muted-foreground">
+      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
         No message selected
       </div>
     )
@@ -115,37 +123,41 @@ export function MailDisplay({ mail }: MailDisplayProps) {
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center p-2">
-        <div className="flex items-center gap-2">
+    <div className="flex h-full flex-col bg-white">
+      <div className="flex h-[72px] shrink-0 items-center border-b border-border/80 px-5 text-slate-600">
+        <div className="flex items-center gap-3">
           <Button variant="ghost" size="icon" disabled={!mail}>
             <Archive className="h-4 w-4" />
             <span className="sr-only">Archive</span>
           </Button>
           <Button variant="ghost" size="icon" disabled={!mail}>
-            <ArchiveX className="h-4 w-4" />
-            <span className="sr-only">Move to junk</span>
+            <ShieldCheck className="h-4 w-4" />
+            <span className="sr-only">Report spam</span>
           </Button>
-          <Separator orientation="vertical" className="mx-1 h-6" />
+          <Button variant="ghost" size="icon" disabled={!mail}>
+            <Trash2 className="h-4 w-4" />
+            <span className="sr-only">Delete</span>
+          </Button>
+          <Button variant="ghost" size="icon" disabled={!mail}>
+            <Inbox className="h-4 w-4" />
+            <span className="sr-only">Mark unread</span>
+          </Button>
+          <Button variant="ghost" size="icon" disabled={!mail}>
+            <Clock className="h-4 w-4" />
+            <span className="sr-only">Snooze</span>
+          </Button>
+          <Button variant="ghost" size="icon" disabled={!mail}>
+            <Folder className="h-4 w-4" />
+            <span className="sr-only">Move</span>
+          </Button>
+          <Button variant="ghost" size="icon" disabled={!mail}>
+            <Tag className="h-4 w-4" />
+            <span className="sr-only">Label</span>
+          </Button>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <Button variant="ghost" size="icon" disabled={!mail}>
-            <Reply className="h-4 w-4" />
-            <span className="sr-only">Reply</span>
-          </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
-            <ReplyAll className="h-4 w-4" />
-            <span className="sr-only">Reply all</span>
-          </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
-            <Forward className="h-4 w-4" />
-            <span className="sr-only">Forward</span>
-          </Button>
-        </div>
-        <Separator orientation="vertical" className="mx-2 h-6" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" disabled={!mail}>
+            <Button variant="ghost" size="icon" disabled={!mail} className="ml-auto">
               <MoreVertical className="h-4 w-4" />
               <span className="sr-only">More</span>
             </Button>
@@ -158,41 +170,90 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <Separator />
-      <div className="flex flex-1 flex-col">
-        <div className="flex items-start p-4">
-          <div className="flex items-start gap-4 text-sm">
-            <Avatar>
+      <div className="min-h-0 flex-1 overflow-y-auto px-7 py-7">
+        <div className="mb-8 flex items-center gap-3">
+          <h2 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-normal text-slate-950">
+            {mail.subject}
+          </h2>
+          <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+            Inbox
+          </span>
+          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+            <Star className="h-5 w-5" />
+            <span className="sr-only">Star thread</span>
+          </Button>
+          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+            <ExternalLink className="h-5 w-5" />
+            <span className="sr-only">Open in new window</span>
+          </Button>
+        </div>
+        <div className="flex items-start">
+          <div className="flex min-w-0 items-start gap-4 text-sm">
+            <Avatar className="h-10 w-10">
               <AvatarImage alt={mail.name} />
-              <AvatarFallback>
-                {mail.name
-                  .split(" ")
-                  .map((chunk) => chunk[0])
-                  .join("")}
+              <AvatarFallback className="bg-violet-500 font-semibold text-white">
+                {getInitials(mail.name)}
               </AvatarFallback>
             </Avatar>
-            <div className="grid gap-1">
-              <div className="font-semibold">{mail.name}</div>
-              <div className="line-clamp-1 text-xs">{mail.subject}</div>
-              <div className="line-clamp-1 text-xs">
-                <span className="font-medium">Reply-To:</span> {mail.email}
+            <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="font-semibold text-slate-950">{mail.name}</div>
+                <div className="truncate text-sm text-slate-500">{mail.email}</div>
+              </div>
+              <div className="mt-1 text-sm text-slate-500">
+                to me
               </div>
             </div>
           </div>
           {mail.date && (
-            <div className="ml-auto text-xs text-muted-foreground">
-              {format(new Date(mail.date), "PPpp")}
+            <div className="ml-auto shrink-0 pl-4 text-sm text-slate-500">
+              {format(new Date(mail.date), "p")} ({format(new Date(mail.date), "PP")})
             </div>
           )}
         </div>
-        <Separator />
-        <div className="flex-1 whitespace-pre-wrap p-4 text-sm">
+        <div className="max-w-3xl whitespace-pre-wrap py-10 text-base leading-7 text-slate-950">
           {mail.body}
         </div>
-        <Separator className="mt-auto" />
-        <div className="p-4">
+        <div className="border-t border-border/80 py-7">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="font-semibold text-slate-900">1 Attachments</span>
+            <span className="text-slate-400">•</span>
+            <span className="text-slate-500">Scanned by neup.email</span>
+            <ShieldCheck className="h-4 w-4 text-slate-400" />
+          </div>
+          <div className="mt-5 flex max-w-md items-center gap-4 rounded-lg border border-border bg-white p-4 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-red-50 text-red-600">
+              <FileText className="h-5 w-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm font-semibold text-slate-950">
+                {mail.subject.replace(/[^a-z0-9]+/gi, "_")}.pdf
+              </div>
+              <div className="mt-1 text-xs text-slate-500">1.2 MB</div>
+            </div>
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+              <Download className="h-4 w-4" />
+              <span className="sr-only">Download attachment</span>
+            </Button>
+          </div>
+        </div>
+        <div className="pb-7">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="button" variant="outline" className="rounded-full">
+                  <Reply className="mr-2 h-4 w-4" />
+                  Reply
+                </Button>
+                <Button type="button" variant="outline" className="rounded-full">
+                  <ReplyAll className="mr-2 h-4 w-4" />
+                  Reply all
+                </Button>
+                <Button type="button" variant="outline" className="rounded-full">
+                  <Forward className="mr-2 h-4 w-4" />
+                  Forward
+                </Button>
+              </div>
               <FormField
                 control={form.control}
                 name="body"
@@ -200,7 +261,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                   <FormItem>
                     <FormControl>
                       <Textarea
-                        className="p-4"
+                        className="min-h-24 rounded-xl p-4"
                         placeholder={`Reply to ${mail.name}...`}
                         {...field}
                       />
@@ -209,8 +270,8 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                   </FormItem>
                 )}
               />
-              <div className="flex items-center">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   {isLoadingSuggestions &&
                     Array.from({ length: 3 }).map((_, i) => (
                       <Skeleton key={i} className="h-9 w-24 rounded-md" />
@@ -219,8 +280,9 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                     suggestions.map((suggestion) => (
                       <Button
                         key={suggestion}
-                        variant="ghost"
+                        variant="secondary"
                         size="sm"
+                        className="rounded-full"
                         onClick={(e) => {
                           e.preventDefault()
                           form.setValue("body", suggestion)
@@ -233,7 +295,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                 <Button
                   type="submit"
                   size="sm"
-                  className="ml-auto"
+                  className="ml-auto rounded-full px-5"
                   disabled={isSubmitting || !form.formState.isValid}
                 >
                   {isSubmitting ? "Sending..." : "Send"}
@@ -245,4 +307,13 @@ export function MailDisplay({ mail }: MailDisplayProps) {
       </div>
     </div>
   )
+}
+
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .map((chunk) => chunk[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
 }

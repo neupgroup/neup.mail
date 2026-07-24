@@ -5,14 +5,21 @@ import {
   AlertCircle,
   Archive,
   ArchiveX,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
   File,
+  HelpCircle,
   Inbox,
-  MessagesSquare,
+  Menu,
+  Moon,
+  RefreshCw,
   Search,
   Send,
-  ShoppingCart,
+  Settings,
+  SlidersHorizontal,
+  Tag,
   Trash2,
-  Users2,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -26,10 +33,11 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
-import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { Button } from "@/components/ui/button"
+import { UserNav } from "@/components/user-nav"
 
 interface MailProps {
   accounts: Account[]
@@ -42,7 +50,7 @@ interface MailProps {
 export function Mail({
   accounts,
   mails,
-  defaultLayout = [265, 440, 655],
+  defaultLayout = [22, 34, 44],
   defaultCollapsed = false,
   navCollapsedSize,
 }: MailProps) {
@@ -50,10 +58,7 @@ export function Mail({
   const [mail] = useMail()
 
   const unreadCount = React.useMemo(() => mails.filter((item) => !item.read).length, [mails])
-  const socialCount = React.useMemo(() => mails.filter((m) => m.labels.includes("social")).length, [mails])
   const updatesCount = React.useMemo(() => mails.filter((m) => m.labels.includes("updates")).length, [mails])
-  const forumsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("forums")).length, [mails])
-  const shoppingCount = React.useMemo(() => mails.filter((m) => m.labels.includes("shopping")).length, [mails])
   const promotionsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("promotions")).length, [mails])
 
   return (
@@ -65,14 +70,14 @@ export function Mail({
             sizes
           )}`
         }}
-        className="h-full max-h-screen items-stretch"
+        className="h-full max-h-screen items-stretch overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_20px_80px_rgba(15,23,42,0.10)]"
       >
         <ResizablePanel
           defaultSize={defaultLayout[0]}
           collapsedSize={navCollapsedSize}
           collapsible={true}
-          minSize={15}
-          maxSize={20}
+          minSize={16}
+          maxSize={24}
           onCollapse={() => {
             setIsCollapsed(true)
             document.cookie = `react-resizable-panels:collapsed=${JSON.stringify(
@@ -86,6 +91,7 @@ export function Mail({
             )}`
           }}
           className={cn(
+            "flex flex-col bg-white",
             isCollapsed &&
               "min-w-[50px] transition-all duration-300 ease-in-out"
           )}
@@ -96,14 +102,20 @@ export function Mail({
             links={[
               {
                 title: "Inbox",
-                label: mails.length.toString(),
+                label: unreadCount ? unreadCount.toString() : "",
                 icon: Inbox,
                 variant: "default",
               },
               {
-                title: "Drafts",
+                title: "Starred",
                 label: "",
-                icon: File,
+                icon: CheckCircle2,
+                variant: "ghost",
+              },
+              {
+                title: "Snoozed",
+                label: "",
+                icon: Clock,
                 variant: "ghost",
               },
               {
@@ -113,8 +125,20 @@ export function Mail({
                 variant: "ghost",
               },
               {
-                title: "Junk",
+                title: "Drafts",
+                label: "3",
+                icon: File,
+                variant: "ghost",
+              },
+              {
+                title: "All Mail",
                 label: "",
+                icon: Archive,
+                variant: "ghost",
+              },
+              {
+                title: "Spam",
+                label: "7",
                 icon: ArchiveX,
                 variant: "ghost",
               },
@@ -124,94 +148,166 @@ export function Mail({
                 icon: Trash2,
                 variant: "ghost",
               },
-              {
-                title: "Archive",
-                label: "",
-                icon: Archive,
-                variant: "ghost",
-              },
             ]}
           />
-          <Separator />
           <MailNav
             isCollapsed={isCollapsed}
             showHeader={false}
+            sectionTitle="Folders"
             links={[
               {
-                title: "Social",
-                label: socialCount ? socialCount.toString() : "",
-                icon: Users2,
+                title: "Work",
+                label: "",
+                icon: File,
                 variant: "ghost",
               },
               {
-                title: "Updates",
-                label: updatesCount ? updatesCount.toString() : "",
-                icon: AlertCircle,
+                title: "Personal",
+                label: "",
+                icon: File,
                 variant: "ghost",
               },
               {
-                title: "Forums",
-                label: forumsCount ? forumsCount.toString() : "",
-                icon: MessagesSquare,
+                title: "Invoices",
+                label: "",
+                icon: File,
                 variant: "ghost",
               },
               {
-                title: "Shopping",
-                label: shoppingCount ? shoppingCount.toString() : "",
-                icon: ShoppingCart,
-                variant: "ghost",
-              },
-              {
-                title: "Promotions",
-                label: promotionsCount ? promotionsCount.toString() : "",
-                icon: Archive,
+                title: "Newsletters",
+                label: "",
+                icon: File,
                 variant: "ghost",
               },
             ]}
           />
-        </ResizablePanel>
-        <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={defaultLayout[1]} minSize={30}>
-          <Tabs defaultValue="all">
-            <div className="flex items-center px-4 py-2">
-              <h1 className="text-xl font-bold">Inbox</h1>
-              <TabsList className="ml-auto">
-                <TabsTrigger
-                  value="all"
-                  className="text-zinc-600 dark:text-zinc-200"
-                >
-                  All mail
-                </TabsTrigger>
-                <TabsTrigger
-                  value="unread"
-                  className="text-zinc-600 dark:text-zinc-200"
-                >
-                  Unread {unreadCount > 0 && `(${unreadCount})`}
-                </TabsTrigger>
-              </TabsList>
-            </div>
-            <Separator />
-            <div className="bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-              <form>
-                <div className="relative">
-                  <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search" className="pl-8" />
+          {!isCollapsed && (
+            <div className="mt-auto p-4">
+              <div className="rounded-lg border border-border bg-white p-4 text-sm shadow-sm">
+                <div className="font-medium text-slate-700">Storage</div>
+                <div className="mt-3 text-xs text-slate-500">2.45 GB of 10 GB used</div>
+                <div className="mt-4 h-2 rounded-full bg-slate-200">
+                  <div className="h-2 w-[25%] rounded-full bg-primary" />
                 </div>
-              </form>
+                <a href="#" className="mt-5 block text-sm font-medium text-primary">
+                  Manage storage
+                </a>
+              </div>
             </div>
-            <TabsContent value="all" className="m-0">
-              <MailList items={mails} />
-            </TabsContent>
-            <TabsContent value="unread" className="m-0">
-              <MailList items={mails.filter((item) => !item.read)} />
-            </TabsContent>
-          </Tabs>
+          )}
         </ResizablePanel>
-        <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={defaultLayout[2]}>
-          <MailDisplay
-            mail={mails.find((item) => item.id === mail.selected) || null}
-          />
+        <ResizableHandle className="w-px bg-border/70" />
+        <ResizablePanel defaultSize={defaultLayout[1] + defaultLayout[2]} minSize={60}>
+          <div className="flex h-full flex-col bg-white">
+            <header className="flex h-[92px] shrink-0 items-center gap-4 border-b border-border/80 px-6">
+              <div className="flex min-w-0 flex-1 items-center gap-4">
+                <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-500 lg:hidden">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+                <form className="w-full max-w-[420px]">
+                  <div className="relative">
+                    <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
+                    <Input
+                      placeholder="Search emails..."
+                      className="h-12 rounded-xl border-border/80 bg-slate-50/80 pl-12 pr-20 text-sm shadow-inner shadow-slate-200/40"
+                    />
+                    <div className="absolute right-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-md border border-border bg-white px-2 py-1 text-xs text-slate-400 shadow-sm sm:flex">
+                      <span>⌘</span>
+                      <span>K</span>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div className="ml-auto flex items-center gap-2 text-slate-600">
+                <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+                  <HelpCircle className="h-5 w-5" />
+                  <span className="sr-only">Help</span>
+                </Button>
+                <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+                  <Settings className="h-5 w-5" />
+                  <span className="sr-only">Settings</span>
+                </Button>
+                <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+                  <Moon className="h-5 w-5" />
+                  <span className="sr-only">Toggle theme</span>
+                </Button>
+                <UserNav account={accounts.length > 0 ? accounts[0] : undefined} />
+              </div>
+            </header>
+            <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
+              <ResizablePanel defaultSize={defaultLayout[1]} minSize={32}>
+                <Tabs defaultValue="primary" className="flex h-full flex-col">
+                  <TabsList className="grid h-[72px] shrink-0 grid-cols-3 rounded-none border-b border-border/80 bg-white p-0">
+                    <TabsTrigger
+                      value="primary"
+                      className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                    >
+                      <Inbox className="mr-2 h-4 w-4" />
+                      Primary
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="promotions"
+                      className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                    >
+                      <Tag className="mr-2 h-4 w-4" />
+                      Promotions
+                      {!!promotionsCount && (
+                        <span className="ml-2 rounded-md bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">
+                          {promotionsCount} new
+                        </span>
+                      )}
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="updates"
+                      className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                    >
+                      <AlertCircle className="mr-2 h-4 w-4" />
+                      Updates
+                      {!!updatesCount && (
+                        <span className="ml-2 rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+                          {updatesCount}
+                        </span>
+                      )}
+                    </TabsTrigger>
+                  </TabsList>
+                  <div className="flex h-16 shrink-0 items-center border-b border-border/70 px-4 text-slate-500">
+                    <div className="flex items-center gap-2">
+                      <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span className="sr-only">Select messages</span>
+                      </Button>
+                      <ChevronDown className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <RefreshCw className="h-4 w-4" />
+                        <span className="sr-only">Refresh</span>
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <SlidersHorizontal className="h-4 w-4" />
+                        <span className="sr-only">Filter</span>
+                      </Button>
+                    </div>
+                    <div className="ml-auto text-sm text-slate-500">1-50 of {mails.length}</div>
+                  </div>
+                  <TabsContent value="primary" className="m-0 min-h-0 flex-1">
+                    <MailList items={mails} />
+                  </TabsContent>
+                  <TabsContent value="promotions" className="m-0 min-h-0 flex-1">
+                    <MailList items={mails.filter((item) => item.labels.includes("promotions"))} />
+                  </TabsContent>
+                  <TabsContent value="updates" className="m-0 min-h-0 flex-1">
+                    <MailList items={mails.filter((item) => item.labels.includes("updates"))} />
+                  </TabsContent>
+                </Tabs>
+              </ResizablePanel>
+              <ResizableHandle className="w-px bg-border/70" />
+              <ResizablePanel defaultSize={defaultLayout[2]} minSize={38}>
+                <MailDisplay
+                  mail={mails.find((item) => item.id === mail.selected) || null}
+                />
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </div>
         </ResizablePanel>
       </ResizablePanelGroup>
     </TooltipProvider>

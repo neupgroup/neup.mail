@@ -3,7 +3,7 @@ import * as React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { FilePlus2 } from "lucide-react"
+import { Pencil } from "lucide-react"
 
 import {
   Dialog,
@@ -79,18 +79,18 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
         <Button
           variant="default"
           className={cn(
-            "w-full",
-            isCollapsed && "h-9 w-9 p-0"
+            "h-12 w-full rounded-lg bg-primary text-base font-semibold shadow-[0_10px_30px_rgba(79,70,229,0.30)] hover:bg-primary/90",
+            isCollapsed && "h-10 w-10 p-0"
           )}
         >
           {isCollapsed ? (
             <>
-              <FilePlus2 className="h-4 w-4" />
+              <Pencil className="h-4 w-4" />
               <span className="sr-only">Compose</span>
             </>
           ) : (
             <>
-              <FilePlus2 className="mr-2 h-4 w-4" />
+              <Pencil className="mr-2 h-4 w-4" />
               Compose
             </>
           )}

@@ -6,6 +6,7 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { ChevronDown } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,18 +21,18 @@ import { cn } from "@/lib/utils"
 import type { Account } from "@/lib/types"
 
 interface UserNavProps {
-  isCollapsed: boolean
+  isCollapsed?: boolean
   account?: Account
 }
 
-export function UserNav({ isCollapsed, account }: UserNavProps) {
+export function UserNav({ isCollapsed = false, account }: UserNavProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className={cn("relative h-8 w-8 rounded-full", isCollapsed && "h-9 w-9")}>
-          <Avatar className="h-8 w-8">
+        <Button variant="ghost" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-10 w-10 p-0")}>
+          <Avatar className="h-9 w-9">
             <AvatarImage alt={account?.name} />
-            <AvatarFallback>
+            <AvatarFallback className="bg-slate-900 text-xs font-semibold text-white">
               {account?.name
                 ? account.name
                     .split(" ")
@@ -40,6 +41,12 @@ export function UserNav({ isCollapsed, account }: UserNavProps) {
                 : "NK"}
             </AvatarFallback>
           </Avatar>
+          {!isCollapsed && (
+            <>
+              <span className="absolute bottom-1 left-8 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+              <ChevronDown className="h-4 w-4 text-slate-500" />
+            </>
+          )}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>

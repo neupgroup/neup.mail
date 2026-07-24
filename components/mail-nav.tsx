@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { LucideIcon } from "lucide-react"
+import { ChevronDown, LucideIcon, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -24,28 +24,39 @@ interface NavProps {
   }[]
   account?: Account
   showHeader?: boolean
+  sectionTitle?: string
 }
 
-export function MailNav({ links, isCollapsed, account, showHeader = true }: NavProps) {
+export function MailNav({ links, isCollapsed, account, showHeader = true, sectionTitle }: NavProps) {
   return (
     <div
       data-collapsed={isCollapsed}
-      className="group flex flex-col gap-4 py-2 data-[collapsed=true]:py-2 bg-background"
+      className="group flex flex-col gap-4 bg-white px-4 py-4 data-[collapsed=true]:px-2 data-[collapsed=true]:py-3"
     >
       {showHeader && (
         <>
-          <div className="flex items-center justify-between px-2">
-            {!isCollapsed && <h1 className="text-xl font-bold">neup mail</h1>}
-            <div className={cn(isCollapsed && "w-full flex justify-center")}>
-                <UserNav isCollapsed={isCollapsed} account={account} />
+          <div className="flex h-14 items-center justify-between">
+            {!isCollapsed && (
+              <h1 className="text-3xl font-bold tracking-normal text-slate-950">
+                neup<span className="text-primary">.email</span>
+              </h1>
+            )}
+            <div className={cn(isCollapsed ? "flex w-full justify-center" : "hidden")}>
+              <UserNav isCollapsed={isCollapsed} account={account} />
             </div>
           </div>
-          <div className="px-2">
+          <div>
             <MailCompose isCollapsed={isCollapsed} />
           </div>
         </>
       )}
-      <nav className="grid gap-1 px-2 group-[[data-collapsed=true]]:justify-center group-[[data-collapsed=true]]:px-2">
+      {sectionTitle && !isCollapsed && (
+        <div className="mt-2 flex items-center justify-between px-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <span>{sectionTitle}</span>
+          <Plus className="h-4 w-4" />
+        </div>
+      )}
+      <nav className="grid gap-1 group-[[data-collapsed=true]]:justify-center">
         {links.map((link, index) =>
           isCollapsed ? (
             <Tooltip key={index} delayDuration={0}>
@@ -54,9 +65,9 @@ export function MailNav({ links, isCollapsed, account, showHeader = true }: NavP
                   href="#"
                   className={cn(
                     buttonVariants({ variant: link.variant, size: "icon" }),
-                    "h-9 w-9",
+                    "h-10 w-10 rounded-xl text-slate-600",
                     link.variant === "default" &&
-                      "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white"
+                      "bg-primary text-white shadow-sm hover:bg-primary/90 hover:text-white"
                   )}
                 >
                   <link.icon className="h-4 w-4" />
@@ -79,8 +90,8 @@ export function MailNav({ links, isCollapsed, account, showHeader = true }: NavP
               className={cn(
                 buttonVariants({ variant: link.variant, size: "sm" }),
                 link.variant === "default" &&
-                  "dark:bg-muted dark:text-white dark:hover:bg-muted dark:hover:text-white",
-                "justify-start"
+                  "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary",
+                "h-11 justify-start rounded-lg px-3 text-[15px] font-medium text-slate-700"
               )}
             >
               <link.icon className="mr-2 h-4 w-4" />
@@ -90,7 +101,7 @@ export function MailNav({ links, isCollapsed, account, showHeader = true }: NavP
                   className={cn(
                     "ml-auto",
                     link.variant === "default" &&
-                      "text-background dark:text-white"
+                      "rounded-md bg-primary px-2 py-0.5 text-xs text-white"
                   )}
                 >
                   {link.label}
@@ -98,6 +109,16 @@ export function MailNav({ links, isCollapsed, account, showHeader = true }: NavP
               )}
             </Link>
           )
+        )}
+        {sectionTitle && !isCollapsed && (
+          <Link
+            href="#"
+            className="flex h-10 items-center gap-2 rounded-lg px-3 text-[15px] font-medium text-slate-700 hover:bg-accent hover:text-accent-foreground"
+          >
+            <ChevronDown className="h-4 w-4" />
+            More
+            <ChevronDown className="ml-auto h-3 w-3 text-slate-400" />
+          </Link>
         )}
       </nav>
     </div>

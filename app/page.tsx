@@ -1,6 +1,6 @@
 import { cookies } from "next/headers"
 import { getAccounts, getMails } from "@/services/mail"
-import { getOrCreateActiveAccount } from "@/services/account-settings"
+import { useAccount } from "@/services/account"
 import { Mail } from "@/components/mail"
 
 export default async function MailPage() {
@@ -13,7 +13,7 @@ export default async function MailPage() {
   const defaultCollapsed = collapsed ? JSON.parse(collapsed.value) : undefined
 
   const [activeAccount, accounts, mails] = await Promise.all([
-    getOrCreateActiveAccount(authAccount?.value),
+    useAccount(authAccount?.value),
     getAccounts(),
     getMails(),
   ])

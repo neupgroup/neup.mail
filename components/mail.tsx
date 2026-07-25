@@ -12,7 +12,6 @@ import {
   File,
   HelpCircle,
   Inbox,
-  MailIcon,
   Menu,
   Moon,
   RefreshCw,
@@ -76,8 +75,8 @@ export function Mail({
               <span className="sr-only">Open menu</span>
             </Button>
             <div className="flex shrink-0 items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white shadow-sm shadow-primary/30">
-                <MailIcon className="h-5 w-5" />
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm shadow-slate-200">
+                <img src="/logo.png" alt="Neup.Mail" className="h-full w-full object-contain" />
               </div>
               <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
                 Neup<span className="text-primary">.Mail</span>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, HelpCircle, KeyRound, Mail, MailIcon, Moon, Settings, Upload } from "lucide-react";
+import { Download, HelpCircle, KeyRound, Mail, Moon, Settings, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -13,8 +13,8 @@ export default function SettingsLayout({
       <header className="relative z-10 flex h-16 shrink-0 items-center gap-4 border-b border-border/80 bg-white px-6 shadow-md shadow-slate-200/70">
         <div className="flex min-w-0 flex-1 items-center gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white shadow-sm shadow-primary/30">
-              <MailIcon className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm shadow-slate-200">
+              <img src="/logo.png" alt="Neup.Mail" className="h-full w-full object-contain" />
             </div>
             <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
               Neup<span className="text-primary">.Mail</span>

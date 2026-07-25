@@ -29,8 +29,7 @@ export default async function AccountsSettingsPage() {
   const { accounts, mailboxes } = await getAccountSettings();
 
   return (
-    <main className="h-screen overflow-y-auto bg-slate-50">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6">
         <header className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-normal text-slate-950">
@@ -208,8 +207,7 @@ export default async function AccountsSettingsPage() {
             </CardContent>
           </Card>
         </section>
-      </div>
-    </main>
+    </div>
   );
 }
 

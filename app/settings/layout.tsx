@@ -17,7 +17,7 @@ export default function SettingsLayout({
               <MailIcon className="h-5 w-5" />
             </div>
             <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
-              neup<span className="text-primary">.mail</span>
+              Neup<span className="text-primary">.Mail</span>
             </div>
           </Link>
         </div>

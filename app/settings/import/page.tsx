@@ -28,7 +28,7 @@ export default function ImportSettingsPage() {
             Import
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Bring mailboxes and mail data into neup.mail.
+            Bring mailboxes and mail data into Neup.Mail.
           </p>
         </div>
       </header>

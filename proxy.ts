@@ -1,29 +1,25 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { authenticateNeupIdToken, verifyNeupIdToken } from '@/logica/neupid';
+import { verifyNeupIdToken } from '@/logica/neupid';
 
-const AUTH_COOKIE_NAME = 'auth_account';
+
+// Authentication start URL for NeupID
 const AUTH_START_URL = 'https://localhost:2226/account/auth/start';
 
+
+// Function to create a redirect response to the NeupID authentication start URL
 function createAuthRedirect(request: NextRequest): NextResponse {
   const redirectUrl = new URL(AUTH_START_URL);
-  redirectUrl.searchParams.set('autheticatesTo', request.nextUrl.href);
+  redirectUrl.searchParams.set('app', 'neup.mail');
+  redirectUrl.searchParams.set('authenticatesTo', request.url);
   return NextResponse.redirect(redirectUrl, 307);
 }
 
-async function isAuthenticated(token: string | undefined): Promise<boolean> {
-  const publicKey = process.env.NEUPID_PUBLIC_KEY
-    ?? process.env.NEUP_AUTH_PUBLIC_KEY
-    ?? process.env.AUTH_PUBLIC_KEY;
+
+// Function to check if the provided token is valid by verifying it with the public key
+async function isTokenValid(token: string | undefined): Promise<boolean> {
+  const publicKey = process.env.NEUP_AUTH_PUBLIC_KEY;
 
   try {
-    if (process.env.NEUP_AUTH_URL?.trim()) {
-      const result = await authenticateNeupIdToken(token, {
-        publicKey,
-        verifyLocally: Boolean(publicKey?.trim()),
-      });
-      return result.authenticated;
-    }
-
     const result = await verifyNeupIdToken(token, { publicKey });
     return result.valid;
   } catch {
@@ -31,10 +27,13 @@ async function isAuthenticated(token: string | undefined): Promise<boolean> {
   }
 }
 
-export async function proxy(request: NextRequest) {
-  const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
-  if (await isAuthenticated(token)) {
+// Main proxy function that checks for the auth_account cookie and verifies the token
+export async function proxy(request: NextRequest) {
+  // Retrieve the token from the auth_account cookie
+  const token = request.cookies.get("auth_account")?.value;
+
+  if (await isTokenValid(token)) {
     return NextResponse.next();
   }
 

@@ -1,6 +1,6 @@
-# Neup Mailer
+# Neup.Mail Mailer
 
-Neup Mailer is the dumb mail transport service for `neup.mail`.
+Neup.Mail Mailer is the dumb mail transport service for Neup.Mail.
 
 It owns only mail I/O:
 

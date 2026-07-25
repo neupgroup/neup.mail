@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack --port 6245",
+    "dev": "next dev --turbopack --port 6245 --experimental-https",
     "build": "next build",
     "start": "next start --port 6245",
     "lint": "next lint",

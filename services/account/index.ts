@@ -1,6 +1,7 @@
 import { prisma } from "@/core/database/prisma";
 import { createIndividualConnection } from "@/logica/neupid/connections";
 import { getNeupConnectionAccountInfo } from "@/logica/neupid";
+import { getNeupBridgeEnvironment } from "@/logica/neupid/api";
 
 export type ActiveAccount = {
   id: string;
@@ -101,41 +102,6 @@ function getAccountIdentity(authAccountToken: string | null | undefined): Accoun
   };
 }
 
-function resolveNeupAuthUrl(): string | null {
-  const configuredUrl = process.env.NEUP_AUTH_URL?.trim();
-  if (configuredUrl) return configuredUrl;
-
-  const authApiBasePath = process.env.AUTH_API_BASEPATH?.trim();
-  if (!authApiBasePath) return null;
-
-  try {
-    const url = new URL(authApiBasePath);
-    url.pathname = url.pathname.replace(/\/bridge\/?$/, "") || "/";
-    url.search = "";
-    url.hash = "";
-    return url.toString();
-  } catch {
-    return null;
-  }
-}
-
-function prepareRemoteAccountEnvironment(): void {
-  const neupAuthUrl = resolveNeupAuthUrl();
-  if (neupAuthUrl && !process.env.NEUP_AUTH_URL?.trim()) {
-    process.env.NEUP_AUTH_URL = neupAuthUrl;
-  }
-
-  if (
-    !process.env.NEUP_AUTH_URL?.trim() ||
-    !process.env.NEUP_APP_ID?.trim() ||
-    !process.env.NEUP_APP_SECRET?.trim()
-  ) {
-    throw new Error(
-      "NEUP_AUTH_URL or AUTH_API_BASEPATH, plus NEUP_APP_ID and NEUP_APP_SECRET, are required before creating an account.",
-    );
-  }
-}
-
 function toActiveAccount(account: {
   id: string;
   connectionId: string;
@@ -181,13 +147,13 @@ export async function createRemoteAccount(
     throw new Error("Authenticated account token is required before creating a remote account.");
   }
 
-  prepareRemoteAccountEnvironment();
+  const env = getNeupBridgeEnvironment();
 
   const response = await createIndividualConnection({
     accountId: identity.accountId,
     authAccountToken: identity.authAccountToken,
-    appId: process.env.NEUP_APP_ID!,
-    appSecret: process.env.NEUP_APP_SECRET!,
+    appId: env.appId,
+    appSecret: env.appSecret,
   });
 
   console.log("[account] createRemoteAccount logica response", {

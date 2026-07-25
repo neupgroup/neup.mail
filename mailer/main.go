@@ -23,24 +23,25 @@ import (
 )
 
 type config struct {
-	addr           string
-	smtpListenAddr string
-	apiToken       string
-	smtpHost       string
-	smtpPort       string
-	smtpUser       string
-	smtpPass       string
-	smtpFrom       string
-	smtpTLS        bool
-	imapHost       string
-	imapPort       string
-	imapUser       string
-	imapPass       string
-	imapTLS        bool
-	imapBox        string
-	imapLimit      int
-	readTimout     time.Duration
-	writeTimout    time.Duration
+	addr                string
+	smtpListenAddr      string
+	securityValidateURL string
+	apiToken            string
+	smtpHost            string
+	smtpPort            string
+	smtpUser            string
+	smtpPass            string
+	smtpFrom            string
+	smtpTLS             bool
+	imapHost            string
+	imapPort            string
+	imapUser            string
+	imapPass            string
+	imapTLS             bool
+	imapBox             string
+	imapLimit           int
+	readTimout          time.Duration
+	writeTimout         time.Duration
 }
 
 type server struct {
@@ -69,6 +70,21 @@ type message struct {
 
 type apiError struct {
 	Error string `json:"error"`
+}
+
+type securityValidateRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type securityValidateResponse struct {
+	Valid         bool   `json:"valid"`
+	AccountID     string `json:"accountId,omitempty"`
+	AccountNeupid string `json:"accountNeupid,omitempty"`
+	MailboxID     string `json:"mailboxId,omitempty"`
+	MailboxEmail  string `json:"mailboxEmail,omitempty"`
+	SMTPAccountID string `json:"smtpAccountId,omitempty"`
+	Error         string `json:"error,omitempty"`
 }
 
 func main() {
@@ -134,25 +150,69 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 
 func loadConfig() config {
 	return config{
-		addr:           env("MAILER_ADDR", ":8088"),
-		smtpListenAddr: env("MAILER_SMTP_LISTEN_ADDR", ":1465"),
-		apiToken:       os.Getenv("MAILER_API_TOKEN"),
-		smtpHost:       os.Getenv("SMTP_HOST"),
-		smtpPort:       env("SMTP_PORT", "587"),
-		smtpUser:       os.Getenv("SMTP_USER"),
-		smtpPass:       os.Getenv("SMTP_PASSWORD"),
-		smtpFrom:       os.Getenv("SMTP_FROM_EMAIL"),
-		smtpTLS:        env("SMTP_TLS", "false") == "true",
-		imapHost:       os.Getenv("IMAP_HOST"),
-		imapPort:       env("IMAP_PORT", "993"),
-		imapUser:       os.Getenv("IMAP_USER"),
-		imapPass:       os.Getenv("IMAP_PASSWORD"),
-		imapTLS:        env("IMAP_TLS", "true") != "false",
-		imapBox:        env("IMAP_MAILBOX", "INBOX"),
-		imapLimit:      envInt("IMAP_LIMIT", 50),
-		readTimout:     15 * time.Second,
-		writeTimout:    60 * time.Second,
+		addr:                env("MAILER_ADDR", ":8088"),
+		smtpListenAddr:      env("MAILER_SMTP_LISTEN_ADDR", ":1465"),
+		securityValidateURL: env("MAILER_SECURITY_VALIDATE_URL", "https://neupgroup.com/mail/bridge/api.v1/security/validate"),
+		apiToken:            os.Getenv("MAILER_API_TOKEN"),
+		smtpHost:            os.Getenv("SMTP_HOST"),
+		smtpPort:            env("SMTP_PORT", "587"),
+		smtpUser:            os.Getenv("SMTP_USER"),
+		smtpPass:            os.Getenv("SMTP_PASSWORD"),
+		smtpFrom:            os.Getenv("SMTP_FROM_EMAIL"),
+		smtpTLS:             env("SMTP_TLS", "false") == "true",
+		imapHost:            os.Getenv("IMAP_HOST"),
+		imapPort:            env("IMAP_PORT", "993"),
+		imapUser:            os.Getenv("IMAP_USER"),
+		imapPass:            os.Getenv("IMAP_PASSWORD"),
+		imapTLS:             env("IMAP_TLS", "true") != "false",
+		imapBox:             env("IMAP_MAILBOX", "INBOX"),
+		imapLimit:           envInt("IMAP_LIMIT", 50),
+		readTimout:          15 * time.Second,
+		writeTimout:         60 * time.Second,
 	}
+}
+
+func (s *server) validateSecurity(email string, password string) (securityValidateResponse, error) {
+	payload, err := json.Marshal(securityValidateRequest{
+		Email:    email,
+		Password: password,
+	})
+	if err != nil {
+		return securityValidateResponse{}, err
+	}
+
+	request, err := http.NewRequest(http.MethodPost, s.cfg.securityValidateURL, bytes.NewReader(payload))
+	if err != nil {
+		return securityValidateResponse{}, err
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", "application/json")
+
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+	}
+	response, err := client.Do(request)
+	if err != nil {
+		return securityValidateResponse{}, err
+	}
+	defer response.Body.Close()
+
+	var result securityValidateResponse
+	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
+		return securityValidateResponse{}, err
+	}
+
+	if response.StatusCode == http.StatusOK && result.Valid {
+		return result, nil
+	}
+	if response.StatusCode == http.StatusUnauthorized {
+		return result, nil
+	}
+
+	if result.Error != "" {
+		return result, errors.New(result.Error)
+	}
+	return result, fmt.Errorf("security validation failed with status %d", response.StatusCode)
 }
 
 func (s *server) auth(next http.HandlerFunc) http.HandlerFunc {

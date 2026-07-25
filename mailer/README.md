@@ -34,6 +34,7 @@ chmod 600 mail.private.key
 ```sh
 MAILER_ADDR=:8088
 MAILER_SMTP_LISTEN_ADDR=:1465
+MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
 MAILER_API_TOKEN=
 
 SMTP_HOST=smtp.example.com

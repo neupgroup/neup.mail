@@ -28,6 +28,11 @@ export type Mailbox = $Result.DefaultSelection<Prisma.$MailboxPayload>
  * 
  */
 export type MailBody = $Result.DefaultSelection<Prisma.$MailBodyPayload>
+/**
+ * Model SmtpAccount
+ * 
+ */
+export type SmtpAccount = $Result.DefaultSelection<Prisma.$SmtpAccountPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -181,6 +186,16 @@ export class PrismaClient<
     * ```
     */
   get mailBody(): Prisma.MailBodyDelegate<ExtArgs>;
+
+  /**
+   * `prisma.smtpAccount`: Exposes CRUD operations for the **SmtpAccount** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SmtpAccounts
+    * const smtpAccounts = await prisma.smtpAccount.findMany()
+    * ```
+    */
+  get smtpAccount(): Prisma.SmtpAccountDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -624,7 +639,8 @@ export namespace Prisma {
   export const ModelName: {
     Account: 'Account',
     Mailbox: 'Mailbox',
-    MailBody: 'MailBody'
+    MailBody: 'MailBody',
+    SmtpAccount: 'SmtpAccount'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -640,7 +656,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "account" | "mailbox" | "mailBody"
+      modelProps: "account" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -854,6 +870,76 @@ export namespace Prisma {
           }
         }
       }
+      SmtpAccount: {
+        payload: Prisma.$SmtpAccountPayload<ExtArgs>
+        fields: Prisma.SmtpAccountFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SmtpAccountFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SmtpAccountFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          findFirst: {
+            args: Prisma.SmtpAccountFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SmtpAccountFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          findMany: {
+            args: Prisma.SmtpAccountFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>[]
+          }
+          create: {
+            args: Prisma.SmtpAccountCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          createMany: {
+            args: Prisma.SmtpAccountCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SmtpAccountCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>[]
+          }
+          delete: {
+            args: Prisma.SmtpAccountDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          update: {
+            args: Prisma.SmtpAccountUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          deleteMany: {
+            args: Prisma.SmtpAccountDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SmtpAccountUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SmtpAccountUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
+          }
+          aggregate: {
+            args: Prisma.SmtpAccountAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSmtpAccount>
+          }
+          groupBy: {
+            args: Prisma.SmtpAccountGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SmtpAccountGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SmtpAccountCountArgs<ExtArgs>
+            result: $Utils.Optional<SmtpAccountCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1015,15 +1101,48 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AccountCountOutputType
+   */
+
+  export type AccountCountOutputType = {
+    smtpAccounts: number
+  }
+
+  export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smtpAccounts?: boolean | AccountCountOutputTypeCountSmtpAccountsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountCountOutputType
+     */
+    select?: AccountCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountSmtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmtpAccountWhereInput
+  }
+
+
+  /**
    * Count Type MailboxCountOutputType
    */
 
   export type MailboxCountOutputType = {
     mailBodies: number
+    smtpAccounts: number
   }
 
   export type MailboxCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mailBodies?: boolean | MailboxCountOutputTypeCountMailBodiesArgs
+    smtpAccounts?: boolean | MailboxCountOutputTypeCountSmtpAccountsArgs
   }
 
   // Custom InputTypes
@@ -1042,6 +1161,13 @@ export namespace Prisma {
    */
   export type MailboxCountOutputTypeCountMailBodiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MailBodyWhereInput
+  }
+
+  /**
+   * MailboxCountOutputType without action
+   */
+  export type MailboxCountOutputTypeCountSmtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmtpAccountWhereInput
   }
 
 
@@ -1229,6 +1355,8 @@ export namespace Prisma {
     displayImage?: boolean
     lastActive?: boolean
     status?: boolean
+    smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
+    _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1251,10 +1379,17 @@ export namespace Prisma {
     status?: boolean
   }
 
+  export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
+    _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $AccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Account"
-    objects: {}
+    objects: {
+      smtpAccounts: Prisma.$SmtpAccountPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       connectionId: string
@@ -1627,6 +1762,7 @@ export namespace Prisma {
    */
   export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    smtpAccounts<T extends Account$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1676,6 +1812,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * Filter, which Account to fetch.
      */
     where: AccountWhereUniqueInput
@@ -1690,6 +1830,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * Filter, which Account to fetch.
      */
     where: AccountWhereUniqueInput
@@ -1703,6 +1847,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
     /**
      * Filter, which Account to fetch.
      */
@@ -1748,6 +1896,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * Filter, which Account to fetch.
      */
     where?: AccountWhereInput
@@ -1792,6 +1944,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * Filter, which Accounts to fetch.
      */
     where?: AccountWhereInput
@@ -1830,6 +1986,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
     /**
      * The data needed to create a Account.
      */
@@ -1871,6 +2031,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * The data needed to update a Account.
      */
     data: XOR<AccountUpdateInput, AccountUncheckedUpdateInput>
@@ -1903,6 +2067,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * The filter to search for the Account to update in case it exists.
      */
     where: AccountWhereUniqueInput
@@ -1925,6 +2093,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    /**
      * Filter which Account to delete.
      */
     where: AccountWhereUniqueInput
@@ -1941,6 +2113,26 @@ export namespace Prisma {
   }
 
   /**
+   * Account.smtpAccounts
+   */
+  export type Account$smtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    where?: SmtpAccountWhereInput
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    cursor?: SmtpAccountWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
    * Account without action
    */
   export type AccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1948,6 +2140,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
   }
 
 
@@ -2108,6 +2304,7 @@ export namespace Prisma {
     createdOn?: boolean
     lastChecked?: boolean
     mailBodies?: boolean | Mailbox$mailBodiesArgs<ExtArgs>
+    smtpAccounts?: boolean | Mailbox$smtpAccountsArgs<ExtArgs>
     _count?: boolean | MailboxCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["mailbox"]>
 
@@ -2127,6 +2324,7 @@ export namespace Prisma {
 
   export type MailboxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mailBodies?: boolean | Mailbox$mailBodiesArgs<ExtArgs>
+    smtpAccounts?: boolean | Mailbox$smtpAccountsArgs<ExtArgs>
     _count?: boolean | MailboxCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MailboxIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2135,6 +2333,7 @@ export namespace Prisma {
     name: "Mailbox"
     objects: {
       mailBodies: Prisma.$MailBodyPayload<ExtArgs>[]
+      smtpAccounts: Prisma.$SmtpAccountPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2506,6 +2705,7 @@ export namespace Prisma {
   export interface Prisma__MailboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     mailBodies<T extends Mailbox$mailBodiesArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$mailBodiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany"> | Null>
+    smtpAccounts<T extends Mailbox$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2870,6 +3070,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
+  }
+
+  /**
+   * Mailbox.smtpAccounts
+   */
+  export type Mailbox$smtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    where?: SmtpAccountWhereInput
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    cursor?: SmtpAccountWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
   }
 
   /**
@@ -3873,6 +4093,969 @@ export namespace Prisma {
 
 
   /**
+   * Model SmtpAccount
+   */
+
+  export type AggregateSmtpAccount = {
+    _count: SmtpAccountCountAggregateOutputType | null
+    _min: SmtpAccountMinAggregateOutputType | null
+    _max: SmtpAccountMaxAggregateOutputType | null
+  }
+
+  export type SmtpAccountMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    mailboxId: string | null
+    passphrase: string | null
+    expiresOn: Date | null
+    status: string | null
+    createdOn: Date | null
+  }
+
+  export type SmtpAccountMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    mailboxId: string | null
+    passphrase: string | null
+    expiresOn: Date | null
+    status: string | null
+    createdOn: Date | null
+  }
+
+  export type SmtpAccountCountAggregateOutputType = {
+    id: number
+    accountId: number
+    mailboxId: number
+    passphrase: number
+    expiresOn: number
+    status: number
+    createdOn: number
+    _all: number
+  }
+
+
+  export type SmtpAccountMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    mailboxId?: true
+    passphrase?: true
+    expiresOn?: true
+    status?: true
+    createdOn?: true
+  }
+
+  export type SmtpAccountMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    mailboxId?: true
+    passphrase?: true
+    expiresOn?: true
+    status?: true
+    createdOn?: true
+  }
+
+  export type SmtpAccountCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    mailboxId?: true
+    passphrase?: true
+    expiresOn?: true
+    status?: true
+    createdOn?: true
+    _all?: true
+  }
+
+  export type SmtpAccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmtpAccount to aggregate.
+     */
+    where?: SmtpAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmtpAccounts to fetch.
+     */
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SmtpAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmtpAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmtpAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SmtpAccounts
+    **/
+    _count?: true | SmtpAccountCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SmtpAccountMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SmtpAccountMaxAggregateInputType
+  }
+
+  export type GetSmtpAccountAggregateType<T extends SmtpAccountAggregateArgs> = {
+        [P in keyof T & keyof AggregateSmtpAccount]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSmtpAccount[P]>
+      : GetScalarType<T[P], AggregateSmtpAccount[P]>
+  }
+
+
+
+
+  export type SmtpAccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmtpAccountWhereInput
+    orderBy?: SmtpAccountOrderByWithAggregationInput | SmtpAccountOrderByWithAggregationInput[]
+    by: SmtpAccountScalarFieldEnum[] | SmtpAccountScalarFieldEnum
+    having?: SmtpAccountScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SmtpAccountCountAggregateInputType | true
+    _min?: SmtpAccountMinAggregateInputType
+    _max?: SmtpAccountMaxAggregateInputType
+  }
+
+  export type SmtpAccountGroupByOutputType = {
+    id: string
+    accountId: string
+    mailboxId: string
+    passphrase: string
+    expiresOn: Date | null
+    status: string
+    createdOn: Date
+    _count: SmtpAccountCountAggregateOutputType | null
+    _min: SmtpAccountMinAggregateOutputType | null
+    _max: SmtpAccountMaxAggregateOutputType | null
+  }
+
+  type GetSmtpAccountGroupByPayload<T extends SmtpAccountGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SmtpAccountGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SmtpAccountGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SmtpAccountGroupByOutputType[P]>
+            : GetScalarType<T[P], SmtpAccountGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SmtpAccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    mailboxId?: boolean
+    passphrase?: boolean
+    expiresOn?: boolean
+    status?: boolean
+    createdOn?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["smtpAccount"]>
+
+  export type SmtpAccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    mailboxId?: boolean
+    passphrase?: boolean
+    expiresOn?: boolean
+    status?: boolean
+    createdOn?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["smtpAccount"]>
+
+  export type SmtpAccountSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    mailboxId?: boolean
+    passphrase?: boolean
+    expiresOn?: boolean
+    status?: boolean
+    createdOn?: boolean
+  }
+
+  export type SmtpAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+  export type SmtpAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+
+  export type $SmtpAccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SmtpAccount"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+      mailbox: Prisma.$MailboxPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+      mailboxId: string
+      passphrase: string
+      expiresOn: Date | null
+      status: string
+      createdOn: Date
+    }, ExtArgs["result"]["smtpAccount"]>
+    composites: {}
+  }
+
+  type SmtpAccountGetPayload<S extends boolean | null | undefined | SmtpAccountDefaultArgs> = $Result.GetResult<Prisma.$SmtpAccountPayload, S>
+
+  type SmtpAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SmtpAccountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SmtpAccountCountAggregateInputType | true
+    }
+
+  export interface SmtpAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SmtpAccount'], meta: { name: 'SmtpAccount' } }
+    /**
+     * Find zero or one SmtpAccount that matches the filter.
+     * @param {SmtpAccountFindUniqueArgs} args - Arguments to find a SmtpAccount
+     * @example
+     * // Get one SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SmtpAccountFindUniqueArgs>(args: SelectSubset<T, SmtpAccountFindUniqueArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SmtpAccount that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SmtpAccountFindUniqueOrThrowArgs} args - Arguments to find a SmtpAccount
+     * @example
+     * // Get one SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SmtpAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, SmtpAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SmtpAccount that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountFindFirstArgs} args - Arguments to find a SmtpAccount
+     * @example
+     * // Get one SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SmtpAccountFindFirstArgs>(args?: SelectSubset<T, SmtpAccountFindFirstArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SmtpAccount that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountFindFirstOrThrowArgs} args - Arguments to find a SmtpAccount
+     * @example
+     * // Get one SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SmtpAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, SmtpAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SmtpAccounts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SmtpAccounts
+     * const smtpAccounts = await prisma.smtpAccount.findMany()
+     * 
+     * // Get first 10 SmtpAccounts
+     * const smtpAccounts = await prisma.smtpAccount.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const smtpAccountWithIdOnly = await prisma.smtpAccount.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SmtpAccountFindManyArgs>(args?: SelectSubset<T, SmtpAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SmtpAccount.
+     * @param {SmtpAccountCreateArgs} args - Arguments to create a SmtpAccount.
+     * @example
+     * // Create one SmtpAccount
+     * const SmtpAccount = await prisma.smtpAccount.create({
+     *   data: {
+     *     // ... data to create a SmtpAccount
+     *   }
+     * })
+     * 
+     */
+    create<T extends SmtpAccountCreateArgs>(args: SelectSubset<T, SmtpAccountCreateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SmtpAccounts.
+     * @param {SmtpAccountCreateManyArgs} args - Arguments to create many SmtpAccounts.
+     * @example
+     * // Create many SmtpAccounts
+     * const smtpAccount = await prisma.smtpAccount.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SmtpAccountCreateManyArgs>(args?: SelectSubset<T, SmtpAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SmtpAccounts and returns the data saved in the database.
+     * @param {SmtpAccountCreateManyAndReturnArgs} args - Arguments to create many SmtpAccounts.
+     * @example
+     * // Create many SmtpAccounts
+     * const smtpAccount = await prisma.smtpAccount.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SmtpAccounts and only return the `id`
+     * const smtpAccountWithIdOnly = await prisma.smtpAccount.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SmtpAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, SmtpAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SmtpAccount.
+     * @param {SmtpAccountDeleteArgs} args - Arguments to delete one SmtpAccount.
+     * @example
+     * // Delete one SmtpAccount
+     * const SmtpAccount = await prisma.smtpAccount.delete({
+     *   where: {
+     *     // ... filter to delete one SmtpAccount
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SmtpAccountDeleteArgs>(args: SelectSubset<T, SmtpAccountDeleteArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SmtpAccount.
+     * @param {SmtpAccountUpdateArgs} args - Arguments to update one SmtpAccount.
+     * @example
+     * // Update one SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SmtpAccountUpdateArgs>(args: SelectSubset<T, SmtpAccountUpdateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SmtpAccounts.
+     * @param {SmtpAccountDeleteManyArgs} args - Arguments to filter SmtpAccounts to delete.
+     * @example
+     * // Delete a few SmtpAccounts
+     * const { count } = await prisma.smtpAccount.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SmtpAccountDeleteManyArgs>(args?: SelectSubset<T, SmtpAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SmtpAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SmtpAccounts
+     * const smtpAccount = await prisma.smtpAccount.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SmtpAccountUpdateManyArgs>(args: SelectSubset<T, SmtpAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SmtpAccount.
+     * @param {SmtpAccountUpsertArgs} args - Arguments to update or create a SmtpAccount.
+     * @example
+     * // Update or create a SmtpAccount
+     * const smtpAccount = await prisma.smtpAccount.upsert({
+     *   create: {
+     *     // ... data to create a SmtpAccount
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SmtpAccount we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SmtpAccountUpsertArgs>(args: SelectSubset<T, SmtpAccountUpsertArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SmtpAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountCountArgs} args - Arguments to filter SmtpAccounts to count.
+     * @example
+     * // Count the number of SmtpAccounts
+     * const count = await prisma.smtpAccount.count({
+     *   where: {
+     *     // ... the filter for the SmtpAccounts we want to count
+     *   }
+     * })
+    **/
+    count<T extends SmtpAccountCountArgs>(
+      args?: Subset<T, SmtpAccountCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SmtpAccountCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SmtpAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SmtpAccountAggregateArgs>(args: Subset<T, SmtpAccountAggregateArgs>): Prisma.PrismaPromise<GetSmtpAccountAggregateType<T>>
+
+    /**
+     * Group by SmtpAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SmtpAccountGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SmtpAccountGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SmtpAccountGroupByArgs['orderBy'] }
+        : { orderBy?: SmtpAccountGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SmtpAccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSmtpAccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SmtpAccount model
+   */
+  readonly fields: SmtpAccountFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SmtpAccount.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SmtpAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SmtpAccount model
+   */ 
+  interface SmtpAccountFieldRefs {
+    readonly id: FieldRef<"SmtpAccount", 'String'>
+    readonly accountId: FieldRef<"SmtpAccount", 'String'>
+    readonly mailboxId: FieldRef<"SmtpAccount", 'String'>
+    readonly passphrase: FieldRef<"SmtpAccount", 'String'>
+    readonly expiresOn: FieldRef<"SmtpAccount", 'DateTime'>
+    readonly status: FieldRef<"SmtpAccount", 'String'>
+    readonly createdOn: FieldRef<"SmtpAccount", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SmtpAccount findUnique
+   */
+  export type SmtpAccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which SmtpAccount to fetch.
+     */
+    where: SmtpAccountWhereUniqueInput
+  }
+
+  /**
+   * SmtpAccount findUniqueOrThrow
+   */
+  export type SmtpAccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which SmtpAccount to fetch.
+     */
+    where: SmtpAccountWhereUniqueInput
+  }
+
+  /**
+   * SmtpAccount findFirst
+   */
+  export type SmtpAccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which SmtpAccount to fetch.
+     */
+    where?: SmtpAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmtpAccounts to fetch.
+     */
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmtpAccounts.
+     */
+    cursor?: SmtpAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmtpAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmtpAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmtpAccounts.
+     */
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
+   * SmtpAccount findFirstOrThrow
+   */
+  export type SmtpAccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which SmtpAccount to fetch.
+     */
+    where?: SmtpAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmtpAccounts to fetch.
+     */
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SmtpAccounts.
+     */
+    cursor?: SmtpAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmtpAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmtpAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmtpAccounts.
+     */
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
+   * SmtpAccount findMany
+   */
+  export type SmtpAccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which SmtpAccounts to fetch.
+     */
+    where?: SmtpAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SmtpAccounts to fetch.
+     */
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SmtpAccounts.
+     */
+    cursor?: SmtpAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SmtpAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SmtpAccounts.
+     */
+    skip?: number
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
+   * SmtpAccount create
+   */
+  export type SmtpAccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SmtpAccount.
+     */
+    data: XOR<SmtpAccountCreateInput, SmtpAccountUncheckedCreateInput>
+  }
+
+  /**
+   * SmtpAccount createMany
+   */
+  export type SmtpAccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SmtpAccounts.
+     */
+    data: SmtpAccountCreateManyInput | SmtpAccountCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SmtpAccount createManyAndReturn
+   */
+  export type SmtpAccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SmtpAccounts.
+     */
+    data: SmtpAccountCreateManyInput | SmtpAccountCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SmtpAccount update
+   */
+  export type SmtpAccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SmtpAccount.
+     */
+    data: XOR<SmtpAccountUpdateInput, SmtpAccountUncheckedUpdateInput>
+    /**
+     * Choose, which SmtpAccount to update.
+     */
+    where: SmtpAccountWhereUniqueInput
+  }
+
+  /**
+   * SmtpAccount updateMany
+   */
+  export type SmtpAccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SmtpAccounts.
+     */
+    data: XOR<SmtpAccountUpdateManyMutationInput, SmtpAccountUncheckedUpdateManyInput>
+    /**
+     * Filter which SmtpAccounts to update
+     */
+    where?: SmtpAccountWhereInput
+  }
+
+  /**
+   * SmtpAccount upsert
+   */
+  export type SmtpAccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SmtpAccount to update in case it exists.
+     */
+    where: SmtpAccountWhereUniqueInput
+    /**
+     * In case the SmtpAccount found by the `where` argument doesn't exist, create a new SmtpAccount with this data.
+     */
+    create: XOR<SmtpAccountCreateInput, SmtpAccountUncheckedCreateInput>
+    /**
+     * In case the SmtpAccount was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SmtpAccountUpdateInput, SmtpAccountUncheckedUpdateInput>
+  }
+
+  /**
+   * SmtpAccount delete
+   */
+  export type SmtpAccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    /**
+     * Filter which SmtpAccount to delete.
+     */
+    where: SmtpAccountWhereUniqueInput
+  }
+
+  /**
+   * SmtpAccount deleteMany
+   */
+  export type SmtpAccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SmtpAccounts to delete
+     */
+    where?: SmtpAccountWhereInput
+  }
+
+  /**
+   * SmtpAccount without action
+   */
+  export type SmtpAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3923,6 +5106,19 @@ export namespace Prisma {
   };
 
   export type MailBodyScalarFieldEnum = (typeof MailBodyScalarFieldEnum)[keyof typeof MailBodyScalarFieldEnum]
+
+
+  export const SmtpAccountScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    mailboxId: 'mailboxId',
+    passphrase: 'passphrase',
+    expiresOn: 'expiresOn',
+    status: 'status',
+    createdOn: 'createdOn'
+  };
+
+  export type SmtpAccountScalarFieldEnum = (typeof SmtpAccountScalarFieldEnum)[keyof typeof SmtpAccountScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -4024,6 +5220,7 @@ export namespace Prisma {
     displayImage?: StringNullableFilter<"Account"> | string | null
     lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
     status?: StringFilter<"Account"> | string
+    smtpAccounts?: SmtpAccountListRelationFilter
   }
 
   export type AccountOrderByWithRelationInput = {
@@ -4034,6 +5231,7 @@ export namespace Prisma {
     displayImage?: SortOrderInput | SortOrder
     lastActive?: SortOrderInput | SortOrder
     status?: SortOrder
+    smtpAccounts?: SmtpAccountOrderByRelationAggregateInput
   }
 
   export type AccountWhereUniqueInput = Prisma.AtLeast<{
@@ -4047,6 +5245,7 @@ export namespace Prisma {
     displayImage?: StringNullableFilter<"Account"> | string | null
     lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
     status?: StringFilter<"Account"> | string
+    smtpAccounts?: SmtpAccountListRelationFilter
   }, "id">
 
   export type AccountOrderByWithAggregationInput = {
@@ -4084,6 +5283,7 @@ export namespace Prisma {
     createdOn?: DateTimeFilter<"Mailbox"> | Date | string
     lastChecked?: DateTimeNullableFilter<"Mailbox"> | Date | string | null
     mailBodies?: MailBodyListRelationFilter
+    smtpAccounts?: SmtpAccountListRelationFilter
   }
 
   export type MailboxOrderByWithRelationInput = {
@@ -4092,6 +5292,7 @@ export namespace Prisma {
     createdOn?: SortOrder
     lastChecked?: SortOrderInput | SortOrder
     mailBodies?: MailBodyOrderByRelationAggregateInput
+    smtpAccounts?: SmtpAccountOrderByRelationAggregateInput
   }
 
   export type MailboxWhereUniqueInput = Prisma.AtLeast<{
@@ -4103,6 +5304,7 @@ export namespace Prisma {
     createdOn?: DateTimeFilter<"Mailbox"> | Date | string
     lastChecked?: DateTimeNullableFilter<"Mailbox"> | Date | string | null
     mailBodies?: MailBodyListRelationFilter
+    smtpAccounts?: SmtpAccountListRelationFilter
   }, "id">
 
   export type MailboxOrderByWithAggregationInput = {
@@ -4205,6 +5407,74 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"MailBody"> | string
   }
 
+  export type SmtpAccountWhereInput = {
+    AND?: SmtpAccountWhereInput | SmtpAccountWhereInput[]
+    OR?: SmtpAccountWhereInput[]
+    NOT?: SmtpAccountWhereInput | SmtpAccountWhereInput[]
+    id?: StringFilter<"SmtpAccount"> | string
+    accountId?: StringFilter<"SmtpAccount"> | string
+    mailboxId?: StringFilter<"SmtpAccount"> | string
+    passphrase?: StringFilter<"SmtpAccount"> | string
+    expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
+    status?: StringFilter<"SmtpAccount"> | string
+    createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
+    account?: XOR<AccountRelationFilter, AccountWhereInput>
+    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+  }
+
+  export type SmtpAccountOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    mailboxId?: SortOrder
+    passphrase?: SortOrder
+    expiresOn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdOn?: SortOrder
+    account?: AccountOrderByWithRelationInput
+    mailbox?: MailboxOrderByWithRelationInput
+  }
+
+  export type SmtpAccountWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SmtpAccountWhereInput | SmtpAccountWhereInput[]
+    OR?: SmtpAccountWhereInput[]
+    NOT?: SmtpAccountWhereInput | SmtpAccountWhereInput[]
+    accountId?: StringFilter<"SmtpAccount"> | string
+    mailboxId?: StringFilter<"SmtpAccount"> | string
+    passphrase?: StringFilter<"SmtpAccount"> | string
+    expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
+    status?: StringFilter<"SmtpAccount"> | string
+    createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
+    account?: XOR<AccountRelationFilter, AccountWhereInput>
+    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+  }, "id">
+
+  export type SmtpAccountOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    mailboxId?: SortOrder
+    passphrase?: SortOrder
+    expiresOn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdOn?: SortOrder
+    _count?: SmtpAccountCountOrderByAggregateInput
+    _max?: SmtpAccountMaxOrderByAggregateInput
+    _min?: SmtpAccountMinOrderByAggregateInput
+  }
+
+  export type SmtpAccountScalarWhereWithAggregatesInput = {
+    AND?: SmtpAccountScalarWhereWithAggregatesInput | SmtpAccountScalarWhereWithAggregatesInput[]
+    OR?: SmtpAccountScalarWhereWithAggregatesInput[]
+    NOT?: SmtpAccountScalarWhereWithAggregatesInput | SmtpAccountScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SmtpAccount"> | string
+    accountId?: StringWithAggregatesFilter<"SmtpAccount"> | string
+    mailboxId?: StringWithAggregatesFilter<"SmtpAccount"> | string
+    passphrase?: StringWithAggregatesFilter<"SmtpAccount"> | string
+    expiresOn?: DateTimeNullableWithAggregatesFilter<"SmtpAccount"> | Date | string | null
+    status?: StringWithAggregatesFilter<"SmtpAccount"> | string
+    createdOn?: DateTimeWithAggregatesFilter<"SmtpAccount"> | Date | string
+  }
+
   export type AccountCreateInput = {
     id?: string
     connectionId: string
@@ -4213,6 +5483,7 @@ export namespace Prisma {
     displayImage?: string | null
     lastActive?: Date | string | null
     status: string
+    smtpAccounts?: SmtpAccountCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUncheckedCreateInput = {
@@ -4223,6 +5494,7 @@ export namespace Prisma {
     displayImage?: string | null
     lastActive?: Date | string | null
     status: string
+    smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUpdateInput = {
@@ -4233,6 +5505,7 @@ export namespace Prisma {
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    smtpAccounts?: SmtpAccountUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountUncheckedUpdateInput = {
@@ -4243,6 +5516,7 @@ export namespace Prisma {
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountCreateManyInput = {
@@ -4281,6 +5555,7 @@ export namespace Prisma {
     createdOn: Date | string
     lastChecked?: Date | string | null
     mailBodies?: MailBodyCreateNestedManyWithoutMailboxInput
+    smtpAccounts?: SmtpAccountCreateNestedManyWithoutMailboxInput
   }
 
   export type MailboxUncheckedCreateInput = {
@@ -4289,6 +5564,7 @@ export namespace Prisma {
     createdOn: Date | string
     lastChecked?: Date | string | null
     mailBodies?: MailBodyUncheckedCreateNestedManyWithoutMailboxInput
+    smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutMailboxInput
   }
 
   export type MailboxUpdateInput = {
@@ -4297,6 +5573,7 @@ export namespace Prisma {
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     mailBodies?: MailBodyUpdateManyWithoutMailboxNestedInput
+    smtpAccounts?: SmtpAccountUpdateManyWithoutMailboxNestedInput
   }
 
   export type MailboxUncheckedUpdateInput = {
@@ -4305,6 +5582,7 @@ export namespace Prisma {
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     mailBodies?: MailBodyUncheckedUpdateManyWithoutMailboxNestedInput
+    smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutMailboxNestedInput
   }
 
   export type MailboxCreateManyInput = {
@@ -4418,6 +5696,74 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
+  export type SmtpAccountCreateInput = {
+    id?: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+    account: AccountCreateNestedOneWithoutSmtpAccountsInput
+    mailbox: MailboxCreateNestedOneWithoutSmtpAccountsInput
+  }
+
+  export type SmtpAccountUncheckedCreateInput = {
+    id?: string
+    accountId: string
+    mailboxId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+  }
+
+  export type SmtpAccountUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
+    mailbox?: MailboxUpdateOneRequiredWithoutSmtpAccountsNestedInput
+  }
+
+  export type SmtpAccountUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    mailboxId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmtpAccountCreateManyInput = {
+    id?: string
+    accountId: string
+    mailboxId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+  }
+
+  export type SmtpAccountUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmtpAccountUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    mailboxId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -4459,9 +5805,19 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
+  export type SmtpAccountListRelationFilter = {
+    every?: SmtpAccountWhereInput
+    some?: SmtpAccountWhereInput
+    none?: SmtpAccountWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type SmtpAccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type AccountCountOrderByAggregateInput = {
@@ -4654,6 +6010,55 @@ export namespace Prisma {
     status?: SortOrder
   }
 
+  export type AccountRelationFilter = {
+    is?: AccountWhereInput
+    isNot?: AccountWhereInput
+  }
+
+  export type SmtpAccountCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    mailboxId?: SortOrder
+    passphrase?: SortOrder
+    expiresOn?: SortOrder
+    status?: SortOrder
+    createdOn?: SortOrder
+  }
+
+  export type SmtpAccountMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    mailboxId?: SortOrder
+    passphrase?: SortOrder
+    expiresOn?: SortOrder
+    status?: SortOrder
+    createdOn?: SortOrder
+  }
+
+  export type SmtpAccountMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    mailboxId?: SortOrder
+    passphrase?: SortOrder
+    expiresOn?: SortOrder
+    status?: SortOrder
+    createdOn?: SortOrder
+  }
+
+  export type SmtpAccountCreateNestedManyWithoutAccountInput = {
+    create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
+    createMany?: SmtpAccountCreateManyAccountInputEnvelope
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+  }
+
+  export type SmtpAccountUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
+    createMany?: SmtpAccountCreateManyAccountInputEnvelope
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -4666,6 +6071,34 @@ export namespace Prisma {
     set?: Date | string | null
   }
 
+  export type SmtpAccountUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
+    upsert?: SmtpAccountUpsertWithWhereUniqueWithoutAccountInput | SmtpAccountUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: SmtpAccountCreateManyAccountInputEnvelope
+    set?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    disconnect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    delete?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    update?: SmtpAccountUpdateWithWhereUniqueWithoutAccountInput | SmtpAccountUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: SmtpAccountUpdateManyWithWhereWithoutAccountInput | SmtpAccountUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+  }
+
+  export type SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
+    upsert?: SmtpAccountUpsertWithWhereUniqueWithoutAccountInput | SmtpAccountUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: SmtpAccountCreateManyAccountInputEnvelope
+    set?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    disconnect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    delete?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    update?: SmtpAccountUpdateWithWhereUniqueWithoutAccountInput | SmtpAccountUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: SmtpAccountUpdateManyWithWhereWithoutAccountInput | SmtpAccountUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+  }
+
   export type MailBodyCreateNestedManyWithoutMailboxInput = {
     create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
     connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
@@ -4673,11 +6106,25 @@ export namespace Prisma {
     connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
   }
 
+  export type SmtpAccountCreateNestedManyWithoutMailboxInput = {
+    create?: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput> | SmtpAccountCreateWithoutMailboxInput[] | SmtpAccountUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutMailboxInput | SmtpAccountCreateOrConnectWithoutMailboxInput[]
+    createMany?: SmtpAccountCreateManyMailboxInputEnvelope
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+  }
+
   export type MailBodyUncheckedCreateNestedManyWithoutMailboxInput = {
     create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
     connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
     createMany?: MailBodyCreateManyMailboxInputEnvelope
     connect?: MailBodyWhereUniqueInput | MailBodyWhereUniqueInput[]
+  }
+
+  export type SmtpAccountUncheckedCreateNestedManyWithoutMailboxInput = {
+    create?: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput> | SmtpAccountCreateWithoutMailboxInput[] | SmtpAccountUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutMailboxInput | SmtpAccountCreateOrConnectWithoutMailboxInput[]
+    createMany?: SmtpAccountCreateManyMailboxInputEnvelope
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -4698,6 +6145,20 @@ export namespace Prisma {
     deleteMany?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
   }
 
+  export type SmtpAccountUpdateManyWithoutMailboxNestedInput = {
+    create?: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput> | SmtpAccountCreateWithoutMailboxInput[] | SmtpAccountUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutMailboxInput | SmtpAccountCreateOrConnectWithoutMailboxInput[]
+    upsert?: SmtpAccountUpsertWithWhereUniqueWithoutMailboxInput | SmtpAccountUpsertWithWhereUniqueWithoutMailboxInput[]
+    createMany?: SmtpAccountCreateManyMailboxInputEnvelope
+    set?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    disconnect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    delete?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    update?: SmtpAccountUpdateWithWhereUniqueWithoutMailboxInput | SmtpAccountUpdateWithWhereUniqueWithoutMailboxInput[]
+    updateMany?: SmtpAccountUpdateManyWithWhereWithoutMailboxInput | SmtpAccountUpdateManyWithWhereWithoutMailboxInput[]
+    deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+  }
+
   export type MailBodyUncheckedUpdateManyWithoutMailboxNestedInput = {
     create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
     connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
@@ -4710,6 +6171,20 @@ export namespace Prisma {
     update?: MailBodyUpdateWithWhereUniqueWithoutMailboxInput | MailBodyUpdateWithWhereUniqueWithoutMailboxInput[]
     updateMany?: MailBodyUpdateManyWithWhereWithoutMailboxInput | MailBodyUpdateManyWithWhereWithoutMailboxInput[]
     deleteMany?: MailBodyScalarWhereInput | MailBodyScalarWhereInput[]
+  }
+
+  export type SmtpAccountUncheckedUpdateManyWithoutMailboxNestedInput = {
+    create?: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput> | SmtpAccountCreateWithoutMailboxInput[] | SmtpAccountUncheckedCreateWithoutMailboxInput[]
+    connectOrCreate?: SmtpAccountCreateOrConnectWithoutMailboxInput | SmtpAccountCreateOrConnectWithoutMailboxInput[]
+    upsert?: SmtpAccountUpsertWithWhereUniqueWithoutMailboxInput | SmtpAccountUpsertWithWhereUniqueWithoutMailboxInput[]
+    createMany?: SmtpAccountCreateManyMailboxInputEnvelope
+    set?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    disconnect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    delete?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+    update?: SmtpAccountUpdateWithWhereUniqueWithoutMailboxInput | SmtpAccountUpdateWithWhereUniqueWithoutMailboxInput[]
+    updateMany?: SmtpAccountUpdateManyWithWhereWithoutMailboxInput | SmtpAccountUpdateManyWithWhereWithoutMailboxInput[]
+    deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
   }
 
   export type MailBodyCreateattachmentsInput = {
@@ -4742,6 +6217,34 @@ export namespace Prisma {
     upsert?: MailboxUpsertWithoutMailBodiesInput
     connect?: MailboxWhereUniqueInput
     update?: XOR<XOR<MailboxUpdateToOneWithWhereWithoutMailBodiesInput, MailboxUpdateWithoutMailBodiesInput>, MailboxUncheckedUpdateWithoutMailBodiesInput>
+  }
+
+  export type AccountCreateNestedOneWithoutSmtpAccountsInput = {
+    create?: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutSmtpAccountsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type MailboxCreateNestedOneWithoutSmtpAccountsInput = {
+    create?: XOR<MailboxCreateWithoutSmtpAccountsInput, MailboxUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: MailboxCreateOrConnectWithoutSmtpAccountsInput
+    connect?: MailboxWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput = {
+    create?: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutSmtpAccountsInput
+    upsert?: AccountUpsertWithoutSmtpAccountsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutSmtpAccountsInput, AccountUpdateWithoutSmtpAccountsInput>, AccountUncheckedUpdateWithoutSmtpAccountsInput>
+  }
+
+  export type MailboxUpdateOneRequiredWithoutSmtpAccountsNestedInput = {
+    create?: XOR<MailboxCreateWithoutSmtpAccountsInput, MailboxUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: MailboxCreateOrConnectWithoutSmtpAccountsInput
+    upsert?: MailboxUpsertWithoutSmtpAccountsInput
+    connect?: MailboxWhereUniqueInput
+    update?: XOR<XOR<MailboxUpdateToOneWithWhereWithoutSmtpAccountsInput, MailboxUpdateWithoutSmtpAccountsInput>, MailboxUncheckedUpdateWithoutSmtpAccountsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -4878,6 +6381,63 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type SmtpAccountCreateWithoutAccountInput = {
+    id?: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+    mailbox: MailboxCreateNestedOneWithoutSmtpAccountsInput
+  }
+
+  export type SmtpAccountUncheckedCreateWithoutAccountInput = {
+    id?: string
+    mailboxId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+  }
+
+  export type SmtpAccountCreateOrConnectWithoutAccountInput = {
+    where: SmtpAccountWhereUniqueInput
+    create: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput>
+  }
+
+  export type SmtpAccountCreateManyAccountInputEnvelope = {
+    data: SmtpAccountCreateManyAccountInput | SmtpAccountCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SmtpAccountUpsertWithWhereUniqueWithoutAccountInput = {
+    where: SmtpAccountWhereUniqueInput
+    update: XOR<SmtpAccountUpdateWithoutAccountInput, SmtpAccountUncheckedUpdateWithoutAccountInput>
+    create: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput>
+  }
+
+  export type SmtpAccountUpdateWithWhereUniqueWithoutAccountInput = {
+    where: SmtpAccountWhereUniqueInput
+    data: XOR<SmtpAccountUpdateWithoutAccountInput, SmtpAccountUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type SmtpAccountUpdateManyWithWhereWithoutAccountInput = {
+    where: SmtpAccountScalarWhereInput
+    data: XOR<SmtpAccountUpdateManyMutationInput, SmtpAccountUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type SmtpAccountScalarWhereInput = {
+    AND?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+    OR?: SmtpAccountScalarWhereInput[]
+    NOT?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+    id?: StringFilter<"SmtpAccount"> | string
+    accountId?: StringFilter<"SmtpAccount"> | string
+    mailboxId?: StringFilter<"SmtpAccount"> | string
+    passphrase?: StringFilter<"SmtpAccount"> | string
+    expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
+    status?: StringFilter<"SmtpAccount"> | string
+    createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
+  }
+
   export type MailBodyCreateWithoutMailboxInput = {
     id?: string
     subject: string
@@ -4909,6 +6469,34 @@ export namespace Prisma {
 
   export type MailBodyCreateManyMailboxInputEnvelope = {
     data: MailBodyCreateManyMailboxInput | MailBodyCreateManyMailboxInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SmtpAccountCreateWithoutMailboxInput = {
+    id?: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+    account: AccountCreateNestedOneWithoutSmtpAccountsInput
+  }
+
+  export type SmtpAccountUncheckedCreateWithoutMailboxInput = {
+    id?: string
+    accountId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+  }
+
+  export type SmtpAccountCreateOrConnectWithoutMailboxInput = {
+    where: SmtpAccountWhereUniqueInput
+    create: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput>
+  }
+
+  export type SmtpAccountCreateManyMailboxInputEnvelope = {
+    data: SmtpAccountCreateManyMailboxInput | SmtpAccountCreateManyMailboxInput[]
     skipDuplicates?: boolean
   }
 
@@ -4944,11 +6532,28 @@ export namespace Prisma {
     status?: StringFilter<"MailBody"> | string
   }
 
+  export type SmtpAccountUpsertWithWhereUniqueWithoutMailboxInput = {
+    where: SmtpAccountWhereUniqueInput
+    update: XOR<SmtpAccountUpdateWithoutMailboxInput, SmtpAccountUncheckedUpdateWithoutMailboxInput>
+    create: XOR<SmtpAccountCreateWithoutMailboxInput, SmtpAccountUncheckedCreateWithoutMailboxInput>
+  }
+
+  export type SmtpAccountUpdateWithWhereUniqueWithoutMailboxInput = {
+    where: SmtpAccountWhereUniqueInput
+    data: XOR<SmtpAccountUpdateWithoutMailboxInput, SmtpAccountUncheckedUpdateWithoutMailboxInput>
+  }
+
+  export type SmtpAccountUpdateManyWithWhereWithoutMailboxInput = {
+    where: SmtpAccountScalarWhereInput
+    data: XOR<SmtpAccountUpdateManyMutationInput, SmtpAccountUncheckedUpdateManyWithoutMailboxInput>
+  }
+
   export type MailboxCreateWithoutMailBodiesInput = {
     id?: string
     email: string
     createdOn: Date | string
     lastChecked?: Date | string | null
+    smtpAccounts?: SmtpAccountCreateNestedManyWithoutMailboxInput
   }
 
   export type MailboxUncheckedCreateWithoutMailBodiesInput = {
@@ -4956,6 +6561,7 @@ export namespace Prisma {
     email: string
     createdOn: Date | string
     lastChecked?: Date | string | null
+    smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutMailboxInput
   }
 
   export type MailboxCreateOrConnectWithoutMailBodiesInput = {
@@ -4979,6 +6585,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    smtpAccounts?: SmtpAccountUpdateManyWithoutMailboxNestedInput
   }
 
   export type MailboxUncheckedUpdateWithoutMailBodiesInput = {
@@ -4986,6 +6593,147 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutMailboxNestedInput
+  }
+
+  export type AccountCreateWithoutSmtpAccountsInput = {
+    id?: string
+    connectionId: string
+    neupid: string
+    displayName: string
+    displayImage?: string | null
+    lastActive?: Date | string | null
+    status: string
+  }
+
+  export type AccountUncheckedCreateWithoutSmtpAccountsInput = {
+    id?: string
+    connectionId: string
+    neupid: string
+    displayName: string
+    displayImage?: string | null
+    lastActive?: Date | string | null
+    status: string
+  }
+
+  export type AccountCreateOrConnectWithoutSmtpAccountsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
+  }
+
+  export type MailboxCreateWithoutSmtpAccountsInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+    mailBodies?: MailBodyCreateNestedManyWithoutMailboxInput
+  }
+
+  export type MailboxUncheckedCreateWithoutSmtpAccountsInput = {
+    id?: string
+    email: string
+    createdOn: Date | string
+    lastChecked?: Date | string | null
+    mailBodies?: MailBodyUncheckedCreateNestedManyWithoutMailboxInput
+  }
+
+  export type MailboxCreateOrConnectWithoutSmtpAccountsInput = {
+    where: MailboxWhereUniqueInput
+    create: XOR<MailboxCreateWithoutSmtpAccountsInput, MailboxUncheckedCreateWithoutSmtpAccountsInput>
+  }
+
+  export type AccountUpsertWithoutSmtpAccountsInput = {
+    update: XOR<AccountUpdateWithoutSmtpAccountsInput, AccountUncheckedUpdateWithoutSmtpAccountsInput>
+    create: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutSmtpAccountsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutSmtpAccountsInput, AccountUncheckedUpdateWithoutSmtpAccountsInput>
+  }
+
+  export type AccountUpdateWithoutSmtpAccountsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    connectionId?: StringFieldUpdateOperationsInput | string
+    neupid?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AccountUncheckedUpdateWithoutSmtpAccountsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    connectionId?: StringFieldUpdateOperationsInput | string
+    neupid?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MailboxUpsertWithoutSmtpAccountsInput = {
+    update: XOR<MailboxUpdateWithoutSmtpAccountsInput, MailboxUncheckedUpdateWithoutSmtpAccountsInput>
+    create: XOR<MailboxCreateWithoutSmtpAccountsInput, MailboxUncheckedCreateWithoutSmtpAccountsInput>
+    where?: MailboxWhereInput
+  }
+
+  export type MailboxUpdateToOneWithWhereWithoutSmtpAccountsInput = {
+    where?: MailboxWhereInput
+    data: XOR<MailboxUpdateWithoutSmtpAccountsInput, MailboxUncheckedUpdateWithoutSmtpAccountsInput>
+  }
+
+  export type MailboxUpdateWithoutSmtpAccountsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mailBodies?: MailBodyUpdateManyWithoutMailboxNestedInput
+  }
+
+  export type MailboxUncheckedUpdateWithoutSmtpAccountsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastChecked?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    mailBodies?: MailBodyUncheckedUpdateManyWithoutMailboxNestedInput
+  }
+
+  export type SmtpAccountCreateManyAccountInput = {
+    id?: string
+    mailboxId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
+  }
+
+  export type SmtpAccountUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    mailbox?: MailboxUpdateOneRequiredWithoutSmtpAccountsNestedInput
+  }
+
+  export type SmtpAccountUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mailboxId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmtpAccountUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mailboxId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MailBodyCreateManyMailboxInput = {
@@ -4998,6 +6746,15 @@ export namespace Prisma {
     tags?: MailBodyCreatetagsInput | InputJsonValue[]
     doneOn?: Date | string | null
     status: string
+  }
+
+  export type SmtpAccountCreateManyMailboxInput = {
+    id?: string
+    accountId: string
+    passphrase: string
+    expiresOn?: Date | string | null
+    status: string
+    createdOn: Date | string
   }
 
   export type MailBodyUpdateWithoutMailboxInput = {
@@ -5036,11 +6793,42 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
+  export type SmtpAccountUpdateWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
+  }
+
+  export type SmtpAccountUncheckedUpdateWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SmtpAccountUncheckedUpdateManyWithoutMailboxInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    passphrase?: StringFieldUpdateOperationsInput | string
+    expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
    * Aliases for legacy arg types
    */
+    /**
+     * @deprecated Use AccountCountOutputTypeDefaultArgs instead
+     */
+    export type AccountCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AccountCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use MailboxCountOutputTypeDefaultArgs instead
      */
@@ -5057,6 +6845,10 @@ export namespace Prisma {
      * @deprecated Use MailBodyDefaultArgs instead
      */
     export type MailBodyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailBodyDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SmtpAccountDefaultArgs instead
+     */
+    export type SmtpAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SmtpAccountDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

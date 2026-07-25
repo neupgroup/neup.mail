@@ -152,6 +152,16 @@ exports.Prisma.MailBodyScalarFieldEnum = {
   status: 'status'
 };
 
+exports.Prisma.SmtpAccountScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  mailboxId: 'mailboxId',
+  passphrase: 'passphrase',
+  expiresOn: 'expiresOn',
+  status: 'status',
+  createdOn: 'createdOn'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -171,7 +181,8 @@ exports.Prisma.NullsOrder = {
 exports.Prisma.ModelName = {
   Account: 'Account',
   Mailbox: 'Mailbox',
-  MailBody: 'MailBody'
+  MailBody: 'MailBody',
+  SmtpAccount: 'SmtpAccount'
 };
 
 /**

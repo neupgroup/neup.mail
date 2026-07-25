@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, HelpCircle, Mail, MailIcon, Moon, Settings, Upload } from "lucide-react";
+import { Download, HelpCircle, KeyRound, Mail, MailIcon, Moon, Settings, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -49,6 +49,12 @@ export default function SettingsLayout({
           <Link href="/settings/accounts">
             <Settings className="h-4 w-4" />
             Accounts
+          </Link>
+        </Button>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/settings/auth">
+            <KeyRound className="h-4 w-4" />
+            Auth
           </Link>
         </Button>
         <Button asChild variant="ghost" size="sm">

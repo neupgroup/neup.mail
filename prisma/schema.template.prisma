@@ -11,23 +11,25 @@ datasource db {
 }
 
 model Account {
-  id           String    @id @default(cuid())
+  id           String        @id @default(cuid())
   connectionId String
   neupid       String
   displayName  String
   displayImage String?
   lastActive   DateTime?
   status       String
+  smtpAccounts SmtpAccount[]
 
   @@map("account")
 }
 
 model Mailbox {
-  id          String     @id @default(cuid())
-  email       String
-  createdOn   DateTime
-  lastChecked DateTime?
-  mailBodies  MailBody[]
+  id           String        @id @default(cuid())
+  email        String
+  createdOn    DateTime
+  lastChecked  DateTime?
+  mailBodies   MailBody[]
+  smtpAccounts SmtpAccount[]
 
   @@map("mailbox")
 }
@@ -46,4 +48,18 @@ model MailBody {
   status      String
 
   @@map("mailbody")
+}
+
+model SmtpAccount {
+  id         String    @id @default(cuid())
+  accountId  String
+  account    Account   @relation(fields: [accountId], references: [id])
+  mailboxId  String
+  mailbox    Mailbox   @relation(fields: [mailboxId], references: [id])
+  passphrase String
+  expiresOn  DateTime?
+  status     String
+  createdOn  DateTime
+
+  @@map("smtp_account")
 }

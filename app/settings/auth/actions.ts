@@ -42,6 +42,7 @@ export async function createSmtpAccountAction(
   });
 
   revalidatePath("/settings/auth");
+  revalidatePath("/settings/security");
 
   return {
     passphrase: result.passphrase,
@@ -56,6 +57,7 @@ export async function regenerateSmtpPassphraseAction(
   const result = await regenerateSmtpPassphrase(smtpAccountId);
 
   revalidatePath("/settings/auth");
+  revalidatePath("/settings/security");
 
   return {
     passphrase: result.passphrase,

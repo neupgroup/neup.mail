@@ -148,6 +148,30 @@ export async function getMails(): Promise<Mail[]> {
   });
 }
 
+export async function searchMails(query: string): Promise<Mail[]> {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return [];
+  }
+
+  const mails = await getMails();
+
+  return mails.filter((mail) => {
+    const searchableText = [
+      mail.name,
+      mail.email,
+      mail.subject,
+      mail.text,
+      mail.body,
+      ...mail.labels,
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return searchableText.includes(normalizedQuery);
+  });
+}
+
 function parseTagName(tag: unknown): string | null {
   if (typeof tag === "string") {
     return tag;

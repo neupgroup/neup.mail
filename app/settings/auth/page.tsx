@@ -24,7 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export default async function AuthSettingsPage() {
+export default async function SecuritySettingsPage() {
   const { accounts, mailboxes, smtpAccounts } = await getSmtpAuthSettings();
 
   return (
@@ -32,7 +32,7 @@ export default async function AuthSettingsPage() {
       <header className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-normal text-slate-950">
-            Authentication
+            Security
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             Manage account password routing and SMTP authentication credentials.

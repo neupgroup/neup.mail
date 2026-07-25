@@ -1,9 +1,6 @@
-import { Mail, Plus, UserPlus } from "lucide-react";
+import { Mail, Plus } from "lucide-react";
 
-import {
-  createAccountAction,
-  createMailboxAction,
-} from "@/app/settings/accounts/actions";
+import { createMailboxAction } from "@/app/settings/accounts/actions";
 import { getAccountSettings } from "@/services/account-settings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,7 +33,7 @@ export default async function AccountsSettingsPage() {
               Account Settings
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              Create application accounts and mailboxes backed by the database.
+              Manage automatically created accounts and database-backed mailboxes.
             </p>
           </div>
           <div className="flex gap-2 text-sm">
@@ -46,50 +43,6 @@ export default async function AccountsSettingsPage() {
         </header>
 
         <section className="grid gap-6 lg:grid-cols-2">
-          <Card className="rounded-lg">
-            <CardHeader>
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white">
-                  <UserPlus className="h-4 w-4" />
-                </div>
-                <div>
-                  <CardTitle className="text-lg">Create Account</CardTitle>
-                  <CardDescription>
-                    Add an account record for mailbox ownership and access.
-                  </CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <form action={createAccountAction} className="grid gap-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="displayName">Display name</Label>
-                  <Input id="displayName" name="displayName" placeholder="Neup Kishor" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="neupid">Neup ID</Label>
-                  <Input id="neupid" name="neupid" placeholder="neupkishor" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="connectionId">Connection ID</Label>
-                  <Input id="connectionId" name="connectionId" placeholder="conn_main" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="displayImage">Display image</Label>
-                  <Input id="displayImage" name="displayImage" placeholder="https://..." />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="status">Status</Label>
-                  <Input id="status" name="status" defaultValue="active" required />
-                </div>
-                <Button type="submit" className="mt-2 w-fit">
-                  <Plus className="h-4 w-4" />
-                  Create account
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-
           <Card className="rounded-lg">
             <CardHeader>
               <div className="flex items-center gap-3">

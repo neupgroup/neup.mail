@@ -17,6 +17,7 @@ model Account {
   displayName  String
   displayImage String?
   lastActive   DateTime?
+  lastSynced   DateTime?
   status       String
   smtpAccounts SmtpAccount[]
 

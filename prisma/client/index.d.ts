@@ -1192,6 +1192,7 @@ export namespace Prisma {
     displayName: string | null
     displayImage: string | null
     lastActive: Date | null
+    lastSynced: Date | null
     status: string | null
   }
 
@@ -1202,6 +1203,7 @@ export namespace Prisma {
     displayName: string | null
     displayImage: string | null
     lastActive: Date | null
+    lastSynced: Date | null
     status: string | null
   }
 
@@ -1212,6 +1214,7 @@ export namespace Prisma {
     displayName: number
     displayImage: number
     lastActive: number
+    lastSynced: number
     status: number
     _all: number
   }
@@ -1224,6 +1227,7 @@ export namespace Prisma {
     displayName?: true
     displayImage?: true
     lastActive?: true
+    lastSynced?: true
     status?: true
   }
 
@@ -1234,6 +1238,7 @@ export namespace Prisma {
     displayName?: true
     displayImage?: true
     lastActive?: true
+    lastSynced?: true
     status?: true
   }
 
@@ -1244,6 +1249,7 @@ export namespace Prisma {
     displayName?: true
     displayImage?: true
     lastActive?: true
+    lastSynced?: true
     status?: true
     _all?: true
   }
@@ -1327,6 +1333,7 @@ export namespace Prisma {
     displayName: string
     displayImage: string | null
     lastActive: Date | null
+    lastSynced: Date | null
     status: string
     _count: AccountCountAggregateOutputType | null
     _min: AccountMinAggregateOutputType | null
@@ -1354,6 +1361,7 @@ export namespace Prisma {
     displayName?: boolean
     displayImage?: boolean
     lastActive?: boolean
+    lastSynced?: boolean
     status?: boolean
     smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
@@ -1366,6 +1374,7 @@ export namespace Prisma {
     displayName?: boolean
     displayImage?: boolean
     lastActive?: boolean
+    lastSynced?: boolean
     status?: boolean
   }, ExtArgs["result"]["account"]>
 
@@ -1376,6 +1385,7 @@ export namespace Prisma {
     displayName?: boolean
     displayImage?: boolean
     lastActive?: boolean
+    lastSynced?: boolean
     status?: boolean
   }
 
@@ -1397,6 +1407,7 @@ export namespace Prisma {
       displayName: string
       displayImage: string | null
       lastActive: Date | null
+      lastSynced: Date | null
       status: string
     }, ExtArgs["result"]["account"]>
     composites: {}
@@ -1798,6 +1809,7 @@ export namespace Prisma {
     readonly displayName: FieldRef<"Account", 'String'>
     readonly displayImage: FieldRef<"Account", 'String'>
     readonly lastActive: FieldRef<"Account", 'DateTime'>
+    readonly lastSynced: FieldRef<"Account", 'DateTime'>
     readonly status: FieldRef<"Account", 'String'>
   }
     
@@ -5076,6 +5088,7 @@ export namespace Prisma {
     displayName: 'displayName',
     displayImage: 'displayImage',
     lastActive: 'lastActive',
+    lastSynced: 'lastSynced',
     status: 'status'
   };
 
@@ -5219,6 +5232,7 @@ export namespace Prisma {
     displayName?: StringFilter<"Account"> | string
     displayImage?: StringNullableFilter<"Account"> | string | null
     lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
+    lastSynced?: DateTimeNullableFilter<"Account"> | Date | string | null
     status?: StringFilter<"Account"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
   }
@@ -5230,6 +5244,7 @@ export namespace Prisma {
     displayName?: SortOrder
     displayImage?: SortOrderInput | SortOrder
     lastActive?: SortOrderInput | SortOrder
+    lastSynced?: SortOrderInput | SortOrder
     status?: SortOrder
     smtpAccounts?: SmtpAccountOrderByRelationAggregateInput
   }
@@ -5244,6 +5259,7 @@ export namespace Prisma {
     displayName?: StringFilter<"Account"> | string
     displayImage?: StringNullableFilter<"Account"> | string | null
     lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
+    lastSynced?: DateTimeNullableFilter<"Account"> | Date | string | null
     status?: StringFilter<"Account"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
   }, "id">
@@ -5255,6 +5271,7 @@ export namespace Prisma {
     displayName?: SortOrder
     displayImage?: SortOrderInput | SortOrder
     lastActive?: SortOrderInput | SortOrder
+    lastSynced?: SortOrderInput | SortOrder
     status?: SortOrder
     _count?: AccountCountOrderByAggregateInput
     _max?: AccountMaxOrderByAggregateInput
@@ -5271,6 +5288,7 @@ export namespace Prisma {
     displayName?: StringWithAggregatesFilter<"Account"> | string
     displayImage?: StringNullableWithAggregatesFilter<"Account"> | string | null
     lastActive?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+    lastSynced?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
     status?: StringWithAggregatesFilter<"Account"> | string
   }
 
@@ -5482,6 +5500,7 @@ export namespace Prisma {
     displayName: string
     displayImage?: string | null
     lastActive?: Date | string | null
+    lastSynced?: Date | string | null
     status: string
     smtpAccounts?: SmtpAccountCreateNestedManyWithoutAccountInput
   }
@@ -5493,6 +5512,7 @@ export namespace Prisma {
     displayName: string
     displayImage?: string | null
     lastActive?: Date | string | null
+    lastSynced?: Date | string | null
     status: string
     smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutAccountInput
   }
@@ -5504,6 +5524,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     smtpAccounts?: SmtpAccountUpdateManyWithoutAccountNestedInput
   }
@@ -5515,6 +5536,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput
   }
@@ -5526,6 +5548,7 @@ export namespace Prisma {
     displayName: string
     displayImage?: string | null
     lastActive?: Date | string | null
+    lastSynced?: Date | string | null
     status: string
   }
 
@@ -5536,6 +5559,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
   }
 
@@ -5546,6 +5570,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
   }
 
@@ -5827,6 +5852,7 @@ export namespace Prisma {
     displayName?: SortOrder
     displayImage?: SortOrder
     lastActive?: SortOrder
+    lastSynced?: SortOrder
     status?: SortOrder
   }
 
@@ -5837,6 +5863,7 @@ export namespace Prisma {
     displayName?: SortOrder
     displayImage?: SortOrder
     lastActive?: SortOrder
+    lastSynced?: SortOrder
     status?: SortOrder
   }
 
@@ -5847,6 +5874,7 @@ export namespace Prisma {
     displayName?: SortOrder
     displayImage?: SortOrder
     lastActive?: SortOrder
+    lastSynced?: SortOrder
     status?: SortOrder
   }
 
@@ -6603,6 +6631,7 @@ export namespace Prisma {
     displayName: string
     displayImage?: string | null
     lastActive?: Date | string | null
+    lastSynced?: Date | string | null
     status: string
   }
 
@@ -6613,6 +6642,7 @@ export namespace Prisma {
     displayName: string
     displayImage?: string | null
     lastActive?: Date | string | null
+    lastSynced?: Date | string | null
     status: string
   }
 
@@ -6660,6 +6690,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
   }
 
@@ -6670,6 +6701,7 @@ export namespace Prisma {
     displayName?: StringFieldUpdateOperationsInput | string
     displayImage?: NullableStringFieldUpdateOperationsInput | string | null
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
   }
 

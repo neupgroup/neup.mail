@@ -31,7 +31,7 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-9 w-9 p-0")}>
           <Avatar className="h-9 w-9">
-            <AvatarImage alt={account?.name} />
+            <AvatarImage src={account?.icon || undefined} alt={account?.name} />
             <AvatarFallback className="bg-slate-900 text-xs font-semibold text-white">
               {account?.name
                 ? account.name
@@ -44,6 +44,11 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
           {!isCollapsed && (
             <>
               <span className="absolute bottom-1 left-8 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+              {account?.name && (
+                <span className="max-w-[140px] truncate text-sm font-medium text-slate-700">
+                  {account.name}
+                </span>
+              )}
               <ChevronDown className="h-4 w-4 text-slate-500" />
             </>
           )}

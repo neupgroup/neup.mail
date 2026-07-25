@@ -44,6 +44,7 @@ import { UserNav } from "@/components/user-nav"
 
 interface MailProps {
   accounts: Account[]
+  activeAccount?: Account
   mails: MailType[]
   defaultLayout: number[] | undefined
   defaultCollapsed: boolean | undefined
@@ -52,6 +53,7 @@ interface MailProps {
 
 export function Mail({
   accounts,
+  activeAccount,
   mails,
   defaultLayout = [22, 34, 44],
   defaultCollapsed = false,
@@ -110,7 +112,7 @@ export function Mail({
               <Moon className="h-5 w-5" />
               <span className="sr-only">Toggle theme</span>
             </Button>
-            <UserNav account={accounts.length > 0 ? accounts[0] : undefined} />
+            <UserNav account={activeAccount} />
           </div>
         </header>
         <ResizablePanelGroup

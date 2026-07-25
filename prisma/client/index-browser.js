@@ -129,6 +129,7 @@ exports.Prisma.AccountScalarFieldEnum = {
   displayName: 'displayName',
   displayImage: 'displayImage',
   lastActive: 'lastActive',
+  lastSynced: 'lastSynced',
   status: 'status'
 };
 

@@ -35,6 +35,9 @@ chmod 600 mail.private.key
 MAILER_ADDR=:8088
 MAILER_SMTP_LISTEN_ADDR=:1465
 MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
+MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
+MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
+MAILER_LOG_CANCEL_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts
 MAILER_API_TOKEN=
 
 SMTP_HOST=smtp.example.com

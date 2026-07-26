@@ -1,0 +1,142 @@
+import { prisma, type Prisma } from "@/core/database/prisma";
+
+export type MailerLogAttachment = Prisma.InputJsonValue;
+export type MailerLogTag = Prisma.InputJsonValue;
+
+// Payload persisted for an inbound email received by the Go mailer.
+// Stored as mailbody.direction="received" and mailbody.folder="inbox".
+export type LogReceiveInput = {
+  mailboxEmail: string;
+  from: string;
+  to: string[];
+  subject: string;
+  body: string;
+  attachments?: MailerLogAttachment[];
+  tags?: MailerLogTag[];
+  receivedAt?: Date | null;
+  status?: string;
+};
+
+// Payload persisted for an email sent through the Go mailer.
+// Stored as mailbody.direction="sent" and mailbody.folder="sent".
+export type LogSendInput = {
+  mailboxEmail: string;
+  from: string;
+  to: string[];
+  cc?: string[];
+  bcc?: string[];
+  subject: string;
+  body: string;
+  attachments?: MailerLogAttachment[];
+  tags?: MailerLogTag[];
+  sentAt?: Date | null;
+  status?: string;
+};
+
+// Payload persisted when the Go mailer cancels or fails a send attempt.
+// Stored as mailbody.direction="cancelled" and mailbody.folder="cancelled".
+export type LogCancelInput = {
+  mailboxEmail: string;
+  subject?: string;
+  body?: string;
+  reason: string;
+  attachments?: MailerLogAttachment[];
+  tags?: MailerLogTag[];
+  canceledAt?: Date | null;
+  status?: string;
+};
+
+export async function logReceivedMail(input: LogReceiveInput) {
+  const mailbox = await getOrCreateMailbox(input.mailboxEmail);
+
+  return prisma.mailBody.create({
+    data: {
+      owner: mailbox.id,
+      subject: input.subject || "No Subject",
+      body: input.body,
+      attachments: input.attachments ?? [],
+      direction: "received",
+      folder: "inbox",
+      tags: [
+        ...baseTags("received", input.tags),
+        { name: "from", value: input.from },
+        { name: "to", value: input.to },
+      ],
+      doneOn: input.receivedAt ?? new Date(),
+      status: input.status ?? "unread",
+    },
+  });
+}
+
+export async function logSentMail(input: LogSendInput) {
+  const mailbox = await getOrCreateMailbox(input.mailboxEmail);
+
+  return prisma.mailBody.create({
+    data: {
+      owner: mailbox.id,
+      subject: input.subject || "No Subject",
+      body: input.body,
+      attachments: input.attachments ?? [],
+      direction: "sent",
+      folder: "sent",
+      tags: [
+        ...baseTags("sent", input.tags),
+        { name: "from", value: input.from },
+        { name: "to", value: input.to },
+        { name: "cc", value: input.cc ?? [] },
+        { name: "bcc", value: input.bcc ?? [] },
+      ],
+      doneOn: input.sentAt ?? new Date(),
+      status: input.status ?? "sent",
+    },
+  });
+}
+
+export async function logCanceledMail(input: LogCancelInput) {
+  const mailbox = await getOrCreateMailbox(input.mailboxEmail);
+
+  return prisma.mailBody.create({
+    data: {
+      owner: mailbox.id,
+      subject: input.subject || "Email cancelled",
+      body: input.body || input.reason,
+      attachments: input.attachments ?? [],
+      direction: "cancelled",
+      folder: "cancelled",
+      tags: [
+        ...baseTags("cancelled", input.tags),
+        { name: "reason", value: input.reason },
+      ],
+      doneOn: input.canceledAt ?? new Date(),
+      status: input.status ?? "cancelled",
+    },
+  });
+}
+
+async function getOrCreateMailbox(email: string) {
+  const normalizedEmail = email.trim().toLowerCase();
+  const existingMailbox = await prisma.mailbox.findFirst({
+    where: {
+      email: {
+        equals: normalizedEmail,
+        mode: "insensitive",
+      },
+    },
+  });
+
+  if (existingMailbox) {
+    return existingMailbox;
+  }
+
+  return prisma.mailbox.create({
+    data: {
+      email: normalizedEmail,
+      createdOn: new Date(),
+      lastChecked: null,
+    },
+  });
+}
+
+function baseTags(kind: string, tags: MailerLogTag[] = []): MailerLogTag[] {
+  return [{ name: "mailer-log", value: kind }, ...tags];
+}

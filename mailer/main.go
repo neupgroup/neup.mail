@@ -26,6 +26,9 @@ type config struct {
 	addr                string
 	smtpListenAddr      string
 	securityValidateURL string
+	logReceiveURL       string
+	logSendURL          string
+	logCancelURL        string
 	apiToken            string
 	smtpHost            string
 	smtpPort            string
@@ -85,6 +88,43 @@ type securityValidateResponse struct {
 	MailboxEmail  string `json:"mailboxEmail,omitempty"`
 	SMTPAccountID string `json:"smtpAccountId,omitempty"`
 	Error         string `json:"error,omitempty"`
+}
+
+type mailerLogResponse struct {
+	MailBodyID string `json:"mailBodyId,omitempty"`
+	Status     string `json:"status,omitempty"`
+	Error      string `json:"error,omitempty"`
+}
+
+type mailerLogReceiveRequest struct {
+	MailboxEmail string   `json:"mailboxEmail"`
+	From         string   `json:"from"`
+	To           []string `json:"to"`
+	Subject      string   `json:"subject"`
+	Body         string   `json:"body"`
+	ReceivedAt   string   `json:"receivedAt,omitempty"`
+	Status       string   `json:"status,omitempty"`
+}
+
+type mailerLogSendRequest struct {
+	MailboxEmail string   `json:"mailboxEmail"`
+	From         string   `json:"from"`
+	To           []string `json:"to"`
+	CC           []string `json:"cc,omitempty"`
+	BCC          []string `json:"bcc,omitempty"`
+	Subject      string   `json:"subject"`
+	Body         string   `json:"body"`
+	SentAt       string   `json:"sentAt,omitempty"`
+	Status       string   `json:"status,omitempty"`
+}
+
+type mailerLogCancelRequest struct {
+	MailboxEmail string `json:"mailboxEmail"`
+	Subject      string `json:"subject,omitempty"`
+	Body         string `json:"body,omitempty"`
+	Reason       string `json:"reason"`
+	CanceledAt   string `json:"canceledAt,omitempty"`
+	Status       string `json:"status,omitempty"`
 }
 
 func main() {
@@ -153,6 +193,9 @@ func loadConfig() config {
 		addr:                env("MAILER_ADDR", ":8088"),
 		smtpListenAddr:      env("MAILER_SMTP_LISTEN_ADDR", ":1465"),
 		securityValidateURL: env("MAILER_SECURITY_VALIDATE_URL", "https://neupgroup.com/mail/bridge/api.v1/security/validate"),
+		logReceiveURL:       env("MAILER_LOG_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts"),
+		logSendURL:          env("MAILER_LOG_SEND_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts"),
+		logCancelURL:        env("MAILER_LOG_CANCEL_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts"),
 		apiToken:            os.Getenv("MAILER_API_TOKEN"),
 		smtpHost:            os.Getenv("SMTP_HOST"),
 		smtpPort:            env("SMTP_PORT", "587"),
@@ -170,6 +213,79 @@ func loadConfig() config {
 		readTimout:          15 * time.Second,
 		writeTimout:         60 * time.Second,
 	}
+}
+
+func (s *server) logReceivedMail(message message) (mailerLogResponse, error) {
+	return postBridgeJSON(s.cfg.logReceiveURL, mailerLogReceiveRequest{
+		MailboxEmail: firstAddress(message.To, s.cfg.imapUser),
+		From:         message.From,
+		To:           message.To,
+		Subject:      message.Subject,
+		Body:         message.Text,
+		ReceivedAt:   message.Date.Format(time.RFC3339),
+		Status:       statusFromRead(message.Read),
+	})
+}
+
+func (s *server) logSentMail(input sendRequest) (mailerLogResponse, error) {
+	return postBridgeJSON(s.cfg.logSendURL, mailerLogSendRequest{
+		MailboxEmail: s.cfg.smtpFrom,
+		From:         s.cfg.smtpFrom,
+		To:           input.To,
+		CC:           input.CC,
+		BCC:          input.BCC,
+		Subject:      input.Subject,
+		Body:         messageBody(input),
+		SentAt:       time.Now().Format(time.RFC3339),
+		Status:       "sent",
+	})
+}
+
+func (s *server) logCanceledMail(input sendRequest, reason string) (mailerLogResponse, error) {
+	return postBridgeJSON(s.cfg.logCancelURL, mailerLogCancelRequest{
+		MailboxEmail: s.cfg.smtpFrom,
+		Subject:      input.Subject,
+		Body:         messageBody(input),
+		Reason:       reason,
+		CanceledAt:   time.Now().Format(time.RFC3339),
+		Status:       "cancelled",
+	})
+}
+
+func postBridgeJSON(url string, payload any) (mailerLogResponse, error) {
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return mailerLogResponse{}, err
+	}
+
+	request, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		return mailerLogResponse{}, err
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", "application/json")
+
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+	}
+	response, err := client.Do(request)
+	if err != nil {
+		return mailerLogResponse{}, err
+	}
+	defer response.Body.Close()
+
+	var result mailerLogResponse
+	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
+		return mailerLogResponse{}, err
+	}
+
+	if response.StatusCode >= 200 && response.StatusCode < 300 {
+		return result, nil
+	}
+	if result.Error != "" {
+		return result, errors.New(result.Error)
+	}
+	return result, fmt.Errorf("bridge log request failed with status %d", response.StatusCode)
 }
 
 func (s *server) validateSecurity(email string, password string) (securityValidateResponse, error) {
@@ -257,8 +373,15 @@ func (s *server) sendMessage(w http.ResponseWriter, r *http.Request) {
 
 	if err := s.smtpSend(input); err != nil {
 		log.Printf("send failed: %v", err)
+		if _, logErr := s.logCanceledMail(input, err.Error()); logErr != nil {
+			log.Printf("send cancellation log failed: %v", logErr)
+		}
 		writeJSON(w, http.StatusBadGateway, apiError{Error: "failed to send email"})
 		return
+	}
+
+	if _, err := s.logSentMail(input); err != nil {
+		log.Printf("send log failed: %v", err)
 	}
 
 	writeJSON(w, http.StatusAccepted, map[string]string{"status": "queued"})
@@ -312,12 +435,40 @@ func validateSend(input sendRequest) error {
 	return nil
 }
 
+func messageBody(input sendRequest) string {
+	if strings.TrimSpace(input.HTML) != "" {
+		return input.HTML
+	}
+
+	return input.Text
+}
+
+func firstAddress(addresses []string, fallback string) string {
+	if len(addresses) == 0 {
+		return fallback
+	}
+
+	parsed, err := mail.ParseAddress(addresses[0])
+	if err != nil {
+		return addresses[0]
+	}
+
+	return parsed.Address
+}
+
+func statusFromRead(read bool) string {
+	if read {
+		return "read"
+	}
+
+	return "unread"
+}
+
 func (s *server) smtpSend(input sendRequest) error {
 	to := append(append([]string{}, input.To...), append(input.CC, input.BCC...)...)
-	body := input.Text
+	body := messageBody(input)
 	contentType := "text/plain; charset=UTF-8"
 	if strings.TrimSpace(input.HTML) != "" {
-		body = input.HTML
 		contentType = "text/html; charset=UTF-8"
 	}
 

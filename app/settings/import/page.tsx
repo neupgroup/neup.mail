@@ -1,15 +1,15 @@
 import { FileUp, Inbox, Mailbox, Upload } from "lucide-react";
 
-import { Button } from "@/@neup/components/ui/button";
+import { Button } from "@neup/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/@neup/components/ui/card";
-import { Input } from "@/@neup/components/ui/input";
-import { Label } from "@/@neup/components/ui/label";
+} from "@neup/components/ui/card";
+import { Input } from "@neup/components/ui/input";
+import { Label } from "@neup/components/ui/label";
 import {
   Table,
   TableBody,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/@neup/components/ui/table";
+} from "@neup/components/ui/table";
 
 export default function ImportSettingsPage() {
   return (
@@ -52,7 +52,7 @@ export default function ImportSettingsPage() {
                 <Label htmlFor="mailbox-file">Mailbox file</Label>
                 <Input id="mailbox-file" name="mailboxFile" type="file" accept=".csv,.json" />
               </div>
-              <Button type="submit" className="mt-2 w-fit">
+              <Button htmlType="submit" className="mt-2 w-fit">
                 <Upload className="h-4 w-4" />
                 Import mailboxes
               </Button>
@@ -78,7 +78,7 @@ export default function ImportSettingsPage() {
                 <Label htmlFor="mail-file">Mail file</Label>
                 <Input id="mail-file" name="mailFile" type="file" accept=".eml,.mbox,.csv,.json" />
               </div>
-              <Button type="submit" className="mt-2 w-fit">
+              <Button htmlType="submit" className="mt-2 w-fit">
                 <FileUp className="h-4 w-4" />
                 Import mail
               </Button>

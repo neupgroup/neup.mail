@@ -1,7 +1,6 @@
-import { prisma } from "@/core/database/prisma";
-import { createIndividualConnection } from "@/logica/neupid/connections";
-import { getNeupConnectionAccountInfo } from "@/logica/neupid";
-import { getNeupBridgeEnvironment } from "@/logica/neupid/api";
+import { prisma } from "@neup/core/database/prisma";
+import { logica } from "@neup/logica";
+import { getNeupBridgeEnvironment } from "@neup/logica/account/environment";
 
 export type ActiveAccount = {
   id: string;
@@ -149,8 +148,7 @@ export async function createRemoteAccount(
 
   const env = getNeupBridgeEnvironment();
 
-  const response = await createIndividualConnection({
-    accountId: identity.accountId,
+  const response = await logica.account(identity.accountId).connection.create({
     authAccountToken: identity.authAccountToken,
     appId: env.appId,
     appSecret: env.appSecret,
@@ -167,15 +165,21 @@ export async function createRemoteAccount(
     throw new Error(`Remote account creation failed: ${bridgeError}`);
   }
 
-  const remoteInfo = await getNeupConnectionAccountInfo(identity.authAccountToken);
-
-  console.log("[account] createRemoteAccount remote info", remoteInfo);
+  const remoteInfo = await logica.account.lookup.current.get(identity.authAccountToken, [
+    "accountId",
+    "connectionId",
+    "displayName",
+    "displayImage",
+  ]);
+  if (!remoteInfo.ok || !remoteInfo.body.success) {
+    throw new Error(remoteInfo.body.error ?? "Unable to load the connected Neup account.");
+  }
 
   return {
-    accountId: remoteInfo.accountId,
-    connectionId: remoteInfo.connectionId,
-    displayName: remoteInfo.displayName,
-    displayImage: remoteInfo.displayImage,
+    accountId: remoteInfo.body.accountId ?? identity.accountId,
+    connectionId: remoteInfo.body.connectionId ?? response.body?.connectionId ?? identity.accountId,
+    displayName: remoteInfo.body.displayName ?? identity.displayName,
+    displayImage: remoteInfo.body.displayImage ?? identity.displayImage,
   };
 }
 

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { logCanceledMail } from "@/services/mailer/log";
-import type { Prisma } from "@/core/database/prisma";
+import type { Prisma } from "@neup/core/database/prisma";
 
 // POST /bridge/api.v1/mailer/logCancel.ts
 // Called by the Go mailer when a send attempt is cancelled or fails before completion.

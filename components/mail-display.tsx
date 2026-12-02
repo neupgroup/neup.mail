@@ -30,15 +30,15 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/@neup/components/ui/dropdown-menu"
+} from "@neup/components/ui/dropdown-menu"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/@neup/components/ui/avatar"
-import { Button } from "@/@neup/components/ui/button"
-import { Textarea } from "@/@neup/components/ui/textarea"
-import { useToast } from "@/core/hooks/use-toast"
+} from "@neup/components/ui/avatar"
+import { Button } from "@neup/components/ui/button"
+import { Textarea } from "@neup/components/ui/textarea"
+import { useToast } from "@neup/core/hooks/useToast"
 import { sendEmail } from "@/app/actions"
 import {
   Form,
@@ -46,7 +46,7 @@ import {
   FormField,
   FormItem,
   FormMessage,
-} from "@/@neup/components/ui/form"
+} from "@neup/components/ui/form"
 
 interface MailDisplayProps {
   mail: Mail | null
@@ -104,38 +104,38 @@ export function MailDisplay({ mail }: MailDisplayProps) {
     <div className="flex h-full flex-col bg-white">
       <div className="flex h-[72px] shrink-0 items-center border-b border-border/80 px-5 text-slate-600">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Archive className="h-4 w-4" />
             <span className="sr-only">Archive</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <ShieldCheck className="h-4 w-4" />
             <span className="sr-only">Report spam</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Trash2 className="h-4 w-4" />
             <span className="sr-only">Delete</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Inbox className="h-4 w-4" />
             <span className="sr-only">Mark unread</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Clock className="h-4 w-4" />
             <span className="sr-only">Snooze</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Folder className="h-4 w-4" />
             <span className="sr-only">Move</span>
           </Button>
-          <Button variant="ghost" size="icon" disabled={!mail}>
+          <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
             <Tag className="h-4 w-4" />
             <span className="sr-only">Label</span>
           </Button>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" disabled={!mail} className="ml-auto">
+            <Button type="ghost" variant="tertiary" size="icon" disabled={!mail} className="ml-auto">
               <MoreVertical className="h-4 w-4" />
               <span className="sr-only">More</span>
             </Button>
@@ -156,11 +156,11 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
             Inbox
           </span>
-          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+          <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
             <Star className="h-5 w-5" />
             <span className="sr-only">Star thread</span>
           </Button>
-          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+          <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
             <ExternalLink className="h-5 w-5" />
             <span className="sr-only">Open in new window</span>
           </Button>
@@ -209,7 +209,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
               </div>
               <div className="mt-1 text-xs text-slate-500">1.2 MB</div>
             </div>
-            <Button variant="ghost" size="icon" className="h-9 w-9">
+            <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9">
               <Download className="h-4 w-4" />
               <span className="sr-only">Download attachment</span>
             </Button>
@@ -219,15 +219,15 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" className="rounded-full">
+                <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
                   <Reply className="mr-2 h-4 w-4" />
                   Reply
                 </Button>
-                <Button type="button" variant="outline" className="rounded-full">
+                <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
                   <ReplyAll className="mr-2 h-4 w-4" />
                   Reply all
                 </Button>
-                <Button type="button" variant="outline" className="rounded-full">
+                <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
                   <Forward className="mr-2 h-4 w-4" />
                   Forward
                 </Button>
@@ -254,7 +254,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                   <span>Hello there, I am Neup.AI, you're assistant.</span>
                 </div>
                 <Button
-                  type="submit"
+                  htmlType="submit"
                   size="sm"
                   className="ml-auto rounded-full px-5"
                   disabled={isSubmitting || !form.formState.isValid}

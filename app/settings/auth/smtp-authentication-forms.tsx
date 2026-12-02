@@ -8,9 +8,9 @@ import {
   regenerateSmtpPassphraseAction,
   type SmtpCredentialState,
 } from "@/app/settings/auth/actions";
-import { Button } from "@/@neup/components/ui/button";
-import { Input } from "@/@neup/components/ui/input";
-import { Label } from "@/@neup/components/ui/label";
+import { Button } from "@neup/components/ui/button";
+import { Input } from "@neup/components/ui/input";
+import { Label } from "@neup/components/ui/label";
 import type {
   SmtpAuthAccountOption,
   SmtpAuthMailboxOption,
@@ -86,7 +86,7 @@ export function RegeneratePassphraseForm({
   return (
     <form action={action} className="grid gap-3">
       <input type="hidden" name="smtpAccountId" value={smtpAccountId} />
-      <SubmitButton label="Regenerate" variant="outline" />
+      <SubmitButton label="Regenerate" appearance="outline" />
       <PassphraseResult state={state} />
     </form>
   );
@@ -95,17 +95,17 @@ export function RegeneratePassphraseForm({
 function SubmitButton({
   disabled,
   label,
-  variant = "default",
+  appearance = "default",
 }: {
   disabled?: boolean;
   label: string;
-  variant?: "default" | "outline";
+  appearance?: "default" | "outline";
 }) {
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" disabled={disabled || pending} variant={variant} className="w-fit">
-      {variant === "outline" ? (
+    <Button htmlType="submit" disabled={disabled || pending} type={appearance === "outline" ? "outlined" : "solid"} variant="primary" className="w-fit">
+      {appearance === "outline" ? (
         <RefreshCw className="h-4 w-4" />
       ) : (
         <KeyRound className="h-4 w-4" />
@@ -136,8 +136,9 @@ function PassphraseResult({ state }: { state: SmtpCredentialState }) {
           {state.passphrase}
         </code>
         <Button
-          type="button"
-          variant="outline"
+          htmlType="button"
+          type="outlined"
+          variant="primary"
           size="icon"
           onClick={() => navigator.clipboard.writeText(state.passphrase || "")}
         >

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import './globals.css';
-import { Toaster } from "@/@neup/components/ui/toaster"
+import { Toaster } from "@neup/components/ui/toast"
 
 export const metadata: Metadata = {
   title: 'Neup.Mail',

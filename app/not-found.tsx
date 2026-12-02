@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Home, Settings } from "lucide-react";
 
-import { Button } from "@/@neup/components/ui/button";
+import { Button } from "@neup/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -24,7 +24,7 @@ export default function NotFound() {
               Mail
             </Link>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild type="outlined" variant="primary">
             <Link href="/settings">
               <Settings className="h-4 w-4" />
               Settings

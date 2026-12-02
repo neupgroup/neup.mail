@@ -2,17 +2,17 @@ import { Mail, Plus } from "lucide-react";
 
 import { createMailboxAction } from "@/app/settings/accounts/actions";
 import { getAccountSettings } from "@/services/account-settings";
-import { Badge } from "@/@neup/components/ui/badge";
-import { Button } from "@/@neup/components/ui/button";
+import { Badge } from "@neup/components/ui/badge";
+import { Button } from "@neup/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/@neup/components/ui/card";
-import { Input } from "@/@neup/components/ui/input";
-import { Label } from "@/@neup/components/ui/label";
+} from "@neup/components/ui/card";
+import { Input } from "@neup/components/ui/input";
+import { Label } from "@neup/components/ui/label";
 import {
   Table,
   TableBody,
@@ -20,7 +20,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/@neup/components/ui/table";
+} from "@neup/components/ui/table";
 
 export default async function AccountsSettingsPage() {
   const { accounts, mailboxes } = await getAccountSettings();
@@ -69,7 +69,7 @@ export default async function AccountsSettingsPage() {
                     required
                   />
                 </div>
-                <Button type="submit" className="mt-2 w-fit">
+                <Button htmlType="submit" className="mt-2 w-fit">
                   <Plus className="h-4 w-4" />
                   Create mailbox
                 </Button>

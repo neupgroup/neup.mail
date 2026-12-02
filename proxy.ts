@@ -1,47 +1,81 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { verifyNeupIdToken } from '@/logica/neupid';
+import { logica } from '@neup/logica';
 
+type AuthPayload = {
+  aid?: string;
+  nid?: string;
+  guest?: boolean | number;
+};
 
-// Authentication start URL for NeupID
-const AUTH_START_URL = 'https://localhost:2226/account/auth/start';
+const neupAuthStartUrl = 'https://neupgroup.com/account/account/auth/start';
+const bridgeMethods = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
+const bridgeHeaders = 'Content-Type, Authorization, X-Requested-With';
 
-
-// Function to create a redirect response to the NeupID authentication start URL
-function createAuthRedirect(request: NextRequest): NextResponse {
-  const redirectUrl = new URL(AUTH_START_URL);
-  redirectUrl.searchParams.set('app', 'neup.mail');
-  redirectUrl.searchParams.set('authenticatesTo', request.url);
-  return NextResponse.redirect(redirectUrl, 307);
+// Detects API bridge routes that provide their own request authentication.
+function isBridgePath(pathname: string): boolean {
+  return pathname.startsWith('/bridge/') || pathname.startsWith('/estate/bridge/');
 }
 
+// Adds the cross-origin headers required by public mailer bridge endpoints.
+function addBridgeCorsHeaders(response: NextResponse): NextResponse {
+  response.headers.set('Access-Control-Allow-Origin', '*');
+  response.headers.set('Access-Control-Allow-Methods', bridgeMethods);
+  response.headers.set('Access-Control-Allow-Headers', bridgeHeaders);
+  response.headers.set('Access-Control-Max-Age', '86400');
+  return response;
+}
 
-// Function to check if the provided token is valid by verifying it with the public key
-async function isTokenValid(token: string | undefined): Promise<boolean> {
-  const publicKey = process.env.NEUP_AUTH_PUBLIC_KEY;
+// Redirects an unauthenticated request through the NeupID sign-in handshake.
+function redirectToNeupAuth(request: NextRequest): NextResponse {
+  const destination = new URL(neupAuthStartUrl);
+  destination.searchParams.set('app', 'neup.mail');
+  destination.searchParams.set('authenticatesTo', request.url);
+  return NextResponse.redirect(destination, 307);
+}
+
+// Verifies the auth cookie using the shared NeupID token verifier.
+async function verifyAuthToken(token: string | undefined): Promise<AuthPayload | null> {
+  if (!token) return null;
 
   try {
-    const result = await verifyNeupIdToken(token, { publicKey });
-    return result.valid;
+    const result = await logica.account.auth.verify(token.trim());
+    if (!result.valid || !result.payload.aid) return null;
+    return result.payload as AuthPayload;
   } catch {
-    return false;
+    return null;
   }
 }
 
+// Applies shared auth behavior while leaving bridge and static routes accessible.
+export async function proxy(request: NextRequest): Promise<NextResponse> {
+  const { pathname } = request.nextUrl;
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-next-pathname', pathname);
 
-// Main proxy function that checks for the auth_account cookie and verifies the token
-export async function proxy(request: NextRequest) {
-  // Retrieve the token from the auth_account cookie
-  const token = request.cookies.get("auth_account")?.value;
+  if (isBridgePath(pathname)) {
+    if (request.method === 'OPTIONS') {
+      return addBridgeCorsHeaders(new NextResponse(null, { status: 204 }));
+    }
 
-  if (await isTokenValid(token)) {
-    return NextResponse.next();
+    return addBridgeCorsHeaders(NextResponse.next({ request: { headers: requestHeaders } }));
   }
 
-  return createAuthRedirect(request);
+  if (pathname.startsWith('/_next') || pathname === '/favicon.ico' || pathname.startsWith('/.well-known')) {
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
+  const token = request.cookies.get('auth')?.value;
+  const payload = await verifyAuthToken(token);
+  if (!payload) return redirectToNeupAuth(request);
+
+  requestHeaders.set('x-auth', token!.trim());
+  requestHeaders.set('x-account-id', payload.aid!);
+  if (payload.nid) requestHeaders.set('x-account-nid', payload.nid);
+  requestHeaders.set('x-account-guest', payload.guest === 1 || payload.guest === true ? '1' : '0');
+
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
 };

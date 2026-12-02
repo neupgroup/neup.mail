@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { logReceivedMail } from "@/services/mailer/log";
-import type { Prisma } from "@/core/database/prisma";
+import type { Prisma } from "@neup/core/database/prisma";
 
 // POST /bridge/api.v1/mailer/logReceive.ts
 // Called by the Go mailer after receiving an inbound message.

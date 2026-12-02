@@ -1,15 +1,15 @@
 import { Download, FileArchive, Mailbox } from "lucide-react";
 
-import { Button } from "@/@neup/components/ui/button";
+import { Button } from "@neup/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/@neup/components/ui/card";
-import { Input } from "@/@neup/components/ui/input";
-import { Label } from "@/@neup/components/ui/label";
+} from "@neup/components/ui/card";
+import { Input } from "@neup/components/ui/input";
+import { Label } from "@neup/components/ui/label";
 import {
   Table,
   TableBody,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/@neup/components/ui/table";
+} from "@neup/components/ui/table";
 
 export default function ExportSettingsPage() {
   return (
@@ -52,7 +52,7 @@ export default function ExportSettingsPage() {
                 <Label htmlFor="mailbox-format">Format</Label>
                 <Input id="mailbox-format" name="mailboxFormat" defaultValue="json" />
               </div>
-              <Button type="submit" className="mt-2 w-fit">
+              <Button htmlType="submit" className="mt-2 w-fit">
                 <Download className="h-4 w-4" />
                 Export mailboxes
               </Button>
@@ -78,7 +78,7 @@ export default function ExportSettingsPage() {
                 <Label htmlFor="mail-format">Format</Label>
                 <Input id="mail-format" name="mailFormat" defaultValue="json" />
               </div>
-              <Button type="submit" className="mt-2 w-fit">
+              <Button htmlType="submit" className="mt-2 w-fit">
                 <Download className="h-4 w-4" />
                 Export mail
               </Button>

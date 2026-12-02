@@ -3,7 +3,7 @@
  * Client
 **/
 
-import * as runtime from './runtime/library.js';
+import * as runtime from './runtime/client.js';
 import $Types = runtime.Types // general types
 import $Public = runtime.Types.Public
 import $Utils = runtime.Types.Utils
@@ -36,42 +36,46 @@ export type SmtpAccount = $Result.DefaultSelection<Prisma.$SmtpAccountPayload>
 
 /**
  * ##  Prisma Client ʲˢ
- * 
+ *
  * Type-safe database client for TypeScript & Node.js
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Accounts
  * const accounts = await prisma.account.findMany()
  * ```
  *
- * 
- * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
+ *
+ * Read more in our [docs](https://pris.ly/d/client).
  */
 export class PrismaClient<
   ClientOptions extends Prisma.PrismaClientOptions = Prisma.PrismaClientOptions,
-  U = 'log' extends keyof ClientOptions ? ClientOptions['log'] extends Array<Prisma.LogLevel | Prisma.LogDefinition> ? Prisma.GetEvents<ClientOptions['log']> : never : never,
+  const U = 'log' extends keyof ClientOptions ? ClientOptions['log'] extends Array<Prisma.LogLevel | Prisma.LogDefinition> ? Prisma.GetEvents<ClientOptions['log']> : never : never,
   ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs
 > {
   [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['other'] }
 
     /**
    * ##  Prisma Client ʲˢ
-   * 
+   *
    * Type-safe database client for TypeScript & Node.js
    * @example
    * ```
-   * const prisma = new PrismaClient()
+   * const prisma = new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
    * // Fetch zero or more Accounts
    * const accounts = await prisma.account.findMany()
    * ```
    *
-   * 
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
+   *
+   * Read more in our [docs](https://pris.ly/d/client).
    */
 
-  constructor(optionsArg ?: Prisma.Subset<ClientOptions, Prisma.PrismaClientOptions>);
-  $on<V extends U>(eventType: V, callback: (event: V extends 'query' ? Prisma.QueryEvent : Prisma.LogEvent) => void): void;
+  constructor(optionsArg ?: Prisma.PrismaClientConstructorArgs<ClientOptions>);
+  $on<V extends U>(eventType: V, callback: (event: V extends 'query' ? Prisma.QueryEvent : Prisma.LogEvent) => void): PrismaClient;
 
   /**
    * Connect with the database
@@ -83,21 +87,14 @@ export class PrismaClient<
    */
   $disconnect(): $Utils.JsPromise<void>;
 
-  /**
-   * Add a middleware
-   * @deprecated since 4.16.0. For new code, prefer client extensions instead.
-   * @see https://pris.ly/d/extensions
-   */
-  $use(cb: Prisma.Middleware): void
-
 /**
    * Executes a prepared raw query and returns the number of affected rows.
    * @example
    * ```
    * const result = await prisma.$executeRaw`UPDATE User SET cool = ${true} WHERE email = ${'user@email.com'};`
    * ```
-   * 
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
    */
   $executeRaw<T = unknown>(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise<number>;
 
@@ -108,8 +105,8 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$executeRawUnsafe('UPDATE User SET cool = $1 WHERE email = $2 ;', true, 'user@email.com')
    * ```
-   * 
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
    */
   $executeRawUnsafe<T = unknown>(query: string, ...values: any[]): Prisma.PrismaPromise<number>;
 
@@ -119,8 +116,8 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$queryRaw`SELECT * FROM User WHERE id = ${1} OR email = ${'user@email.com'};`
    * ```
-   * 
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
    */
   $queryRaw<T = unknown>(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise<T>;
 
@@ -131,8 +128,8 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$queryRawUnsafe('SELECT * FROM User WHERE id = $1 OR email = $2;', 1, 'user@email.com')
    * ```
-   * 
-   * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
    */
   $queryRawUnsafe<T = unknown>(query: string, ...values: any[]): Prisma.PrismaPromise<T>;
 
@@ -148,14 +145,15 @@ export class PrismaClient<
    * ])
    * ```
    * 
-   * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
-  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
+  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => $Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<R>
 
-
-  $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb, ExtArgs>
+  $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb<ClientOptions>, ExtArgs, $Utils.Call<Prisma.TypeMapCb<ClientOptions>, {
+    extArgs: ExtArgs
+  }>>
 
       /**
    * `prisma.account`: Exposes CRUD operations for the **Account** model.
@@ -165,7 +163,7 @@ export class PrismaClient<
     * const accounts = await prisma.account.findMany()
     * ```
     */
-  get account(): Prisma.AccountDelegate<ExtArgs>;
+  get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mailbox`: Exposes CRUD operations for the **Mailbox** model.
@@ -175,7 +173,7 @@ export class PrismaClient<
     * const mailboxes = await prisma.mailbox.findMany()
     * ```
     */
-  get mailbox(): Prisma.MailboxDelegate<ExtArgs>;
+  get mailbox(): Prisma.MailboxDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mailBody`: Exposes CRUD operations for the **MailBody** model.
@@ -185,7 +183,7 @@ export class PrismaClient<
     * const mailBodies = await prisma.mailBody.findMany()
     * ```
     */
-  get mailBody(): Prisma.MailBodyDelegate<ExtArgs>;
+  get mailBody(): Prisma.MailBodyDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.smtpAccount`: Exposes CRUD operations for the **SmtpAccount** model.
@@ -195,7 +193,7 @@ export class PrismaClient<
     * const smtpAccounts = await prisma.smtpAccount.findMany()
     * ```
     */
-  get smtpAccount(): Prisma.SmtpAccountDelegate<ExtArgs>;
+  get smtpAccount(): Prisma.SmtpAccountDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -216,7 +214,6 @@ export namespace Prisma {
   export import PrismaClientRustPanicError = runtime.PrismaClientRustPanicError
   export import PrismaClientInitializationError = runtime.PrismaClientInitializationError
   export import PrismaClientValidationError = runtime.PrismaClientValidationError
-  export import NotFoundError = runtime.NotFoundError
 
   /**
    * Re-export of sql-template-tag
@@ -237,14 +234,6 @@ export namespace Prisma {
   export type DecimalJsLike = runtime.DecimalJsLike
 
   /**
-   * Metrics 
-   */
-  export type Metrics = runtime.Metrics
-  export type Metric<T> = runtime.Metric<T>
-  export type MetricHistogram = runtime.MetricHistogram
-  export type MetricHistogramBucket = runtime.MetricHistogramBucket
-
-  /**
   * Extensions
   */
   export import Extension = $Extensions.UserArgs
@@ -255,20 +244,22 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 5.22.0
-   * Query Engine version: 605197351a3c8bdd595af2d2a9bc3025bca48ea2
+   * Prisma Client JS version: 7.10.1
+   * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
    */
   export type PrismaVersion = {
     client: string
+    engine: string
   }
 
-  export const prismaVersion: PrismaVersion 
+  export const prismaVersion: PrismaVersion
 
   /**
    * Utility Types
    */
 
 
+  export import Bytes = runtime.Bytes
   export import JsonObject = runtime.JsonObject
   export import JsonArray = runtime.JsonArray
   export import JsonValue = runtime.JsonValue
@@ -278,15 +269,15 @@ export namespace Prisma {
 
   /**
    * Types of the values used to represent different kinds of `null` values when working with JSON fields.
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   namespace NullTypes {
     /**
     * Type of `Prisma.DbNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.DbNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class DbNull {
@@ -296,9 +287,9 @@ export namespace Prisma {
 
     /**
     * Type of `Prisma.JsonNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.JsonNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class JsonNull {
@@ -308,9 +299,9 @@ export namespace Prisma {
 
     /**
     * Type of `Prisma.AnyNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.AnyNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class AnyNull {
@@ -321,21 +312,21 @@ export namespace Prisma {
 
   /**
    * Helper for filtering JSON entries that have `null` on the database (empty on the db)
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const DbNull: NullTypes.DbNull
 
   /**
    * Helper for filtering JSON entries that have JSON `null` values (not empty on the db)
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const JsonNull: NullTypes.JsonNull
 
   /**
    * Helper for filtering JSON entries that are `Prisma.DbNull` or `Prisma.JsonNull`
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const AnyNull: NullTypes.AnyNull
@@ -389,6 +380,19 @@ export namespace Prisma {
   };
 
   /**
+   * Resolved type of the argument passed to the `PrismaClient` constructor.
+   *
+   * When called without a narrower options type (the common case), this resolves
+   * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+   * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+   * the argument is missing or incomplete. When the user supplies a narrower
+   * options type (e.g. via a literal), it falls back to `Subset` to keep
+   * filtering out unknown properties.
+   */
+  export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+    [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+  /**
    * SelectSubset
    * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
    * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -420,7 +424,7 @@ export namespace Prisma {
   type XOR<T, U> =
     T extends object ?
     U extends object ?
-      (Without<T, U> & U) | (Without<U, T> & T)
+      ((Without<T, U> & U) | (Without<U, T> & T)) & object
     : U : T
 
 
@@ -523,7 +527,7 @@ export namespace Prisma {
   type AtLeast<O extends object, K extends string> = NoExpand<
     O extends unknown
     ? | (K extends keyof O ? { [P in K]: O[P] } & O : O)
-      | {[P in keyof O as P extends K ? K : never]-?: O[P]} & O
+      | {[P in keyof O as P extends K ? P : never]-?: O[P]} & O
     : never>;
 
   type _Strict<U, _U = U> = U extends unknown ? U & OptionalFlat<_Record<Exclude<Keys<_U>, keyof U>, never>> : never;
@@ -646,15 +650,15 @@ export namespace Prisma {
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
 
 
-  export type Datasources = {
-    db?: Datasource
+
+  interface TypeMapCb<ClientOptions = {}> extends $Utils.Fn<{extArgs: $Extensions.InternalArgs }, $Utils.Record<string, any>> {
+    returns: Prisma.TypeMap<this['params']['extArgs'], ClientOptions extends { omit: infer OmitOptions } ? OmitOptions : {}>
   }
 
-  interface TypeMapCb extends $Utils.Fn<{extArgs: $Extensions.InternalArgs, clientOptions: PrismaClientOptions }, $Utils.Record<string, any>> {
-    returns: Prisma.TypeMap<this['params']['extArgs'], this['params']['clientOptions']>
-  }
-
-  export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
+  export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> = {
+    globalOmitOptions: {
+      omit: GlobalOmitOptions
+    }
     meta: {
       modelProps: "account" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
@@ -711,6 +715,10 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.AccountUpdateManyArgs<ExtArgs>
             result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AccountUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountPayload>[]
           }
           upsert: {
             args: Prisma.AccountUpsertArgs<ExtArgs>
@@ -782,6 +790,10 @@ export namespace Prisma {
             args: Prisma.MailboxUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
+          updateManyAndReturn: {
+            args: Prisma.MailboxUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailboxPayload>[]
+          }
           upsert: {
             args: Prisma.MailboxUpsertArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$MailboxPayload>
@@ -851,6 +863,10 @@ export namespace Prisma {
           updateMany: {
             args: Prisma.MailBodyUpdateManyArgs<ExtArgs>
             result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MailBodyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MailBodyPayload>[]
           }
           upsert: {
             args: Prisma.MailBodyUpsertArgs<ExtArgs>
@@ -922,6 +938,10 @@ export namespace Prisma {
             args: Prisma.SmtpAccountUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
+          updateManyAndReturn: {
+            args: Prisma.SmtpAccountUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>[]
+          }
           upsert: {
             args: Prisma.SmtpAccountUpsertArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$SmtpAccountPayload>
@@ -969,32 +989,32 @@ export namespace Prisma {
   export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
   export interface PrismaClientOptions {
     /**
-     * Overwrites the datasource url from your schema.prisma file
-     */
-    datasources?: Datasources
-    /**
-     * Overwrites the datasource url from your schema.prisma file
-     */
-    datasourceUrl?: string
-    /**
      * @default "colorless"
      */
     errorFormat?: ErrorFormat
     /**
      * @example
      * ```
-     * // Defaults to stdout
+     * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
      * 
-     * // Emit as events
+     * // Emit as events only
      * log: [
-     *   { emit: 'stdout', level: 'query' },
-     *   { emit: 'stdout', level: 'info' },
-     *   { emit: 'stdout', level: 'warn' }
-     *   { emit: 'stdout', level: 'error' }
+     *   { emit: 'event', level: 'query' },
+     *   { emit: 'event', level: 'info' },
+     *   { emit: 'event', level: 'warn' }
+     *   { emit: 'event', level: 'error' }
      * ]
+     * 
+     * / Emit as events and log to stdout
+     * og: [
+     *  { emit: 'stdout', level: 'query' },
+     *  { emit: 'stdout', level: 'info' },
+     *  { emit: 'stdout', level: 'warn' }
+     *  { emit: 'stdout', level: 'error' }
+     * 
      * ```
-     * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/logging#the-log-option).
+     * Read more in our [docs](https://pris.ly/d/logging).
      */
     log?: (LogLevel | LogDefinition)[]
     /**
@@ -1008,11 +1028,66 @@ export namespace Prisma {
       isolationLevel?: Prisma.TransactionIsolationLevel
     }
     /**
-     * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-planetscale`
+     * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+     * 
+     * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+     * 
+     * Learn more: https://pris.ly/d/driver-adapters
+     * 
+     * @example
+     * ```ts
+     * import { PrismaPg } from '@prisma/adapter-pg'
+     * import { PrismaClient } from './generated/prisma/client'
+     * 
+     * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+     * const prisma = new PrismaClient({ adapter })
+     * ```
      */
-    adapter?: runtime.DriverAdapter | null
+    adapter?: runtime.SqlDriverAdapterFactory
+    /**
+     * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+     * 
+     * Learn more: https://pris.ly/d/accelerate
+     */
+    accelerateUrl?: string
+    /**
+     * Global configuration for omitting model fields by default.
+     * 
+     * @example
+     * ```
+     * const prisma = new PrismaClient({
+     *   omit: {
+     *     user: {
+     *       password: true
+     *     }
+     *   }
+     * })
+     * ```
+     */
+    omit?: Prisma.GlobalOmitConfig
+    /**
+     * SQL commenter plugins that add metadata to SQL queries as comments.
+     * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
+     * 
+     * @example
+     * ```
+     * const prisma = new PrismaClient({
+     *   adapter,
+     *   comments: [
+     *     traceContext(),
+     *     queryInsights(),
+     *   ],
+     * })
+     * ```
+     */
+    comments?: runtime.SqlCommenterPlugin[]
   }
-
+  export type GlobalOmitConfig = {
+    account?: AccountOmit
+    mailbox?: MailboxOmit
+    mailBody?: MailBodyOmit
+    smtpAccount?: SmtpAccountOmit
+  }
 
   /* Types for Logging */
   export type LogLevel = 'info' | 'query' | 'warn' | 'error'
@@ -1021,10 +1096,15 @@ export namespace Prisma {
     emit: 'stdout' | 'event'
   }
 
-  export type GetLogType<T extends LogLevel | LogDefinition> = T extends LogDefinition ? T['emit'] extends 'event' ? T['level'] : never : never
-  export type GetEvents<T extends any> = T extends Array<LogLevel | LogDefinition> ?
-    GetLogType<T[0]> | GetLogType<T[1]> | GetLogType<T[2]> | GetLogType<T[3]>
-    : never
+  export type CheckIsLogLevel<T> = T extends LogLevel ? T : never;
+
+  export type GetLogType<T> = CheckIsLogLevel<
+    T extends LogDefinition ? T['level'] : T
+  >;
+
+  export type GetEvents<T extends any[]> = T extends Array<LogLevel | LogDefinition>
+    ? GetLogType<T[number]>
+    : never;
 
   export type QueryEvent = {
     timestamp: Date
@@ -1053,6 +1133,7 @@ export namespace Prisma {
     | 'createManyAndReturn'
     | 'update'
     | 'updateMany'
+    | 'updateManyAndReturn'
     | 'upsert'
     | 'delete'
     | 'deleteMany'
@@ -1063,25 +1144,6 @@ export namespace Prisma {
     | 'runCommandRaw'
     | 'findRaw'
     | 'groupBy'
-
-  /**
-   * These options are being passed into the middleware as "params"
-   */
-  export type MiddlewareParams = {
-    model?: ModelName
-    action: PrismaAction
-    args: any
-    dataPath: string[]
-    runInTransaction: boolean
-  }
-
-  /**
-   * The `T` type makes sure, that the `return proceed` is not forgotten in the middleware implementation
-   */
-  export type Middleware<T = any> = (
-    params: MiddlewareParams,
-    next: (params: MiddlewareParams) => $Utils.JsPromise<T>,
-  ) => $Utils.JsPromise<T>
 
   // tested in getLogLevel.test.ts
   export function getLogLevel(log: Array<LogLevel | LogDefinition>): LogLevel | undefined;
@@ -1378,6 +1440,17 @@ export namespace Prisma {
     status?: boolean
   }, ExtArgs["result"]["account"]>
 
+  export type AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    connectionId?: boolean
+    neupid?: boolean
+    displayName?: boolean
+    displayImage?: boolean
+    lastActive?: boolean
+    lastSynced?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["account"]>
+
   export type AccountSelectScalar = {
     id?: boolean
     connectionId?: boolean
@@ -1389,11 +1462,13 @@ export namespace Prisma {
     status?: boolean
   }
 
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "connectionId" | "neupid" | "displayName" | "displayImage" | "lastActive" | "lastSynced" | "status", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $AccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Account"
@@ -1415,12 +1490,12 @@ export namespace Prisma {
 
   type AccountGetPayload<S extends boolean | null | undefined | AccountDefaultArgs> = $Result.GetResult<Prisma.$AccountPayload, S>
 
-  type AccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<AccountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type AccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: AccountCountAggregateInputType | true
     }
 
-  export interface AccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface AccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Account'], meta: { name: 'Account' } }
     /**
      * Find zero or one Account that matches the filter.
@@ -1433,10 +1508,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends AccountFindUniqueArgs>(args: SelectSubset<T, AccountFindUniqueArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends AccountFindUniqueArgs>(args: SelectSubset<T, AccountFindUniqueArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Account that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Account that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {AccountFindUniqueOrThrowArgs} args - Arguments to find a Account
      * @example
@@ -1447,7 +1522,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AccountFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends AccountFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Account that matches the filter.
@@ -1462,7 +1537,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends AccountFindFirstArgs>(args?: SelectSubset<T, AccountFindFirstArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends AccountFindFirstArgs>(args?: SelectSubset<T, AccountFindFirstArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Account that matches the filter or
@@ -1478,7 +1553,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends AccountFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends AccountFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Accounts that matches the filter.
@@ -1496,7 +1571,7 @@ export namespace Prisma {
      * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Account.
@@ -1510,7 +1585,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Accounts.
@@ -1538,7 +1613,7 @@ export namespace Prisma {
      * })
      * 
      * // Create many Accounts and only return the `id`
-     * const accountWithIdOnly = await prisma.account.createManyAndReturn({ 
+     * const accountWithIdOnly = await prisma.account.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -1548,7 +1623,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Delete a Account.
@@ -1562,7 +1637,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Account.
@@ -1579,7 +1654,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Accounts.
@@ -1615,6 +1690,36 @@ export namespace Prisma {
     updateMany<T extends AccountUpdateManyArgs>(args: SelectSubset<T, AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
+     * Update zero or more Accounts and returns the data updated in the database.
+     * @param {AccountUpdateManyAndReturnArgs} args - Arguments to update many Accounts.
+     * @example
+     * // Update many Accounts
+     * const account = await prisma.account.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Accounts and only return the `id`
+     * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
      * Create or update one Account.
      * @param {AccountUpsertArgs} args - Arguments to update or create a Account.
      * @example
@@ -1631,7 +1736,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends AccountUpsertArgs>(args: SelectSubset<T, AccountUpsertArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends AccountUpsertArgs>(args: SelectSubset<T, AccountUpsertArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -1771,9 +1876,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    smtpAccounts<T extends Account$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany"> | Null>
+    smtpAccounts<T extends Account$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1801,7 +1906,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Account model
-   */ 
+   */
   interface AccountFieldRefs {
     readonly id: FieldRef<"Account", 'String'>
     readonly connectionId: FieldRef<"Account", 'String'>
@@ -1824,6 +1929,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
@@ -1842,6 +1951,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
@@ -1859,6 +1972,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -1908,6 +2025,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
@@ -1956,6 +2077,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
@@ -1987,6 +2112,11 @@ export namespace Prisma {
      * Skip the first `n` Accounts.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Accounts.
+     */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
   }
 
@@ -1998,6 +2128,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2028,6 +2162,10 @@ export namespace Prisma {
      */
     select?: AccountSelectCreateManyAndReturn<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * The data used to create many Accounts.
      */
     data: AccountCreateManyInput | AccountCreateManyInput[]
@@ -2042,6 +2180,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2068,6 +2210,36 @@ export namespace Prisma {
      * Filter which Accounts to update
      */
     where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Account updateManyAndReturn
+   */
+  export type AccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * The data used to update Accounts.
+     */
+    data: XOR<AccountUpdateManyMutationInput, AccountUncheckedUpdateManyInput>
+    /**
+     * Filter which Accounts to update
+     */
+    where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to update.
+     */
+    limit?: number
   }
 
   /**
@@ -2078,6 +2250,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2105,6 +2281,10 @@ export namespace Prisma {
      */
     select?: AccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
@@ -2122,6 +2302,10 @@ export namespace Prisma {
      * Filter which Accounts to delete
      */
     where?: AccountWhereInput
+    /**
+     * Limit how many Accounts to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -2132,6 +2316,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2152,6 +2340,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Account
      */
     select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2327,6 +2519,13 @@ export namespace Prisma {
     lastChecked?: boolean
   }, ExtArgs["result"]["mailbox"]>
 
+  export type MailboxSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    createdOn?: boolean
+    lastChecked?: boolean
+  }, ExtArgs["result"]["mailbox"]>
+
   export type MailboxSelectScalar = {
     id?: boolean
     email?: boolean
@@ -2334,12 +2533,14 @@ export namespace Prisma {
     lastChecked?: boolean
   }
 
+  export type MailboxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "createdOn" | "lastChecked", ExtArgs["result"]["mailbox"]>
   export type MailboxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mailBodies?: boolean | Mailbox$mailBodiesArgs<ExtArgs>
     smtpAccounts?: boolean | Mailbox$smtpAccountsArgs<ExtArgs>
     _count?: boolean | MailboxCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MailboxIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type MailboxIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $MailboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Mailbox"
@@ -2358,12 +2559,12 @@ export namespace Prisma {
 
   type MailboxGetPayload<S extends boolean | null | undefined | MailboxDefaultArgs> = $Result.GetResult<Prisma.$MailboxPayload, S>
 
-  type MailboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<MailboxFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type MailboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MailboxFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: MailboxCountAggregateInputType | true
     }
 
-  export interface MailboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface MailboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Mailbox'], meta: { name: 'Mailbox' } }
     /**
      * Find zero or one Mailbox that matches the filter.
@@ -2376,10 +2577,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends MailboxFindUniqueArgs>(args: SelectSubset<T, MailboxFindUniqueArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends MailboxFindUniqueArgs>(args: SelectSubset<T, MailboxFindUniqueArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Mailbox that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Mailbox that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {MailboxFindUniqueOrThrowArgs} args - Arguments to find a Mailbox
      * @example
@@ -2390,7 +2591,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends MailboxFindUniqueOrThrowArgs>(args: SelectSubset<T, MailboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends MailboxFindUniqueOrThrowArgs>(args: SelectSubset<T, MailboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Mailbox that matches the filter.
@@ -2405,7 +2606,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends MailboxFindFirstArgs>(args?: SelectSubset<T, MailboxFindFirstArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends MailboxFindFirstArgs>(args?: SelectSubset<T, MailboxFindFirstArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Mailbox that matches the filter or
@@ -2421,7 +2622,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends MailboxFindFirstOrThrowArgs>(args?: SelectSubset<T, MailboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends MailboxFindFirstOrThrowArgs>(args?: SelectSubset<T, MailboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Mailboxes that matches the filter.
@@ -2439,7 +2640,7 @@ export namespace Prisma {
      * const mailboxWithIdOnly = await prisma.mailbox.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends MailboxFindManyArgs>(args?: SelectSubset<T, MailboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends MailboxFindManyArgs>(args?: SelectSubset<T, MailboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Mailbox.
@@ -2453,7 +2654,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends MailboxCreateArgs>(args: SelectSubset<T, MailboxCreateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends MailboxCreateArgs>(args: SelectSubset<T, MailboxCreateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Mailboxes.
@@ -2481,7 +2682,7 @@ export namespace Prisma {
      * })
      * 
      * // Create many Mailboxes and only return the `id`
-     * const mailboxWithIdOnly = await prisma.mailbox.createManyAndReturn({ 
+     * const mailboxWithIdOnly = await prisma.mailbox.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -2491,7 +2692,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends MailboxCreateManyAndReturnArgs>(args?: SelectSubset<T, MailboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends MailboxCreateManyAndReturnArgs>(args?: SelectSubset<T, MailboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Delete a Mailbox.
@@ -2505,7 +2706,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends MailboxDeleteArgs>(args: SelectSubset<T, MailboxDeleteArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends MailboxDeleteArgs>(args: SelectSubset<T, MailboxDeleteArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Mailbox.
@@ -2522,7 +2723,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends MailboxUpdateArgs>(args: SelectSubset<T, MailboxUpdateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends MailboxUpdateArgs>(args: SelectSubset<T, MailboxUpdateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Mailboxes.
@@ -2558,6 +2759,36 @@ export namespace Prisma {
     updateMany<T extends MailboxUpdateManyArgs>(args: SelectSubset<T, MailboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
+     * Update zero or more Mailboxes and returns the data updated in the database.
+     * @param {MailboxUpdateManyAndReturnArgs} args - Arguments to update many Mailboxes.
+     * @example
+     * // Update many Mailboxes
+     * const mailbox = await prisma.mailbox.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Mailboxes and only return the `id`
+     * const mailboxWithIdOnly = await prisma.mailbox.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MailboxUpdateManyAndReturnArgs>(args: SelectSubset<T, MailboxUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
      * Create or update one Mailbox.
      * @param {MailboxUpsertArgs} args - Arguments to update or create a Mailbox.
      * @example
@@ -2574,7 +2805,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends MailboxUpsertArgs>(args: SelectSubset<T, MailboxUpsertArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends MailboxUpsertArgs>(args: SelectSubset<T, MailboxUpsertArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -2714,10 +2945,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__MailboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__MailboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    mailBodies<T extends Mailbox$mailBodiesArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$mailBodiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany"> | Null>
-    smtpAccounts<T extends Mailbox$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany"> | Null>
+    mailBodies<T extends Mailbox$mailBodiesArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$mailBodiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    smtpAccounts<T extends Mailbox$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Mailbox$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2745,7 +2976,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Mailbox model
-   */ 
+   */
   interface MailboxFieldRefs {
     readonly id: FieldRef<"Mailbox", 'String'>
     readonly email: FieldRef<"Mailbox", 'String'>
@@ -2763,6 +2994,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2782,6 +3017,10 @@ export namespace Prisma {
      */
     select?: MailboxSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailboxInclude<ExtArgs> | null
@@ -2799,6 +3038,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2848,6 +3091,10 @@ export namespace Prisma {
      */
     select?: MailboxSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailboxInclude<ExtArgs> | null
@@ -2896,6 +3143,10 @@ export namespace Prisma {
      */
     select?: MailboxSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailboxInclude<ExtArgs> | null
@@ -2927,6 +3178,11 @@ export namespace Prisma {
      * Skip the first `n` Mailboxes.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Mailboxes.
+     */
     distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
   }
 
@@ -2938,6 +3194,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -2968,6 +3228,10 @@ export namespace Prisma {
      */
     select?: MailboxSelectCreateManyAndReturn<ExtArgs> | null
     /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
      * The data used to create many Mailboxes.
      */
     data: MailboxCreateManyInput | MailboxCreateManyInput[]
@@ -2982,6 +3246,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3008,6 +3276,36 @@ export namespace Prisma {
      * Filter which Mailboxes to update
      */
     where?: MailboxWhereInput
+    /**
+     * Limit how many Mailboxes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Mailbox updateManyAndReturn
+   */
+  export type MailboxUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Mailbox
+     */
+    select?: MailboxSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
+     * The data used to update Mailboxes.
+     */
+    data: XOR<MailboxUpdateManyMutationInput, MailboxUncheckedUpdateManyInput>
+    /**
+     * Filter which Mailboxes to update
+     */
+    where?: MailboxWhereInput
+    /**
+     * Limit how many Mailboxes to update.
+     */
+    limit?: number
   }
 
   /**
@@ -3018,6 +3316,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3045,6 +3347,10 @@ export namespace Prisma {
      */
     select?: MailboxSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailboxInclude<ExtArgs> | null
@@ -3062,6 +3368,10 @@ export namespace Prisma {
      * Filter which Mailboxes to delete
      */
     where?: MailboxWhereInput
+    /**
+     * Limit how many Mailboxes to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -3072,6 +3382,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3093,6 +3407,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -3112,6 +3430,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Mailbox
      */
     select?: MailboxSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Mailbox
+     */
+    omit?: MailboxOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3332,6 +3654,20 @@ export namespace Prisma {
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["mailBody"]>
 
+  export type MailBodySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    owner?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    direction?: boolean
+    folder?: boolean
+    tags?: boolean
+    doneOn?: boolean
+    status?: boolean
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mailBody"]>
+
   export type MailBodySelectScalar = {
     id?: boolean
     owner?: boolean
@@ -3345,10 +3681,14 @@ export namespace Prisma {
     status?: boolean
   }
 
+  export type MailBodyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "owner" | "subject" | "body" | "attachments" | "direction" | "folder" | "tags" | "doneOn" | "status", ExtArgs["result"]["mailBody"]>
   export type MailBodyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
   export type MailBodyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+  export type MailBodyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
 
@@ -3374,12 +3714,12 @@ export namespace Prisma {
 
   type MailBodyGetPayload<S extends boolean | null | undefined | MailBodyDefaultArgs> = $Result.GetResult<Prisma.$MailBodyPayload, S>
 
-  type MailBodyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<MailBodyFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type MailBodyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MailBodyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: MailBodyCountAggregateInputType | true
     }
 
-  export interface MailBodyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface MailBodyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MailBody'], meta: { name: 'MailBody' } }
     /**
      * Find zero or one MailBody that matches the filter.
@@ -3392,10 +3732,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends MailBodyFindUniqueArgs>(args: SelectSubset<T, MailBodyFindUniqueArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends MailBodyFindUniqueArgs>(args: SelectSubset<T, MailBodyFindUniqueArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one MailBody that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one MailBody that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {MailBodyFindUniqueOrThrowArgs} args - Arguments to find a MailBody
      * @example
@@ -3406,7 +3746,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends MailBodyFindUniqueOrThrowArgs>(args: SelectSubset<T, MailBodyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends MailBodyFindUniqueOrThrowArgs>(args: SelectSubset<T, MailBodyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first MailBody that matches the filter.
@@ -3421,7 +3761,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends MailBodyFindFirstArgs>(args?: SelectSubset<T, MailBodyFindFirstArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends MailBodyFindFirstArgs>(args?: SelectSubset<T, MailBodyFindFirstArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first MailBody that matches the filter or
@@ -3437,7 +3777,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends MailBodyFindFirstOrThrowArgs>(args?: SelectSubset<T, MailBodyFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends MailBodyFindFirstOrThrowArgs>(args?: SelectSubset<T, MailBodyFindFirstOrThrowArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more MailBodies that matches the filter.
@@ -3455,7 +3795,7 @@ export namespace Prisma {
      * const mailBodyWithIdOnly = await prisma.mailBody.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends MailBodyFindManyArgs>(args?: SelectSubset<T, MailBodyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends MailBodyFindManyArgs>(args?: SelectSubset<T, MailBodyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a MailBody.
@@ -3469,7 +3809,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends MailBodyCreateArgs>(args: SelectSubset<T, MailBodyCreateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends MailBodyCreateArgs>(args: SelectSubset<T, MailBodyCreateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many MailBodies.
@@ -3497,7 +3837,7 @@ export namespace Prisma {
      * })
      * 
      * // Create many MailBodies and only return the `id`
-     * const mailBodyWithIdOnly = await prisma.mailBody.createManyAndReturn({ 
+     * const mailBodyWithIdOnly = await prisma.mailBody.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -3507,7 +3847,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends MailBodyCreateManyAndReturnArgs>(args?: SelectSubset<T, MailBodyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends MailBodyCreateManyAndReturnArgs>(args?: SelectSubset<T, MailBodyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Delete a MailBody.
@@ -3521,7 +3861,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends MailBodyDeleteArgs>(args: SelectSubset<T, MailBodyDeleteArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends MailBodyDeleteArgs>(args: SelectSubset<T, MailBodyDeleteArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one MailBody.
@@ -3538,7 +3878,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends MailBodyUpdateArgs>(args: SelectSubset<T, MailBodyUpdateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends MailBodyUpdateArgs>(args: SelectSubset<T, MailBodyUpdateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more MailBodies.
@@ -3574,6 +3914,36 @@ export namespace Prisma {
     updateMany<T extends MailBodyUpdateManyArgs>(args: SelectSubset<T, MailBodyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
+     * Update zero or more MailBodies and returns the data updated in the database.
+     * @param {MailBodyUpdateManyAndReturnArgs} args - Arguments to update many MailBodies.
+     * @example
+     * // Update many MailBodies
+     * const mailBody = await prisma.mailBody.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MailBodies and only return the `id`
+     * const mailBodyWithIdOnly = await prisma.mailBody.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MailBodyUpdateManyAndReturnArgs>(args: SelectSubset<T, MailBodyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
      * Create or update one MailBody.
      * @param {MailBodyUpsertArgs} args - Arguments to update or create a MailBody.
      * @example
@@ -3590,7 +3960,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends MailBodyUpsertArgs>(args: SelectSubset<T, MailBodyUpsertArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends MailBodyUpsertArgs>(args: SelectSubset<T, MailBodyUpsertArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -3730,9 +4100,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__MailBodyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__MailBodyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3760,7 +4130,7 @@ export namespace Prisma {
 
   /**
    * Fields of the MailBody model
-   */ 
+   */
   interface MailBodyFieldRefs {
     readonly id: FieldRef<"MailBody", 'String'>
     readonly owner: FieldRef<"MailBody", 'String'>
@@ -3785,6 +4155,10 @@ export namespace Prisma {
      */
     select?: MailBodySelect<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailBodyInclude<ExtArgs> | null
@@ -3803,6 +4177,10 @@ export namespace Prisma {
      */
     select?: MailBodySelect<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailBodyInclude<ExtArgs> | null
@@ -3820,6 +4198,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3869,6 +4251,10 @@ export namespace Prisma {
      */
     select?: MailBodySelect<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailBodyInclude<ExtArgs> | null
@@ -3917,6 +4303,10 @@ export namespace Prisma {
      */
     select?: MailBodySelect<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailBodyInclude<ExtArgs> | null
@@ -3948,6 +4338,11 @@ export namespace Prisma {
      * Skip the first `n` MailBodies.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MailBodies.
+     */
     distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
   }
 
@@ -3959,6 +4354,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -3989,6 +4388,10 @@ export namespace Prisma {
      */
     select?: MailBodySelectCreateManyAndReturn<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * The data used to create many MailBodies.
      */
     data: MailBodyCreateManyInput | MailBodyCreateManyInput[]
@@ -4007,6 +4410,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4033,6 +4440,40 @@ export namespace Prisma {
      * Filter which MailBodies to update
      */
     where?: MailBodyWhereInput
+    /**
+     * Limit how many MailBodies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MailBody updateManyAndReturn
+   */
+  export type MailBodyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MailBody
+     */
+    select?: MailBodySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
+     * The data used to update MailBodies.
+     */
+    data: XOR<MailBodyUpdateManyMutationInput, MailBodyUncheckedUpdateManyInput>
+    /**
+     * Filter which MailBodies to update
+     */
+    where?: MailBodyWhereInput
+    /**
+     * Limit how many MailBodies to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MailBodyIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4043,6 +4484,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4070,6 +4515,10 @@ export namespace Prisma {
      */
     select?: MailBodySelect<ExtArgs> | null
     /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: MailBodyInclude<ExtArgs> | null
@@ -4087,6 +4536,10 @@ export namespace Prisma {
      * Filter which MailBodies to delete
      */
     where?: MailBodyWhereInput
+    /**
+     * Limit how many MailBodies to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -4097,6 +4550,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the MailBody
      */
     select?: MailBodySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MailBody
+     */
+    omit?: MailBodyOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4300,6 +4757,18 @@ export namespace Prisma {
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["smtpAccount"]>
 
+  export type SmtpAccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    mailboxId?: boolean
+    passphrase?: boolean
+    expiresOn?: boolean
+    status?: boolean
+    createdOn?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["smtpAccount"]>
+
   export type SmtpAccountSelectScalar = {
     id?: boolean
     accountId?: boolean
@@ -4310,11 +4779,16 @@ export namespace Prisma {
     createdOn?: boolean
   }
 
+  export type SmtpAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "mailboxId" | "passphrase" | "expiresOn" | "status" | "createdOn", ExtArgs["result"]["smtpAccount"]>
   export type SmtpAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
   export type SmtpAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+    mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
+  }
+  export type SmtpAccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
@@ -4339,12 +4813,12 @@ export namespace Prisma {
 
   type SmtpAccountGetPayload<S extends boolean | null | undefined | SmtpAccountDefaultArgs> = $Result.GetResult<Prisma.$SmtpAccountPayload, S>
 
-  type SmtpAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SmtpAccountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type SmtpAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SmtpAccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: SmtpAccountCountAggregateInputType | true
     }
 
-  export interface SmtpAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface SmtpAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SmtpAccount'], meta: { name: 'SmtpAccount' } }
     /**
      * Find zero or one SmtpAccount that matches the filter.
@@ -4357,10 +4831,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends SmtpAccountFindUniqueArgs>(args: SelectSubset<T, SmtpAccountFindUniqueArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends SmtpAccountFindUniqueArgs>(args: SelectSubset<T, SmtpAccountFindUniqueArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one SmtpAccount that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one SmtpAccount that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {SmtpAccountFindUniqueOrThrowArgs} args - Arguments to find a SmtpAccount
      * @example
@@ -4371,7 +4845,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends SmtpAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, SmtpAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends SmtpAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, SmtpAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first SmtpAccount that matches the filter.
@@ -4386,7 +4860,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends SmtpAccountFindFirstArgs>(args?: SelectSubset<T, SmtpAccountFindFirstArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends SmtpAccountFindFirstArgs>(args?: SelectSubset<T, SmtpAccountFindFirstArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first SmtpAccount that matches the filter or
@@ -4402,7 +4876,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends SmtpAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, SmtpAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends SmtpAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, SmtpAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more SmtpAccounts that matches the filter.
@@ -4420,7 +4894,7 @@ export namespace Prisma {
      * const smtpAccountWithIdOnly = await prisma.smtpAccount.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends SmtpAccountFindManyArgs>(args?: SelectSubset<T, SmtpAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends SmtpAccountFindManyArgs>(args?: SelectSubset<T, SmtpAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a SmtpAccount.
@@ -4434,7 +4908,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends SmtpAccountCreateArgs>(args: SelectSubset<T, SmtpAccountCreateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends SmtpAccountCreateArgs>(args: SelectSubset<T, SmtpAccountCreateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many SmtpAccounts.
@@ -4462,7 +4936,7 @@ export namespace Prisma {
      * })
      * 
      * // Create many SmtpAccounts and only return the `id`
-     * const smtpAccountWithIdOnly = await prisma.smtpAccount.createManyAndReturn({ 
+     * const smtpAccountWithIdOnly = await prisma.smtpAccount.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -4472,7 +4946,7 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends SmtpAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, SmtpAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends SmtpAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, SmtpAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Delete a SmtpAccount.
@@ -4486,7 +4960,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends SmtpAccountDeleteArgs>(args: SelectSubset<T, SmtpAccountDeleteArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends SmtpAccountDeleteArgs>(args: SelectSubset<T, SmtpAccountDeleteArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one SmtpAccount.
@@ -4503,7 +4977,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends SmtpAccountUpdateArgs>(args: SelectSubset<T, SmtpAccountUpdateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends SmtpAccountUpdateArgs>(args: SelectSubset<T, SmtpAccountUpdateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more SmtpAccounts.
@@ -4539,6 +5013,36 @@ export namespace Prisma {
     updateMany<T extends SmtpAccountUpdateManyArgs>(args: SelectSubset<T, SmtpAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
+     * Update zero or more SmtpAccounts and returns the data updated in the database.
+     * @param {SmtpAccountUpdateManyAndReturnArgs} args - Arguments to update many SmtpAccounts.
+     * @example
+     * // Update many SmtpAccounts
+     * const smtpAccount = await prisma.smtpAccount.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SmtpAccounts and only return the `id`
+     * const smtpAccountWithIdOnly = await prisma.smtpAccount.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SmtpAccountUpdateManyAndReturnArgs>(args: SelectSubset<T, SmtpAccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
      * Create or update one SmtpAccount.
      * @param {SmtpAccountUpsertArgs} args - Arguments to update or create a SmtpAccount.
      * @example
@@ -4555,7 +5059,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends SmtpAccountUpsertArgs>(args: SelectSubset<T, SmtpAccountUpsertArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends SmtpAccountUpsertArgs>(args: SelectSubset<T, SmtpAccountUpsertArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -4695,10 +5199,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__SmtpAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__SmtpAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4726,7 +5230,7 @@ export namespace Prisma {
 
   /**
    * Fields of the SmtpAccount model
-   */ 
+   */
   interface SmtpAccountFieldRefs {
     readonly id: FieldRef<"SmtpAccount", 'String'>
     readonly accountId: FieldRef<"SmtpAccount", 'String'>
@@ -4748,6 +5252,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -4766,6 +5274,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -4783,6 +5295,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4832,6 +5348,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -4880,6 +5400,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -4911,6 +5435,11 @@ export namespace Prisma {
      * Skip the first `n` SmtpAccounts.
      */
     skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SmtpAccounts.
+     */
     distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
   }
 
@@ -4922,6 +5451,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4952,6 +5485,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelectCreateManyAndReturn<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * The data used to create many SmtpAccounts.
      */
     data: SmtpAccountCreateManyInput | SmtpAccountCreateManyInput[]
@@ -4970,6 +5507,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4996,6 +5537,40 @@ export namespace Prisma {
      * Filter which SmtpAccounts to update
      */
     where?: SmtpAccountWhereInput
+    /**
+     * Limit how many SmtpAccounts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SmtpAccount updateManyAndReturn
+   */
+  export type SmtpAccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
+     * The data used to update SmtpAccounts.
+     */
+    data: XOR<SmtpAccountUpdateManyMutationInput, SmtpAccountUncheckedUpdateManyInput>
+    /**
+     * Filter which SmtpAccounts to update
+     */
+    where?: SmtpAccountWhereInput
+    /**
+     * Limit how many SmtpAccounts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -5006,6 +5581,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5033,6 +5612,10 @@ export namespace Prisma {
      */
     select?: SmtpAccountSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: SmtpAccountInclude<ExtArgs> | null
@@ -5050,6 +5633,10 @@ export namespace Prisma {
      * Filter which SmtpAccounts to delete
      */
     where?: SmtpAccountWhereInput
+    /**
+     * Limit how many SmtpAccounts to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -5060,6 +5647,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SmtpAccount
      */
     select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5159,7 +5750,7 @@ export namespace Prisma {
 
 
   /**
-   * Field references 
+   * Field references
    */
 
 
@@ -5359,7 +5950,7 @@ export namespace Prisma {
     tags?: JsonNullableListFilter<"MailBody">
     doneOn?: DateTimeNullableFilter<"MailBody"> | Date | string | null
     status?: StringFilter<"MailBody"> | string
-    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+    mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }
 
   export type MailBodyOrderByWithRelationInput = {
@@ -5390,7 +5981,7 @@ export namespace Prisma {
     tags?: JsonNullableListFilter<"MailBody">
     doneOn?: DateTimeNullableFilter<"MailBody"> | Date | string | null
     status?: StringFilter<"MailBody"> | string
-    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+    mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }, "id">
 
   export type MailBodyOrderByWithAggregationInput = {
@@ -5436,8 +6027,8 @@ export namespace Prisma {
     expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
     status?: StringFilter<"SmtpAccount"> | string
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
-    account?: XOR<AccountRelationFilter, AccountWhereInput>
-    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }
 
   export type SmtpAccountOrderByWithRelationInput = {
@@ -5463,8 +6054,8 @@ export namespace Prisma {
     expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
     status?: StringFilter<"SmtpAccount"> | string
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
-    account?: XOR<AccountRelationFilter, AccountWhereInput>
-    mailbox?: XOR<MailboxRelationFilter, MailboxWhereInput>
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }, "id">
 
   export type SmtpAccountOrderByWithAggregationInput = {
@@ -5983,7 +6574,7 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
-  export type JsonNullableListFilter<$PrismaModel = never> = 
+  export type JsonNullableListFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
         Required<JsonNullableListFilterBase<$PrismaModel>>
@@ -5998,7 +6589,7 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
-  export type MailboxRelationFilter = {
+  export type MailboxScalarRelationFilter = {
     is?: MailboxWhereInput
     isNot?: MailboxWhereInput
   }
@@ -6038,7 +6629,7 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type AccountRelationFilter = {
+  export type AccountScalarRelationFilter = {
     is?: AccountWhereInput
     isNot?: AccountWhereInput
   }
@@ -6853,34 +7444,6 @@ export namespace Prisma {
   }
 
 
-
-  /**
-   * Aliases for legacy arg types
-   */
-    /**
-     * @deprecated Use AccountCountOutputTypeDefaultArgs instead
-     */
-    export type AccountCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AccountCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use MailboxCountOutputTypeDefaultArgs instead
-     */
-    export type MailboxCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailboxCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AccountDefaultArgs instead
-     */
-    export type AccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AccountDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use MailboxDefaultArgs instead
-     */
-    export type MailboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailboxDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use MailBodyDefaultArgs instead
-     */
-    export type MailBodyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MailBodyDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use SmtpAccountDefaultArgs instead
-     */
-    export type SmtpAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SmtpAccountDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

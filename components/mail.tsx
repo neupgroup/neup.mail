@@ -29,14 +29,14 @@ import { MailList } from "@/components/mail-list"
 import { MailNav } from "@/components/mail-nav"
 import { MailCompose } from "@/components/mail-compose"
 import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/@neup/components/ui/resizable"
-import { Input } from "@/@neup/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/@neup/components/ui/tabs"
-import { TooltipProvider } from "@/@neup/components/ui/tooltip"
-import { Button } from "@/@neup/components/ui/button"
+  Panel as ResizablePanel,
+  PanelGroup as ResizablePanelGroup,
+  PanelResizeHandle as ResizableHandle,
+} from "react-resizable-panels"
+import { Input } from "@neup/components/ui/input"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@neup/components/ui/tabs"
+import { TooltipProvider } from "@neup/components/ui/tooltip"
+import { Button } from "@neup/components/ui/button"
 import { UserNav } from "@/components/user-nav"
 
 interface MailProps {
@@ -85,7 +85,7 @@ export function Mail({
         <header className="relative z-10 h-16 shrink-0 border-b border-border/80 px-6 shadow-md shadow-slate-200/70">
           <div className="mx-auto flex h-full w-full max-w-7xl items-center gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-4">
-              <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-500 lg:hidden">
+              <Button type="ghost" variant="tertiary" size="icon" className="h-10 w-10 text-slate-500 lg:hidden">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Open menu</span>
               </Button>
@@ -114,7 +114,7 @@ export function Mail({
               </div>
             </form>
             <div className="ml-auto flex items-center gap-2 text-slate-600">
-              <Button asChild variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+              <Button asChild type="ghost" variant="tertiary" size="icon" className="h-10 w-10 rounded-full">
                 <Link href="/settings">
                   <Settings className="h-5 w-5" />
                   <span className="sr-only">Settings</span>
@@ -131,7 +131,7 @@ export function Mail({
               sizes
             )}`
           }}
-          className="min-h-0 flex-1 items-stretch bg-white"
+          className="flex h-full min-h-0 w-full flex-1 items-stretch bg-white data-[panel-group-direction=vertical]:flex-col"
         >
           <ResizablePanel
             defaultSize={defaultLayout[0]}
@@ -301,16 +301,16 @@ export function Mail({
                     </TabsList>
                     <div className="flex h-16 shrink-0 items-center border-b border-border/70 px-4 text-slate-500">
                       <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
                           <CheckCircle2 className="h-4 w-4" />
                           <span className="sr-only">Select messages</span>
                         </Button>
                         <ChevronDown className="h-4 w-4" />
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
                           <RefreshCw className="h-4 w-4" />
                           <span className="sr-only">Refresh</span>
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full">
+                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
                           <SlidersHorizontal className="h-4 w-4" />
                           <span className="sr-only">Filter</span>
                         </Button>

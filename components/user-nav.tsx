@@ -4,8 +4,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/@neup/components/ui/avatar"
-import { Button } from "@/@neup/components/ui/button"
+} from "@neup/components/ui/avatar"
+import { Button } from "@neup/components/ui/button"
 import { ChevronDown } from "lucide-react"
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/@neup/components/ui/dropdown-menu"
+} from "@neup/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import type { Account } from "@/lib/types"
 
@@ -29,7 +29,7 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-9 w-9 p-0")}>
+        <Button type="ghost" variant="tertiary" className={cn("relative h-11 gap-2 rounded-full px-1.5 pr-3", isCollapsed && "h-9 w-9 p-0")}>
           <Avatar className="h-9 w-9">
             <AvatarImage src={account?.icon || undefined} alt={account?.name} />
             <AvatarFallback className="bg-slate-900 text-xs font-semibold text-white">

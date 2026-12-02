@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/@neup/components/ui/dialog"
+} from "@neup/components/ui/dialog"
 import {
   Form,
   FormControl,
@@ -21,11 +21,11 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/@neup/components/ui/form"
-import { Button } from "@/@neup/components/ui/button"
-import { Input } from "@/@neup/components/ui/input"
-import { Textarea } from "@/@neup/components/ui/textarea"
-import { useToast } from "@/core/hooks/use-toast"
+} from "@neup/components/ui/form"
+import { Button } from "@neup/components/ui/button"
+import { Input } from "@neup/components/ui/input"
+import { Textarea } from "@neup/components/ui/textarea"
+import { useToast } from "@neup/core/hooks/useToast"
 import { cn } from "@/lib/utils"
 import { sendEmail } from "@/app/actions"
 
@@ -77,7 +77,8 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="default"
+          type="solid"
+          variant="primary"
           className={cn(
             "h-12 w-full rounded-lg bg-primary text-base font-semibold shadow-[0_10px_30px_rgba(79,70,229,0.30)] hover:bg-primary/90",
             isCollapsed && "h-9 w-9 rounded-lg p-0"
@@ -146,7 +147,7 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
               />
             </div>
             <DialogFooter>
-              <Button type="submit" disabled={isSubmitting}>
+              <Button htmlType="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Sending..." : "Send"}
               </Button>
             </DialogFooter>

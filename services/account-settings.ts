@@ -1,4 +1,4 @@
-import { prisma } from "@/core/database/prisma";
+import { prisma } from "@neup/core/database/prisma";
 import { useAccount, type ActiveAccount } from "@/services/account";
 
 export type AccountSettingsAccount = {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Moon, Settings } from "lucide-react";
 
-import { Button } from "@/@neup/components/ui/button";
+import { Button } from "@neup/components/ui/button";
 
 export default function SettingsLayout({
   children,
@@ -23,13 +23,13 @@ export default function SettingsLayout({
             </Link>
           </div>
           <div className="ml-auto flex items-center gap-2 text-slate-600">
-            <Button asChild variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+            <Button asChild type="ghost" variant="tertiary" size="icon" className="h-10 w-10 rounded-full">
               <Link href="/settings">
                 <Settings className="h-5 w-5" />
                 <span className="sr-only">Settings</span>
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+            <Button type="ghost" variant="tertiary" size="icon" className="h-10 w-10 rounded-full">
               <Moon className="h-5 w-5" />
               <span className="sr-only">Toggle theme</span>
             </Button>

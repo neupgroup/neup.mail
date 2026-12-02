@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-import { prisma } from "@/core/database/prisma";
+import { prisma } from "@neup/core/database/prisma";
 
 export type ValidateSmtpSecurityInput = {
   email: string;

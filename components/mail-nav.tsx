@@ -4,12 +4,12 @@ import Link from "next/link"
 import { ChevronDown, LucideIcon, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/@neup/components/ui/button"
+import { buttonVariants } from "@neup/components/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/@neup/components/ui/tooltip"
+} from "@neup/components/ui/tooltip"
 import { MailCompose } from "./mail-compose"
 
 interface NavProps {
@@ -61,7 +61,11 @@ export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }:
                 <Link
                   href="#"
                   className={cn(
-                    buttonVariants({ variant: link.variant, size: "icon" }),
+                    buttonVariants({
+                      type: link.variant === "default" ? "solid" : "ghost",
+                      variant: link.variant === "default" ? "primary" : "tertiary",
+                      size: "icon",
+                    }),
                     "h-9 w-9 rounded-lg p-0 text-slate-600",
                     link.variant === "default" &&
                       "bg-primary text-white shadow-sm hover:bg-primary/90 hover:text-white"
@@ -85,7 +89,11 @@ export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }:
               key={index}
               href="#"
               className={cn(
-                buttonVariants({ variant: link.variant, size: "sm" }),
+                buttonVariants({
+                  type: link.variant === "default" ? "solid" : "ghost",
+                  variant: link.variant === "default" ? "primary" : "tertiary",
+                  size: "sm",
+                }),
                 link.variant === "default" &&
                   "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary",
                 "h-11 justify-start rounded-lg px-3 text-[15px] font-medium text-slate-700"

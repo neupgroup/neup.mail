@@ -2,17 +2,17 @@ import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
 
 import { searchMails } from "@/services/mail";
-import { Avatar, AvatarFallback } from "@/@neup/components/ui/avatar";
-import { Badge } from "@/@neup/components/ui/badge";
-import { Button } from "@/@neup/components/ui/button";
-import { Input } from "@/@neup/components/ui/input";
+import { Avatar, AvatarFallback } from "@neup/components/ui/avatar";
+import { Badge } from "@neup/components/ui/badge";
+import { Button } from "@neup/components/ui/button";
+import { Input } from "@neup/components/ui/input";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/@neup/components/ui/card";
+} from "@neup/components/ui/card";
 
 type SearchPageProps = {
   searchParams: Promise<{
@@ -54,7 +54,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6">
         <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Button asChild variant="ghost" size="sm" className="-ml-3 mb-3 w-fit">
+            <Button asChild type="ghost" variant="tertiary" size="sm" className="-ml-3 mb-3 w-fit">
               <Link href="/">
                 <ArrowLeft className="h-4 w-4" />
                 Mail

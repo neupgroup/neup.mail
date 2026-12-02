@@ -1,4 +1,4 @@
-import { prisma, type Prisma } from "@/core/database/prisma";
+import { prisma, type Prisma } from "@neup/core/database/prisma";
 
 export type MailerLogAttachment = Prisma.InputJsonValue;
 export type MailerLogTag = Prisma.InputJsonValue;

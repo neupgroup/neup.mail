@@ -7,7 +7,7 @@ export default async function MailPage() {
   const cookieStore = await cookies()
   const layout = cookieStore.get("react-resizable-panels:layout")
   const collapsed = cookieStore.get("react-resizable-panels:collapsed")
-  const authAccount = cookieStore.get("auth_account")
+  const authAccount = cookieStore.get("auth")
 
   const defaultLayout = layout ? JSON.parse(layout.value) : undefined
   const defaultCollapsed = collapsed ? JSON.parse(collapsed.value) : undefined

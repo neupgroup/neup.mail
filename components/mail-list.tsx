@@ -4,10 +4,10 @@ import { format, formatDistanceToNow, isThisYear, isToday, isYesterday } from "d
 import { Paperclip, Star } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { ScrollArea } from "@/@neup/components/ui/scroll-area"
 import { useMail } from "@/hooks/use-mail"
 import type { Mail } from "@/lib/types"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/@neup/components/ui/avatar"
 
 interface MailListProps {
   items: Mail[]

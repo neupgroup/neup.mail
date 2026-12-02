@@ -4,12 +4,12 @@ import Link from "next/link"
 import { ChevronDown, LucideIcon, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/@neup/components/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/@neup/components/ui/tooltip"
 import { MailCompose } from "./mail-compose"
 
 interface NavProps {

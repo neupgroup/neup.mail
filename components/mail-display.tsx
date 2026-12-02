@@ -30,14 +30,14 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/@neup/components/ui/dropdown-menu"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/@neup/components/ui/avatar"
+import { Button } from "@/@neup/components/ui/button"
+import { Textarea } from "@/@neup/components/ui/textarea"
 import { useToast } from "@/core/hooks/use-toast"
 import { sendEmail } from "@/app/actions"
 import {
@@ -46,7 +46,7 @@ import {
   FormField,
   FormItem,
   FormMessage,
-} from "@/components/ui/form"
+} from "@/@neup/components/ui/form"
 
 interface MailDisplayProps {
   mail: Mail | null

@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/@neup/components/ui/dialog"
 import {
   Form,
   FormControl,
@@ -21,10 +21,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/@neup/components/ui/form"
+import { Button } from "@/@neup/components/ui/button"
+import { Input } from "@/@neup/components/ui/input"
+import { Textarea } from "@/@neup/components/ui/textarea"
 import { useToast } from "@/core/hooks/use-toast"
 import { cn } from "@/lib/utils"
 import { sendEmail } from "@/app/actions"

@@ -4,8 +4,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+} from "@/@neup/components/ui/avatar"
+import { Button } from "@/@neup/components/ui/button"
 import { ChevronDown } from "lucide-react"
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/@neup/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import type { Account } from "@/lib/types"
 

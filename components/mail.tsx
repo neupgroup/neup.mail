@@ -32,11 +32,11 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@/components/ui/resizable"
-import { Input } from "@/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Button } from "@/components/ui/button"
+} from "@/@neup/components/ui/resizable"
+import { Input } from "@/@neup/components/ui/input"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/@neup/components/ui/tabs"
+import { TooltipProvider } from "@/@neup/components/ui/tooltip"
+import { Button } from "@/@neup/components/ui/button"
 import { UserNav } from "@/components/user-nav"
 
 interface MailProps {

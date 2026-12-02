@@ -2,15 +2,15 @@ import { cookies } from "next/headers";
 import { User } from "lucide-react";
 
 import { getOrCreateActiveAccount } from "@/services/account-settings";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/@neup/components/ui/avatar";
+import { Badge } from "@/@neup/components/ui/badge";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/@neup/components/ui/card";
 
 export default async function ProfileSettingsPage() {
   const cookieStore = await cookies();

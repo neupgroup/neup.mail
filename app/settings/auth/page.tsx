@@ -6,15 +6,15 @@ import {
   RegeneratePassphraseForm,
 } from "@/app/settings/auth/smtp-authentication-forms";
 import { getSmtpAuthSettings } from "@/services/smtp-auth";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/@neup/components/ui/badge";
+import { Button } from "@/@neup/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/@neup/components/ui/card";
 import {
   Table,
   TableBody,
@@ -22,7 +22,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/@neup/components/ui/table";
 
 export default async function SecuritySettingsPage() {
   const { accounts, mailboxes, smtpAccounts } = await getSmtpAuthSettings();

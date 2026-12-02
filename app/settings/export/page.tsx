@@ -1,15 +1,15 @@
 import { Download, FileArchive, Mailbox } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/@neup/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from "@/@neup/components/ui/card";
+import { Input } from "@/@neup/components/ui/input";
+import { Label } from "@/@neup/components/ui/label";
 import {
   Table,
   TableBody,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/@neup/components/ui/table";
 
 export default function ExportSettingsPage() {
   return (

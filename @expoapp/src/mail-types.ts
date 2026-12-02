@@ -1,0 +1,18 @@
+export type MailFolder = "inbox" | "sent" | "drafts" | "archive";
+
+export type MailMessage = {
+  id: string;
+  sender: string;
+  email: string;
+  subject: string;
+  preview: string;
+  body: string;
+  date: string;
+  read: boolean;
+  starred: boolean;
+  folder: MailFolder;
+  label?: string;
+  avatarColor: string;
+};
+
+export type SendMessageInput = { to: string; subject: string; body: string };

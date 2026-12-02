@@ -2,17 +2,17 @@ import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
 
 import { searchMails } from "@/services/mail";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback } from "@/@neup/components/ui/avatar";
+import { Badge } from "@/@neup/components/ui/badge";
+import { Button } from "@/@neup/components/ui/button";
+import { Input } from "@/@neup/components/ui/input";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/@neup/components/ui/card";
 
 type SearchPageProps = {
   searchParams: Promise<{

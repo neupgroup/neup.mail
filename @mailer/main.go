@@ -135,6 +135,9 @@ type receiveDeliveryResult struct {
 
 func main() {
 	cfg := loadConfig()
+	if err := os.MkdirAll(cfg.emailQueueDir, 0o700); err != nil {
+		log.Fatalf("create email queue directory: %v", err)
+	}
 	srv := &server{cfg: cfg}
 
 	mux := http.NewServeMux()

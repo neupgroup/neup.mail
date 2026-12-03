@@ -17,7 +17,7 @@ cd @mailer
 go run .
 ```
 
-The HTTP API listens on `:6245` by default. Inbound SMTP listens on `:1465` by default.
+The HTTP API listens on `:6245`. Inbound SMTP listens on `:25`.
 
 ## Generate Mail Keys
 
@@ -33,7 +33,6 @@ chmod 600 mail.private.key
 
 ```sh
 MAILER_ADDR=:6245
-MAILER_SMTP_LISTEN_ADDR=:1465
 MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
 MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
@@ -85,7 +84,7 @@ GET /v1/messages?limit=50
 
 Fetches messages from the configured IMAP mailbox and returns them as JSON.
 
-Inbound SMTP messages arrive on `MAILER_SMTP_LISTEN_ADDR` and are POSTed individually to `MAILER_RECEIVE_URL` with `Authorization: Bearer <MAILER_RECEIVE_PRIVATE_KEY>`. The Next.js endpoint at `/bridge/api.v1/mail` saves the message and responds with `{ "status": "received" }`. If delivery is not acknowledged, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries queued files every five minutes. A queued file is removed after the Next.js endpoint confirms receipt.
+Inbound SMTP messages arrive on port `25` and are POSTed individually to `MAILER_RECEIVE_URL` with `Authorization: Bearer <MAILER_RECEIVE_PRIVATE_KEY>`. The Next.js endpoint at `/bridge/api.v1/mail` saves the message and responds with `{ "status": "received" }`. If delivery is not acknowledged, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries queued files every five minutes. A queued file is removed after the Next.js endpoint confirms receipt.
 
 ### Send Message
 

@@ -24,7 +24,6 @@ import (
 
 type config struct {
 	addr                string
-	smtpListenAddr      string
 	securityValidateURL string
 	logReceiveURL       string
 	logSendURL          string
@@ -166,12 +165,12 @@ func main() {
 
 // listenSMTP accepts inbound SMTP connections on the configured port.
 func (s *server) listenSMTP() error {
-	listener, err := net.Listen("tcp", s.cfg.smtpListenAddr)
+	listener, err := net.Listen("tcp", ":25")
 	if err != nil {
 		return err
 	}
 	defer listener.Close()
-	log.Printf("mailer SMTP listener accepting connections on %s", s.cfg.smtpListenAddr)
+	log.Printf("mailer SMTP listener accepting connections on :25")
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
@@ -292,7 +291,6 @@ func writeSMTPResponse(conn net.Conn, response string) { _, _ = io.WriteString(c
 func loadConfig() config {
 	return config{
 		addr:                env("MAILER_ADDR", ":6245"),
-		smtpListenAddr:      env("MAILER_SMTP_LISTEN_ADDR", ":1465"),
 		securityValidateURL: env("MAILER_SECURITY_VALIDATE_URL", "https://neupgroup.com/mail/bridge/api.v1/security/validate"),
 		logReceiveURL:       env("MAILER_LOG_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts"),
 		logSendURL:          env("MAILER_LOG_SEND_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts"),

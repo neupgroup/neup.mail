@@ -17,7 +17,9 @@ cd @mailer
 go run .
 ```
 
-The HTTP API listens on `:6245`. Inbound SMTP listens on `:25`.
+The HTTP API listens on `PORT` when set, otherwise `MAILER_ADDR` (default `:6245`). Inbound SMTP listens on `:25`.
+
+On Linux, port 25 requires a bind capability. After building the `neupmailer` executable and installing the Supervisor config, run `sudo ./enable-smtp-port25.sh` from the deployed mailer directory. The script grants the capability and discovers the Supervisor program name from its config, so it does not depend on the generated program ID.
 
 ## Generate Mail Keys
 

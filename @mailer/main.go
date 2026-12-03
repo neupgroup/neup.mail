@@ -290,7 +290,7 @@ func writeSMTPResponse(conn net.Conn, response string) { _, _ = io.WriteString(c
 
 func loadConfig() config {
 	return config{
-		addr:                env("MAILER_ADDR", ":6245"),
+		addr:                httpListenAddr(),
 		securityValidateURL: env("MAILER_SECURITY_VALIDATE_URL", "https://neupgroup.com/mail/bridge/api.v1/security/validate"),
 		logReceiveURL:       env("MAILER_LOG_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts"),
 		logSendURL:          env("MAILER_LOG_SEND_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts"),
@@ -315,6 +315,18 @@ func loadConfig() config {
 		readTimout:          15 * time.Second,
 		writeTimout:         60 * time.Second,
 	}
+}
+
+// httpListenAddr honors the deployment-provided PORT before the mailer fallback.
+func httpListenAddr() string {
+	port := strings.TrimSpace(os.Getenv("PORT"))
+	if port == "" {
+		return env("MAILER_ADDR", ":6245")
+	}
+	if strings.HasPrefix(port, ":") {
+		return port
+	}
+	return ":" + port
 }
 
 // deliverOrQueue attempts immediate delivery and saves failed delivery for retry.

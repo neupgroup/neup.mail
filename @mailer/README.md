@@ -86,7 +86,7 @@ GET /v1/messages?limit=50
 
 Fetches messages from the configured IMAP mailbox and returns them as JSON.
 
-Inbound SMTP messages arrive on port `25` and are POSTed individually to `MAILER_RECEIVE_URL` with `Authorization: Bearer <MAILER_RECEIVE_PRIVATE_KEY>`. The Next.js endpoint at `/bridge/api.v1/mail` saves the message and responds with `{ "status": "received" }`. If delivery is not acknowledged, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries queued files every five minutes. A queued file is removed after the Next.js endpoint confirms receipt.
+Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.
 
 ### Send Message
 

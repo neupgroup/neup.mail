@@ -128,6 +128,11 @@ type queuedEmail struct {
 	Status       string    `json:"status"`
 }
 
+type receiveDeliveryResult struct {
+	Status      string
+	Description string
+}
+
 func main() {
 	cfg := loadConfig()
 	srv := &server{cfg: cfg}
@@ -204,10 +209,6 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 			writeSMTPResponse(conn, "250 sender accepted")
 		case strings.HasPrefix(upper, "RCPT TO:"):
 			recipient := parseSMTPPath(command[len("RCPT TO:"):])
-			if !s.acceptsRecipient(recipient) {
-				writeSMTPResponse(conn, "550 recipient not hosted here")
-				continue
-			}
 			recipients = append(recipients, recipient)
 			writeSMTPResponse(conn, "250 recipient accepted")
 		case upper == "DATA":
@@ -227,10 +228,16 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 				continue
 			}
 			message.From, message.To = from, recipients
-			if err := s.deliverOrQueue(message); err != nil {
+			delivery, err := s.deliverOrQueue(message)
+			if err != nil {
 				log.Printf("queue received email failed: %v", err)
 				writeSMTPResponse(conn, "451 temporary delivery failure")
 				return
+			}
+			if delivery.Status == "cancelled" {
+				writeSMTPResponse(conn, "550 message rejected: "+smtpSafeText(delivery.Description))
+				from, recipients = "", nil
+				continue
 			}
 			writeSMTPResponse(conn, "250 message accepted")
 			from, recipients = "", nil
@@ -246,11 +253,6 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 			writeSMTPResponse(conn, "502 command not supported")
 		}
 	}
-}
-
-// acceptsRecipient limits inbound SMTP delivery to the configured mailbox.
-func (s *server) acceptsRecipient(address string) bool {
-	return strings.EqualFold(strings.TrimSpace(address), strings.TrimSpace(s.cfg.imapUser))
 }
 
 // readSMTPData reads dot-terminated SMTP DATA and unescapes doubled leading dots.
@@ -329,8 +331,8 @@ func httpListenAddr() string {
 	return ":" + port
 }
 
-// deliverOrQueue attempts immediate delivery and saves failed delivery for retry.
-func (s *server) deliverOrQueue(message receiver.Message) error {
+// deliverOrQueue asks Next.js to accept the email, queuing only temporary delivery failures.
+func (s *server) deliverOrQueue(message receiver.Message) (receiveDeliveryResult, error) {
 	queued := queuedEmail{
 		MailboxEmail: firstAddress(message.To, s.cfg.imapUser),
 		From:         message.From,
@@ -340,49 +342,82 @@ func (s *server) deliverOrQueue(message receiver.Message) error {
 		ReceivedAt:   message.Date,
 		Status:       statusFromRead(message.Read),
 	}
-	ack, err := s.postReceivedEmail(context.Background(), queued)
-	if err == nil && ack {
-		return nil
+	delivery, err := s.postReceivedEmail(context.Background(), queued)
+	if err == nil {
+		switch delivery.Status {
+		case "received", "logged":
+			return delivery, nil
+		case "cancelled":
+			return delivery, nil
+		}
 	}
-	return s.saveQueuedEmail(queued)
+	if queueErr := s.saveQueuedEmail(queued); queueErr != nil {
+		if err != nil {
+			return receiveDeliveryResult{}, fmt.Errorf("delivery failed (%v) and queue save failed: %w", err, queueErr)
+		}
+		return receiveDeliveryResult{}, queueErr
+	}
+	return receiveDeliveryResult{Status: "pending"}, nil
 }
 
-// postReceivedEmail sends one received message and reports a terminal server acknowledgement.
-func (s *server) postReceivedEmail(ctx context.Context, email queuedEmail) (bool, error) {
+// postReceivedEmail sends one message and reads the application's delivery decision.
+func (s *server) postReceivedEmail(ctx context.Context, email queuedEmail) (receiveDeliveryResult, error) {
 	if strings.TrimSpace(s.cfg.mailReceiveKey) == "" {
-		return false, errors.New("MAILER_RECEIVE_PRIVATE_KEY is not configured")
+		return receiveDeliveryResult{}, errors.New("MAILER_RECEIVE_PRIVATE_KEY is not configured")
 	}
 	body, err := json.Marshal(email)
 	if err != nil {
-		return false, err
+		return receiveDeliveryResult{}, err
 	}
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, s.cfg.mailReceiveURL, bytes.NewReader(body))
 	if err != nil {
-		return false, err
+		return receiveDeliveryResult{}, err
 	}
 	request.Header.Set("Content-Type", "application/json")
 	request.Header.Set("Accept", "application/json")
 	request.Header.Set("Authorization", "Bearer "+s.cfg.mailReceiveKey)
 	response, err := (&http.Client{Timeout: 15 * time.Second}).Do(request)
 	if err != nil {
-		return false, err
+		return receiveDeliveryResult{}, err
 	}
 	defer response.Body.Close()
 	var result struct {
 		Status string `json:"status"`
+		Error  struct {
+			Description string `json:"description"`
+		} `json:"error"`
 	}
 	if err := json.NewDecoder(io.LimitReader(response.Body, 1<<20)).Decode(&result); err != nil {
-		return false, err
+		return receiveDeliveryResult{}, err
+	}
+	delivery := receiveDeliveryResult{Status: strings.ToLower(result.Status), Description: result.Error.Description}
+	if delivery.Status == "cancelled" {
+		if delivery.Description == "" {
+			delivery.Description = "message cancelled by application"
+		}
+		return delivery, nil
 	}
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return false, fmt.Errorf("application endpoint returned status %d", response.StatusCode)
+		return receiveDeliveryResult{}, fmt.Errorf("application endpoint returned status %d", response.StatusCode)
 	}
-	switch strings.ToLower(result.Status) {
-	case "received", "logged", "cancelled":
-		return true, nil
+	switch delivery.Status {
+	case "received", "logged", "pending":
+		return delivery, nil
 	default:
-		return false, fmt.Errorf("application endpoint returned unrecognized status %q", result.Status)
+		return receiveDeliveryResult{}, fmt.Errorf("application endpoint returned unrecognized status %q", result.Status)
 	}
+}
+
+// smtpSafeText removes control characters before including an application reason in SMTP output.
+func smtpSafeText(value string) string {
+	value = strings.Join(strings.Fields(value), " ")
+	if value == "" {
+		return "message cancelled by application"
+	}
+	if len(value) > 200 {
+		return value[:200]
+	}
+	return value
 }
 
 // saveQueuedEmail writes a pending message atomically into the emails directory.
@@ -461,15 +496,20 @@ func (s *server) processQueuedEmails() {
 			log.Printf("decode queued email %s failed: %v", entry.Name(), err)
 			continue
 		}
-		ack, err := s.postReceivedEmail(context.Background(), email)
-		if err != nil || !ack {
+		delivery, err := s.postReceivedEmail(context.Background(), email)
+		if err != nil {
 			if err != nil {
 				log.Printf("retry queued email %s failed: %v", entry.Name(), err)
 			}
 			continue
 		}
-		if err := os.Remove(path); err != nil {
-			log.Printf("remove delivered email %s failed: %v", entry.Name(), err)
+		if delivery.Status == "received" || delivery.Status == "logged" || delivery.Status == "cancelled" {
+			if delivery.Status == "cancelled" {
+				log.Printf("queued email %s was cancelled by application: %s", entry.Name(), smtpSafeText(delivery.Description))
+			}
+			if err := os.Remove(path); err != nil {
+				log.Printf("remove delivered email %s failed: %v", entry.Name(), err)
+			}
 		}
 	}
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, RefreshControl, Text, View } from "react-native";
 import { Link, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -13,13 +13,10 @@ type Folder = (typeof folders)[number];
 export default function InboxScreen() {
   const { messages, refresh, loading, toggleStar } = useMail();
   const [folder, setFolder] = useState<Folder>("Inbox");
-  const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const filteredMessages = useMemo(() => messages.filter((message) => {
     const matchesFolder = folder === "Starred" ? message.starred : folder === "Sent" ? message.folder === "sent" : folder === "Drafts" ? message.folder === "drafts" : folder === "Archive" ? message.folder === "archive" : message.folder === "inbox";
-    const text = `${message.sender} ${message.email} ${message.subject} ${message.preview}`.toLowerCase();
-    return matchesFolder && text.includes(query.toLowerCase());
-  }), [folder, messages, query]);
+    return matchesFolder;
+  }), [folder, messages]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }} edges={["top"]}>
@@ -29,9 +26,11 @@ export default function InboxScreen() {
             <View style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center" }}><Ionicons name="mail" size={19} color="#fff" /></View>
             <View><Text style={{ fontSize: 22, fontWeight: "800", color: colors.ink, letterSpacing: -0.7 }}>Mail</Text><Text style={{ color: colors.muted, fontSize: 12 }}>Good morning, Kishor</Text></View>
           </View>
-          <Pressable accessibilityLabel="Search messages" onPress={() => setSearchOpen(!searchOpen)} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: "#fff", alignItems: "center", justifyContent: "center" }}><Ionicons name={searchOpen ? "close" : "search"} size={20} color={colors.ink} /></Pressable>
+          <View style={{ flexDirection: "row", gap: 9 }}>
+            <Pressable accessibilityLabel="Search messages" onPress={() => router.push("/search")} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: "#fff", alignItems: "center", justifyContent: "center" }}><Ionicons name="search" size={20} color={colors.ink} /></Pressable>
+            <Pressable accessibilityLabel="Open profile" onPress={() => router.push("/profile")} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: colors.softAccent, alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.accent, fontWeight: "800", fontSize: 13 }}>K</Text></Pressable>
+          </View>
         </View>
-        {searchOpen && <TextInput autoFocus value={query} onChangeText={setQuery} placeholder="Search your mail" placeholderTextColor={colors.muted} style={{ backgroundColor: "#fff", borderRadius: 14, height: 48, paddingHorizontal: 16, marginBottom: 16, color: colors.ink }} />}
         <View style={{ flexDirection: "row", gap: 9, paddingBottom: 4 }}>
           {folders.map((item) => <Pressable key={item} onPress={() => setFolder(item)} style={{ paddingHorizontal: 15, paddingVertical: 9, borderRadius: 20, backgroundColor: item === folder ? colors.ink : "#fff" }}><Text style={{ color: item === folder ? "#fff" : colors.muted, fontSize: 13, fontWeight: "700" }}>{item}</Text></Pressable>)}
         </View>
@@ -40,7 +39,9 @@ export default function InboxScreen() {
         <View style={{ paddingHorizontal: 22, flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}><Text style={{ color: colors.ink, fontSize: 17, fontWeight: "800" }}>{folder}</Text><Text style={{ color: colors.muted, fontSize: 12 }}>{filteredMessages.length} messages</Text></View>
         <FlatList data={filteredMessages} keyExtractor={(item) => item.id} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.accent} />} contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 110 }} ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: colors.line, marginLeft: 64 }} />} renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/message/${item.id}`)} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 15, gap: 12 }}>
-            <Avatar label={initials(item.sender)} color={item.avatarColor} />
+            <Pressable accessibilityLabel={`View account for ${item.email}`} onPress={() => router.push({ pathname: "/account", params: { mail: item.email } })}>
+              <Avatar label={initials(item.sender)} color={item.avatarColor} />
+            </Pressable>
             <View style={{ flex: 1, minWidth: 0 }}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}><Text numberOfLines={1} style={{ flex: 1, color: item.read ? colors.muted : colors.ink, fontSize: 14, fontWeight: item.read ? "500" : "800" }}>{item.sender}</Text><Text style={{ color: colors.muted, fontSize: 11, marginLeft: 8 }}>{formatMessageDate(item.date)}</Text></View>
               <Text numberOfLines={1} style={{ color: colors.ink, fontSize: 13, fontWeight: item.read ? "500" : "700", marginBottom: 4 }}>{item.subject}</Text>

@@ -13,11 +13,11 @@ It does not own accounts, permissions, UI state, business rules, or persistence.
 ## Run
 
 ```sh
-cd mailer
+cd @mailer
 go run .
 ```
 
-The service listens on `:8088` by default.
+The HTTP API listens on `:6245` by default. Inbound SMTP listens on `:1465` by default.
 
 ## Generate Mail Keys
 
@@ -32,12 +32,15 @@ chmod 600 mail.private.key
 ## Environment
 
 ```sh
-MAILER_ADDR=:8088
+MAILER_ADDR=:6245
 MAILER_SMTP_LISTEN_ADDR=:1465
 MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
 MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
 MAILER_LOG_CANCEL_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts
+MAILER_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mail
+MAILER_RECEIVE_PRIVATE_KEY=
+MAILER_EMAIL_QUEUE_DIR=emails
 MAILER_API_TOKEN=
 
 SMTP_HOST=smtp.example.com
@@ -62,6 +65,8 @@ If `MAILER_API_TOKEN` is set, application requests must send:
 Authorization: Bearer <token>
 ```
 
+Set the same `MAILER_RECEIVE_PRIVATE_KEY` in both the Go mailer and the Next.js app environment.
+
 ## API
 
 ### Health
@@ -78,7 +83,9 @@ Returns `200 OK` when the service is alive.
 GET /v1/messages?limit=50
 ```
 
-Returns messages fetched directly from IMAP.
+Fetches messages from the configured IMAP mailbox and returns them as JSON.
+
+Inbound SMTP messages arrive on `MAILER_SMTP_LISTEN_ADDR` and are POSTed individually to `MAILER_RECEIVE_URL` with `Authorization: Bearer <MAILER_RECEIVE_PRIVATE_KEY>`. The Next.js endpoint at `/bridge/api.v1/mail` saves the message and responds with `{ "status": "received" }`. If delivery is not acknowledged, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries queued files every five minutes. A queued file is removed after the Next.js endpoint confirms receipt.
 
 ### Send Message
 
@@ -100,6 +107,12 @@ Content-Type: application/json
 
 Returns `202 Accepted` after SMTP accepts the message.
 
+## Code Structure
+
+- `sender/` validates outbound messages and sends them over SMTP.
+- `receiver/` connects to IMAP and parses fetched messages.
+- `main.go` exposes the HTTP API and delegates transport work to those packages.
+
 ## Application Boundary
 
 The Next app should call this service instead of talking to SMTP or IMAP directly.
@@ -107,7 +120,7 @@ The Next app should call this service instead of talking to SMTP or IMAP directl
 Recommended app environment:
 
 ```sh
-MAILER_BASE_URL=http://localhost:8088
+MAILER_BASE_URL=http://localhost:6245
 MAILER_API_TOKEN=
 ```
 

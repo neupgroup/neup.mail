@@ -9,6 +9,14 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="search" />
+        <Stack.Screen name="profile" />
+        <Stack.Screen name="profile/emails" />
+        <Stack.Screen name="profile/signature" />
+        <Stack.Screen name="profile/subscription" />
+        <Stack.Screen name="profile/scores" />
+        <Stack.Screen name="profile/tracking" />
+        <Stack.Screen name="account" />
         <Stack.Screen name="message/[id]" />
         <Stack.Screen name="compose" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       </Stack>

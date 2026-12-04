@@ -39,6 +39,8 @@ import { Button } from "@neup/components/ui/button"
 import { UserNav } from "@/components/user-nav"
 import { ScrollArea } from "@neup/components/ui/scroll-area"
 
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
+
 interface MailProps {
   accounts: Account[]
   activeAccount?: Account
@@ -118,14 +120,14 @@ export function Mail({
               </Button>
               <div className="flex shrink-0 items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm shadow-slate-200">
-                  <img src="/logo.png" alt="Neup.Mail" className="h-full w-full object-contain" />
+                  <img src={`${basePath}/logo.png`} alt="Neup.Mail" className="h-full w-full object-contain" />
                 </div>
                 <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
                   Neup<span className="text-primary">.Mail</span>
                 </div>
               </div>
             </div>
-            <form action="/search" className="absolute left-1/2 w-full max-w-[420px] -translate-x-1/2">
+            <form action={`${basePath}/search`} className="absolute left-1/2 w-full max-w-[420px] -translate-x-1/2">
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
                 <Input

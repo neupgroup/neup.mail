@@ -15,6 +15,8 @@ import {
   CardTitle,
 } from "@neup/components/ui/card";
 
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? '';
+
 type SearchPageProps = {
   searchParams: Promise<{
     query?: string | string[];
@@ -32,13 +34,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <div className="mx-auto flex w-full max-w-7xl items-center gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm shadow-slate-200">
-              <img src="/logo.png" alt="Neup.Mail" className="h-full w-full object-contain" />
+              <img src={`${basePath}/logo.png`} alt="Neup.Mail" className="h-full w-full object-contain" />
             </div>
             <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
               Neup<span className="text-primary">.Mail</span>
             </div>
           </Link>
-          <form action="/search" className="ml-auto w-full max-w-xl">
+          <form action={`${basePath}/search`} className="ml-auto w-full max-w-xl">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
               <Input

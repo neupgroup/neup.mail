@@ -9,6 +9,7 @@ interface EmailBodyProps {
 const htmlTagPattern = /<!doctype\s+html\b|<\/?[a-z][\w:-]*(?:\s[^<>]*)?\s*\/?>/i
 const blockedElements = "script, iframe, frame, frameset, object, embed, form, input, button, textarea, select, option, link, meta, base, svg, math, video, audio, source"
 const safeEmailCsp = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:;"
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 
 // isHtmlEmailBody identifies messages with markup suitable for the HTML email viewer.
 function isHtmlEmailBody(body: string): boolean {
@@ -45,7 +46,7 @@ function sanitizeEmailHtml(body: string): string {
           if (imageUrl.protocol !== "https:") {
             element.removeAttribute(attribute.name)
           } else {
-            element.setAttribute(attribute.name, `/api/email-image?url=${encodeURIComponent(imageUrl.href)}`)
+            element.setAttribute(attribute.name, `${basePath}/api/email-image?url=${encodeURIComponent(imageUrl.href)}`)
           }
         } catch {
           element.removeAttribute(attribute.name)

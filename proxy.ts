@@ -10,6 +10,13 @@ type AuthPayload = {
 const neupAuthStartUrl = 'https://neupgroup.com/account/account/auth/start';
 const bridgeMethods = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
 const bridgeHeaders = 'Content-Type, Authorization, X-Requested-With';
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? '';
+
+// removeBasePath normalizes request paths before proxy route checks.
+function removeBasePath(pathname: string): string {
+  if (!basePath || !pathname.startsWith(`${basePath}/`) && pathname !== basePath) return pathname;
+  return pathname.slice(basePath.length) || '/';
+}
 
 // Detects API bridge routes that provide their own request authentication.
 function isBridgePath(pathname: string): boolean {
@@ -49,10 +56,11 @@ async function verifyAuthToken(token: string | undefined): Promise<AuthPayload |
 // Applies shared auth behavior while leaving bridge and static routes accessible.
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
+  const routePath = removeBasePath(pathname);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-next-pathname', pathname);
 
-  if (isBridgePath(pathname)) {
+  if (isBridgePath(routePath)) {
     if (request.method === 'OPTIONS') {
       return addBridgeCorsHeaders(new NextResponse(null, { status: 204 }));
     }
@@ -60,7 +68,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return addBridgeCorsHeaders(NextResponse.next({ request: { headers: requestHeaders } }));
   }
 
-  if (pathname.startsWith('/_next') || pathname === '/favicon.ico' || pathname.startsWith('/.well-known')) {
+  if (routePath.startsWith('/_next') || routePath === '/favicon.ico' || routePath.startsWith('/.well-known')) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 

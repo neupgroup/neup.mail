@@ -6,6 +6,8 @@ import { z } from "zod";
 
 import { prisma } from "@neup/core/database/prisma";
 
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? '';
+
 const identitySchema = z.object({
   name: z.string().trim().min(1, "Enter a name."),
   email: z.string().trim().min(3, "Enter an email match pattern.").refine(isValidEmailPattern, "Use an exact email or [local-part regex]@domain.com."),
@@ -52,7 +54,7 @@ export async function createIdentityAction(formData: FormData) {
   });
 
   revalidateIdentityPages();
-  redirect(`/manage/identities/${identity.id}`);
+  redirect(`${basePath}/manage/identities/${identity.id}`);
 }
 
 // updateIdentityAction updates an existing identity by its UUID.
@@ -69,7 +71,7 @@ export async function updateIdentityAction(id: string, formData: FormData) {
   });
 
   revalidateIdentityPages();
-  redirect(`/manage/identities/${id}`);
+  redirect(`${basePath}/manage/identities/${id}`);
 }
 
 // revalidateIdentityPages refreshes the list and detail views after a save.

@@ -3,6 +3,8 @@ import { Moon, Settings } from "lucide-react";
 
 import { Button } from "@neup/components/ui/button";
 
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? '';
+
 export default function SettingsLayout({
   children,
 }: Readonly<{
@@ -15,7 +17,7 @@ export default function SettingsLayout({
           <div className="flex min-w-0 flex-1 items-center gap-4">
             <Link href="/" className="flex shrink-0 items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm shadow-slate-200">
-                <img src="/logo.png" alt="Neup.Mail" className="h-full w-full object-contain" />
+                <img src={`${basePath}/logo.png`} alt="Neup.Mail" className="h-full w-full object-contain" />
               </div>
               <div className="text-xl font-bold leading-none tracking-normal text-slate-950">
                 Neup<span className="text-primary">.Mail</span>

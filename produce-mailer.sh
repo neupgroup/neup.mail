@@ -11,10 +11,11 @@ if [[ "$SCRIPT_DIR" == "/" || ! -f "$MAILER_DIR/go.mod" || ! -f "$MAILER_DIR/mai
 	exit 1
 fi
 
-# Remove root entries other than the source folder and this reusable script.
+# Remove root entries other than Git metadata, the source folder, and this script.
 while IFS= read -r -d '' entry; do
 	rm -rf -- "$entry"
 done < <(find "$SCRIPT_DIR" -mindepth 1 -maxdepth 1 \
+	! -name '.git' \
 	! -name '@mailer' \
 	! -name 'produce-mailer.sh' \
 	-print0)

@@ -1,6 +1,7 @@
 import { prisma } from '@neup/core/database/prisma';
 
-const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mailer").replace(/\/+$/, "");
+const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com").replace(/\/+$/, "");
+const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
 const mailerApiToken = process.env.MAILER_API_TOKEN;
 
 type Account = {
@@ -60,7 +61,7 @@ async function fetchMailsFromMailer(): Promise<Mail[]> {
   }
 
   try {
-    const response = await fetch(`${mailerBaseUrl}/bridge/api.v1/emails`, {
+    const response = await fetch(`${mailerBaseUrl}${mailerEmailsPath}`, {
       headers: mailerHeaders(),
       cache: "no-store",
     });
@@ -80,6 +81,41 @@ async function fetchMailsFromMailer(): Promise<Mail[]> {
   } catch (error) {
     console.error("Failed to fetch messages from mailer:", error);
     return [];
+  }
+}
+
+// fetchMailerEmail loads one pending message by its mailer identifier.
+export async function fetchMailerEmail(identifier: string): Promise<MailerMessage | null> {
+  if (!mailerBaseUrl) {
+    return null;
+  }
+
+  try {
+    const response = await fetch(
+      `${mailerBaseUrl}${mailerEmailsPath}/${encodeURIComponent(identifier)}`,
+      {
+        headers: mailerHeaders(),
+        cache: "no-store",
+      },
+    );
+
+    if (response.status === 404) {
+      return null;
+    }
+
+    if (!response.ok) {
+      console.error("Mailer failed to fetch email:", response.status, await response.text());
+      return null;
+    }
+
+    const payload = (await response.json()) as {
+      status: boolean;
+      result?: MailerMessage;
+    };
+    return payload.status && payload.result ? payload.result : null;
+  } catch (error) {
+    console.error("Failed to fetch email from mailer:", error);
+    return null;
   }
 }
 
@@ -202,14 +238,14 @@ export async function sendMail(input: SendMailInput): Promise<void> {
     throw new Error("MAILER_BASE_URL environment variable is not set.");
   }
 
-  const response = await fetch(`${mailerBaseUrl}/v1/send`, {
+  const response = await fetch(`${mailerBaseUrl}${mailerEmailsPath}`, {
     method: "POST",
     headers: {
       ...mailerHeaders(),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      to: [input.to],
+      to: input.to,
       subject: input.subject,
       text: input.body,
       html: input.body.replace(/\n/g, "<br>"),

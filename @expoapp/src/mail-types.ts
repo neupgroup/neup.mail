@@ -7,6 +7,7 @@ export type MailMessage = {
   subject: string;
   preview: string;
   body: string;
+  htmlBody?: string;
   date: string;
   read: boolean;
   starred: boolean;

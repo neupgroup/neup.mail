@@ -171,12 +171,15 @@ func main() {
 	mux.HandleFunc("POST /emails", srv.auth(srv.sendMessage))
 	mux.HandleFunc("GET /emails", srv.auth(srv.listPendingEmails))
 	mux.HandleFunc("GET /emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /emails/{identifier}", srv.auth(srv.deletePendingEmail))
 	mux.HandleFunc("POST /bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
 	mux.HandleFunc("GET /bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
 	mux.HandleFunc("GET /bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.deletePendingEmail))
 	mux.HandleFunc("POST /mail/bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
 	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
 	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /mail/bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.deletePendingEmail))
 
 	httpServer := &http.Server{
 		Addr:         cfg.addr,
@@ -792,6 +795,22 @@ func (s *server) getPendingEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, apiEnvelope{Status: true, Result: pendingEmailFromQueue(identifier, email)})
+}
+
+// deletePendingEmail removes one queued email after the application confirms persistence.
+func (s *server) deletePendingEmail(w http.ResponseWriter, r *http.Request) {
+	identifier := r.PathValue("identifier")
+	if !isEmailIdentifier(identifier) {
+		writeAPIError(w, http.StatusBadRequest, "invalididentifier", "Email identifier is invalid.")
+		return
+	}
+	err := os.Remove(filepath.Join(s.cfg.emailQueueDir, identifier+".txt"))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		log.Printf("delete pending email %s failed: %v", identifier, err)
+		writeAPIError(w, http.StatusInternalServerError, "deletefailed", "Pending email could not be deleted.")
+		return
+	}
+	writeJSON(w, http.StatusOK, apiEnvelope{Status: true, Result: map[string]any{"id": identifier, "deleted": true}})
 }
 
 // readPendingEmails loads and sorts all valid queued email files newest first.

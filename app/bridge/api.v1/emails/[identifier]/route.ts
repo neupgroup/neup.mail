@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { updateMailReadStatus } from "@/services/mail-status";
+import { deleteStoredMail, updateMailReadStatus } from "@/services/mail-status";
 
 const updateReadStatusSchema = z.union([
   z.object({ read: z.boolean() }),
@@ -44,6 +44,28 @@ export async function PATCH(request: Request, context: { params: Promise<{ ident
     console.error("Failed to update email read status:", error);
     return Response.json(
       { status: "failure", error: { code: "mailstatusupdatefailed", description: "Email status could not be updated." } },
+      { status: 503 },
+    );
+  }
+}
+
+// DELETE /bridge/api.v1/emails/[identifier] removes a saved email by UUID or mailer identifier.
+export async function DELETE(_request: Request, context: { params: Promise<{ identifier: string }> }) {
+  const { identifier } = await context.params;
+  try {
+    const result = await deleteStoredMail(identifier);
+    if (!result) {
+      return Response.json(
+        { status: "failure", error: { code: "mailnotfound", description: "Email was not found." } },
+        { status: 404 },
+      );
+    }
+
+    return Response.json({ status: "success", result });
+  } catch (error) {
+    console.error("Failed to delete email:", error);
+    return Response.json(
+      { status: "failure", error: { code: "maildeletefailed", description: "Email could not be deleted." } },
       { status: 503 },
     );
   }

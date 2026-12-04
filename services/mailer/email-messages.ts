@@ -12,6 +12,7 @@ export type SaveEmailMessageInput = {
   recipientMeta: Prisma.InputJsonValue;
   receivedAt?: Date;
   status?: string;
+  mailerIdentifier?: string;
 };
 
 // saveEmailMessage stores one email and upserts retries by their stable content fingerprint.
@@ -19,7 +20,7 @@ export async function saveEmailMessage(input: SaveEmailMessageInput) {
   const receivedAt = input.receivedAt ?? new Date();
   const body = (await renderInboundMailBody(input.body)).html;
   const normalizedInput = { ...input, body };
-  const mailerIdentifier = createMessageFingerprint(normalizedInput, receivedAt);
+  const mailerIdentifier = input.mailerIdentifier ?? createMessageFingerprint(normalizedInput, receivedAt);
   const data = {
     emailId: input.emailId ?? null,
     subject: input.subject || "No Subject",

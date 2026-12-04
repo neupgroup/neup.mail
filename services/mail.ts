@@ -46,6 +46,10 @@ type MailerEmailResponse = {
   result?: MailerMessage[];
 };
 
+type MailerDeleteResponse = {
+  status: boolean;
+};
+
 type SendMailInput = {
   to: string;
   subject: string;
@@ -110,7 +114,10 @@ export async function fetchPendingMailsFromMailer(): Promise<{
     }
 
     try {
-      await Promise.all(payload.result.map(savePendingMailerMessage));
+      for (const message of payload.result) {
+        await savePendingMailerMessage(message);
+        await deleteMailerEmail(message.id);
+      }
     } catch {
       return {
         mails: [],
@@ -152,7 +159,19 @@ async function savePendingMailerMessage(message: MailerMessage) {
     recipientMeta: { addresses: message.to },
     receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
     status: message.status,
+    mailerIdentifier: message.id,
   });
+}
+
+// deleteMailerEmail removes an upstream queue item after its database save succeeds.
+async function deleteMailerEmail(identifier: string): Promise<void> {
+  const response = await fetch(
+    `${mailerBaseUrl}${mailerEmailsPath}/${encodeURIComponent(identifier)}`,
+    { method: "DELETE", headers: mailerHeaders(), cache: "no-store" },
+  );
+  if (!response.ok) throw new Error("Fetched email could not be removed from the mailer queue.");
+  const payload = (await response.json()) as MailerDeleteResponse;
+  if (!payload.status) throw new Error("Mailer did not confirm email deletion.");
 }
 
 // fetchMailerEmail loads one pending message by its mailer identifier.
@@ -188,6 +207,7 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
 
     try {
       await savePendingMailerMessage(payload.result);
+      await deleteMailerEmail(payload.result.id);
     } catch {
       return null;
     }

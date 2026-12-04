@@ -34,3 +34,26 @@ export async function updateMailReadStatus(identifier: string, read: boolean) {
 
   return { identifier, status: apiStatus };
 }
+
+// deleteStoredMail removes a saved message by database UUID or upstream mailer identifier.
+export async function deleteStoredMail(identifier: string) {
+  let emailMessage = uuidPattern.test(identifier)
+    ? await prisma.emailMessage.findUnique({ where: { id: identifier }, select: { id: true } })
+    : null;
+
+  emailMessage ??= await prisma.emailMessage.findUnique({
+    where: { mailerIdentifier: identifier },
+    select: { id: true },
+  });
+
+  if (emailMessage) {
+    await prisma.emailMessage.delete({ where: { id: emailMessage.id } });
+    return { identifier };
+  }
+
+  const legacyMail = await prisma.mailBody.findUnique({ where: { id: identifier }, select: { id: true } });
+  if (!legacyMail) return null;
+
+  await prisma.mailBody.delete({ where: { id: legacyMail.id } });
+  return { identifier };
+}

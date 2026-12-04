@@ -1,4 +1,5 @@
 import { prisma } from '@neup/core/database/prisma';
+import { saveEmailMessage } from "@/services/mailer/email-messages";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
 const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
@@ -100,8 +101,21 @@ export async function fetchPendingMailsFromMailer(): Promise<{
       };
     }
 
+    const mappedMails = payload.result.map(mapMailerMessage);
+    try {
+      await Promise.all(payload.result.map(savePendingMailerMessage));
+    } catch {
+      return {
+        mails: [],
+        fetchedAt,
+        ok: false,
+        statusCode: response.status,
+        error: "Fetched emails could not be saved.",
+      };
+    }
+
     return {
-      mails: payload.result.map(mapMailerMessage),
+      mails: mappedMails,
       fetchedAt,
       ok: true,
       statusCode: response.status,
@@ -116,6 +130,22 @@ export async function fetchPendingMailsFromMailer(): Promise<{
       error: "Mailer is temporarily unavailable.",
     };
   }
+}
+
+// savePendingMailerMessage persists one mailer message with an idempotency key.
+async function savePendingMailerMessage(message: MailerMessage) {
+  const sentAt = new Date(message.receivedAt);
+  const status = message.status.toLowerCase() === "read" ? "opened" : "unopened";
+
+  return saveEmailMessage({
+    subject: message.subject || "No Subject",
+    body: message.body || "",
+    attachments: [],
+    senderMeta: { address: message.from },
+    recipientMeta: { addresses: message.to },
+    status,
+    receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
+  });
 }
 
 // fetchMailerEmail loads one pending message by its mailer identifier.
@@ -145,7 +175,17 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
       status: boolean;
       result?: MailerMessage;
     };
-    return payload.status && payload.result ? payload.result : null;
+    if (!payload.status || !payload.result) {
+      return null;
+    }
+
+    try {
+      await savePendingMailerMessage(payload.result);
+    } catch {
+      return null;
+    }
+
+    return payload.result;
   } catch {
     return null;
   }
@@ -197,15 +237,17 @@ export async function getAccounts(): Promise<Account[]> {
 }
 
 export async function getMails(): Promise<Mail[]> {
-  const [mails, pendingMails] = await Promise.all([
+  await fetchMailsFromMailer();
+
+  const [mailBodies, emailMessages] = await Promise.all([
     prisma.mailBody.findMany({
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
     }),
-    fetchMailsFromMailer(),
+    prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
   ]);
 
-  const persistedMails = mails.map((mail) => {
+  const legacyMails = mailBodies.map((mail) => {
     const labels = mail.tags
       .map((tag) => parseTagName(tag))
       .filter((tag): tag is string => Boolean(tag));
@@ -223,9 +265,38 @@ export async function getMails(): Promise<Mail[]> {
     };
   });
 
-  return [...persistedMails, ...pendingMails].sort(
+  const savedEmails = emailMessages.map((email) => {
+    const sender = readMetadataAddress(email.senderMeta);
+
+    return {
+      id: email.id,
+      name: sender.name,
+      email: sender.email,
+      subject: email.subject || "No Subject",
+      text: email.body,
+      body: email.body,
+      date: email.receivedAt.toISOString(),
+      read: email.status === "opened",
+      labels: [],
+    };
+  });
+
+  return [...legacyMails, ...savedEmails].sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
+}
+
+// readMetadataAddress extracts display and address values from a JSON sender object.
+function readMetadataAddress(metadata: unknown) {
+  if (metadata && typeof metadata === "object" && "address" in metadata) {
+    const address = (metadata as { address?: unknown }).address;
+    if (typeof address === "string") {
+      const parsed = parseMailerFrom(address);
+      return { name: parsed.name || parsed.email, email: parsed.email };
+    }
+  }
+
+  return { name: "Unknown Sender", email: "unknown@example.com" };
 }
 
 export async function searchMails(query: string): Promise<Mail[]> {

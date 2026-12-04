@@ -34,7 +34,7 @@ export type CreateMailboxInput = {
 
 export async function getAccountSettings() {
   const [accounts, mailboxes] = await Promise.all([
-    prisma.account.findMany({
+    prisma.connectedAccount.findMany({
       orderBy: {
         displayName: "asc",
       },
@@ -75,7 +75,7 @@ export async function getAccountSettings() {
 }
 
 export async function createAccount(input: CreateAccountInput) {
-  return prisma.account.create({
+  return prisma.connectedAccount.create({
     data: {
       connectionId: input.connectionId,
       neupid: input.neupid,

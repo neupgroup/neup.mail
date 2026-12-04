@@ -14,10 +14,30 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model ConnectedAccount
+ * 
+ */
+export type ConnectedAccount = $Result.DefaultSelection<Prisma.$ConnectedAccountPayload>
+/**
  * Model Account
  * 
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
+/**
+ * Model Domain
+ * 
+ */
+export type Domain = $Result.DefaultSelection<Prisma.$DomainPayload>
+/**
+ * Model EmailAddress
+ * 
+ */
+export type EmailAddress = $Result.DefaultSelection<Prisma.$EmailAddressPayload>
+/**
+ * Model EmailMessage
+ * 
+ */
+export type EmailMessage = $Result.DefaultSelection<Prisma.$EmailMessagePayload>
 /**
  * Model Mailbox
  * 
@@ -35,6 +55,23 @@ export type MailBody = $Result.DefaultSelection<Prisma.$MailBodyPayload>
 export type SmtpAccount = $Result.DefaultSelection<Prisma.$SmtpAccountPayload>
 
 /**
+ * Enums
+ */
+export namespace $Enums {
+  export const EmailMessageStatus: {
+  opened: 'opened',
+  unopened: 'unopened'
+};
+
+export type EmailMessageStatus = (typeof EmailMessageStatus)[keyof typeof EmailMessageStatus]
+
+}
+
+export type EmailMessageStatus = $Enums.EmailMessageStatus
+
+export const EmailMessageStatus: typeof $Enums.EmailMessageStatus
+
+/**
  * ##  Prisma Client ʲˢ
  *
  * Type-safe database client for TypeScript & Node.js
@@ -43,8 +80,8 @@ export type SmtpAccount = $Result.DefaultSelection<Prisma.$SmtpAccountPayload>
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Accounts
- * const accounts = await prisma.account.findMany()
+ * // Fetch zero or more ConnectedAccounts
+ * const connectedAccounts = await prisma.connectedAccount.findMany()
  * ```
  *
  *
@@ -66,8 +103,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Accounts
-   * const accounts = await prisma.account.findMany()
+   * // Fetch zero or more ConnectedAccounts
+   * const connectedAccounts = await prisma.connectedAccount.findMany()
    * ```
    *
    *
@@ -156,6 +193,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.connectedAccount`: Exposes CRUD operations for the **ConnectedAccount** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConnectedAccounts
+    * const connectedAccounts = await prisma.connectedAccount.findMany()
+    * ```
+    */
+  get connectedAccount(): Prisma.ConnectedAccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.account`: Exposes CRUD operations for the **Account** model.
     * Example usage:
     * ```ts
@@ -164,6 +211,36 @@ export class PrismaClient<
     * ```
     */
   get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.domain`: Exposes CRUD operations for the **Domain** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Domains
+    * const domains = await prisma.domain.findMany()
+    * ```
+    */
+  get domain(): Prisma.DomainDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.emailAddress`: Exposes CRUD operations for the **EmailAddress** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmailAddresses
+    * const emailAddresses = await prisma.emailAddress.findMany()
+    * ```
+    */
+  get emailAddress(): Prisma.EmailAddressDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.emailMessage`: Exposes CRUD operations for the **EmailMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmailMessages
+    * const emailMessages = await prisma.emailMessage.findMany()
+    * ```
+    */
+  get emailMessage(): Prisma.EmailMessageDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mailbox`: Exposes CRUD operations for the **Mailbox** model.
@@ -641,7 +718,11 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    ConnectedAccount: 'ConnectedAccount',
     Account: 'Account',
+    Domain: 'Domain',
+    EmailAddress: 'EmailAddress',
+    EmailMessage: 'EmailMessage',
     Mailbox: 'Mailbox',
     MailBody: 'MailBody',
     SmtpAccount: 'SmtpAccount'
@@ -660,10 +741,84 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "mailbox" | "mailBody" | "smtpAccount"
+      modelProps: "connectedAccount" | "account" | "domain" | "emailAddress" | "emailMessage" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      ConnectedAccount: {
+        payload: Prisma.$ConnectedAccountPayload<ExtArgs>
+        fields: Prisma.ConnectedAccountFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConnectedAccountFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConnectedAccountFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          findFirst: {
+            args: Prisma.ConnectedAccountFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConnectedAccountFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          findMany: {
+            args: Prisma.ConnectedAccountFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>[]
+          }
+          create: {
+            args: Prisma.ConnectedAccountCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          createMany: {
+            args: Prisma.ConnectedAccountCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConnectedAccountCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>[]
+          }
+          delete: {
+            args: Prisma.ConnectedAccountDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          update: {
+            args: Prisma.ConnectedAccountUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConnectedAccountDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConnectedAccountUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ConnectedAccountUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>[]
+          }
+          upsert: {
+            args: Prisma.ConnectedAccountUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConnectedAccountPayload>
+          }
+          aggregate: {
+            args: Prisma.ConnectedAccountAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConnectedAccount>
+          }
+          groupBy: {
+            args: Prisma.ConnectedAccountGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConnectedAccountGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConnectedAccountCountArgs<ExtArgs>
+            result: $Utils.Optional<ConnectedAccountCountAggregateOutputType> | number
+          }
+        }
+      }
       Account: {
         payload: Prisma.$AccountPayload<ExtArgs>
         fields: Prisma.AccountFieldRefs
@@ -735,6 +890,228 @@ export namespace Prisma {
           count: {
             args: Prisma.AccountCountArgs<ExtArgs>
             result: $Utils.Optional<AccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      Domain: {
+        payload: Prisma.$DomainPayload<ExtArgs>
+        fields: Prisma.DomainFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          findMany: {
+            args: Prisma.DomainFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>[]
+          }
+          create: {
+            args: Prisma.DomainCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          createMany: {
+            args: Prisma.DomainCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          update: {
+            args: Prisma.DomainUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DomainUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>[]
+          }
+          upsert: {
+            args: Prisma.DomainUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomain>
+          }
+          groupBy: {
+            args: Prisma.DomainGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmailAddress: {
+        payload: Prisma.$EmailAddressPayload<ExtArgs>
+        fields: Prisma.EmailAddressFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmailAddressFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmailAddressFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          findFirst: {
+            args: Prisma.EmailAddressFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmailAddressFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          findMany: {
+            args: Prisma.EmailAddressFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>[]
+          }
+          create: {
+            args: Prisma.EmailAddressCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          createMany: {
+            args: Prisma.EmailAddressCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmailAddressCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>[]
+          }
+          delete: {
+            args: Prisma.EmailAddressDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          update: {
+            args: Prisma.EmailAddressUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          deleteMany: {
+            args: Prisma.EmailAddressDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmailAddressUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmailAddressUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>[]
+          }
+          upsert: {
+            args: Prisma.EmailAddressUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailAddressPayload>
+          }
+          aggregate: {
+            args: Prisma.EmailAddressAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmailAddress>
+          }
+          groupBy: {
+            args: Prisma.EmailAddressGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmailAddressGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmailAddressCountArgs<ExtArgs>
+            result: $Utils.Optional<EmailAddressCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmailMessage: {
+        payload: Prisma.$EmailMessagePayload<ExtArgs>
+        fields: Prisma.EmailMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmailMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmailMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.EmailMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmailMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          findMany: {
+            args: Prisma.EmailMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>[]
+          }
+          create: {
+            args: Prisma.EmailMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          createMany: {
+            args: Prisma.EmailMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmailMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.EmailMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          update: {
+            args: Prisma.EmailMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmailMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmailMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmailMessageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmailMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.EmailMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmailMessage>
+          }
+          groupBy: {
+            args: Prisma.EmailMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmailMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmailMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<EmailMessageCountAggregateOutputType> | number
           }
         }
       }
@@ -1083,7 +1460,11 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
+    connectedAccount?: ConnectedAccountOmit
     account?: AccountOmit
+    domain?: DomainOmit
+    emailAddress?: EmailAddressOmit
+    emailMessage?: EmailMessageOmit
     mailbox?: MailboxOmit
     mailBody?: MailBodyOmit
     smtpAccount?: SmtpAccountOmit
@@ -1163,15 +1544,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ConnectedAccountCountOutputType
+   */
+
+  export type ConnectedAccountCountOutputType = {
+    smtpAccounts: number
+  }
+
+  export type ConnectedAccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smtpAccounts?: boolean | ConnectedAccountCountOutputTypeCountSmtpAccountsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ConnectedAccountCountOutputType without action
+   */
+  export type ConnectedAccountCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccountCountOutputType
+     */
+    select?: ConnectedAccountCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ConnectedAccountCountOutputType without action
+   */
+  export type ConnectedAccountCountOutputTypeCountSmtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SmtpAccountWhereInput
+  }
+
+
+  /**
    * Count Type AccountCountOutputType
    */
 
   export type AccountCountOutputType = {
-    smtpAccounts: number
+    emailAddresses: number
   }
 
   export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    smtpAccounts?: boolean | AccountCountOutputTypeCountSmtpAccountsArgs
+    emailAddresses?: boolean | AccountCountOutputTypeCountEmailAddressesArgs
   }
 
   // Custom InputTypes
@@ -1188,8 +1600,70 @@ export namespace Prisma {
   /**
    * AccountCountOutputType without action
    */
-  export type AccountCountOutputTypeCountSmtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SmtpAccountWhereInput
+  export type AccountCountOutputTypeCountEmailAddressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailAddressWhereInput
+  }
+
+
+  /**
+   * Count Type DomainCountOutputType
+   */
+
+  export type DomainCountOutputType = {
+    emailAddresses: number
+  }
+
+  export type DomainCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailAddresses?: boolean | DomainCountOutputTypeCountEmailAddressesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DomainCountOutputType without action
+   */
+  export type DomainCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainCountOutputType
+     */
+    select?: DomainCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DomainCountOutputType without action
+   */
+  export type DomainCountOutputTypeCountEmailAddressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailAddressWhereInput
+  }
+
+
+  /**
+   * Count Type EmailAddressCountOutputType
+   */
+
+  export type EmailAddressCountOutputType = {
+    emailMessages: number
+  }
+
+  export type EmailAddressCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailMessages?: boolean | EmailAddressCountOutputTypeCountEmailMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EmailAddressCountOutputType without action
+   */
+  export type EmailAddressCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddressCountOutputType
+     */
+    select?: EmailAddressCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EmailAddressCountOutputType without action
+   */
+  export type EmailAddressCountOutputTypeCountEmailMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailMessageWhereInput
   }
 
 
@@ -1238,16 +1712,16 @@ export namespace Prisma {
    */
 
   /**
-   * Model Account
+   * Model ConnectedAccount
    */
 
-  export type AggregateAccount = {
-    _count: AccountCountAggregateOutputType | null
-    _min: AccountMinAggregateOutputType | null
-    _max: AccountMaxAggregateOutputType | null
+  export type AggregateConnectedAccount = {
+    _count: ConnectedAccountCountAggregateOutputType | null
+    _min: ConnectedAccountMinAggregateOutputType | null
+    _max: ConnectedAccountMaxAggregateOutputType | null
   }
 
-  export type AccountMinAggregateOutputType = {
+  export type ConnectedAccountMinAggregateOutputType = {
     id: string | null
     connectionId: string | null
     neupid: string | null
@@ -1258,7 +1732,7 @@ export namespace Prisma {
     status: string | null
   }
 
-  export type AccountMaxAggregateOutputType = {
+  export type ConnectedAccountMaxAggregateOutputType = {
     id: string | null
     connectionId: string | null
     neupid: string | null
@@ -1269,7 +1743,7 @@ export namespace Prisma {
     status: string | null
   }
 
-  export type AccountCountAggregateOutputType = {
+  export type ConnectedAccountCountAggregateOutputType = {
     id: number
     connectionId: number
     neupid: number
@@ -1282,7 +1756,7 @@ export namespace Prisma {
   }
 
 
-  export type AccountMinAggregateInputType = {
+  export type ConnectedAccountMinAggregateInputType = {
     id?: true
     connectionId?: true
     neupid?: true
@@ -1290,28 +1764,1124 @@ export namespace Prisma {
     displayImage?: true
     lastActive?: true
     lastSynced?: true
+    status?: true
+  }
+
+  export type ConnectedAccountMaxAggregateInputType = {
+    id?: true
+    connectionId?: true
+    neupid?: true
+    displayName?: true
+    displayImage?: true
+    lastActive?: true
+    lastSynced?: true
+    status?: true
+  }
+
+  export type ConnectedAccountCountAggregateInputType = {
+    id?: true
+    connectionId?: true
+    neupid?: true
+    displayName?: true
+    displayImage?: true
+    lastActive?: true
+    lastSynced?: true
+    status?: true
+    _all?: true
+  }
+
+  export type ConnectedAccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConnectedAccount to aggregate.
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConnectedAccounts to fetch.
+     */
+    orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConnectedAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConnectedAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConnectedAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConnectedAccounts
+    **/
+    _count?: true | ConnectedAccountCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConnectedAccountMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConnectedAccountMaxAggregateInputType
+  }
+
+  export type GetConnectedAccountAggregateType<T extends ConnectedAccountAggregateArgs> = {
+        [P in keyof T & keyof AggregateConnectedAccount]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConnectedAccount[P]>
+      : GetScalarType<T[P], AggregateConnectedAccount[P]>
+  }
+
+
+
+
+  export type ConnectedAccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConnectedAccountWhereInput
+    orderBy?: ConnectedAccountOrderByWithAggregationInput | ConnectedAccountOrderByWithAggregationInput[]
+    by: ConnectedAccountScalarFieldEnum[] | ConnectedAccountScalarFieldEnum
+    having?: ConnectedAccountScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConnectedAccountCountAggregateInputType | true
+    _min?: ConnectedAccountMinAggregateInputType
+    _max?: ConnectedAccountMaxAggregateInputType
+  }
+
+  export type ConnectedAccountGroupByOutputType = {
+    id: string
+    connectionId: string
+    neupid: string
+    displayName: string
+    displayImage: string | null
+    lastActive: Date | null
+    lastSynced: Date | null
+    status: string
+    _count: ConnectedAccountCountAggregateOutputType | null
+    _min: ConnectedAccountMinAggregateOutputType | null
+    _max: ConnectedAccountMaxAggregateOutputType | null
+  }
+
+  type GetConnectedAccountGroupByPayload<T extends ConnectedAccountGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConnectedAccountGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConnectedAccountGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConnectedAccountGroupByOutputType[P]>
+            : GetScalarType<T[P], ConnectedAccountGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConnectedAccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    connectionId?: boolean
+    neupid?: boolean
+    displayName?: boolean
+    displayImage?: boolean
+    lastActive?: boolean
+    lastSynced?: boolean
+    status?: boolean
+    smtpAccounts?: boolean | ConnectedAccount$smtpAccountsArgs<ExtArgs>
+    _count?: boolean | ConnectedAccountCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["connectedAccount"]>
+
+  export type ConnectedAccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    connectionId?: boolean
+    neupid?: boolean
+    displayName?: boolean
+    displayImage?: boolean
+    lastActive?: boolean
+    lastSynced?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["connectedAccount"]>
+
+  export type ConnectedAccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    connectionId?: boolean
+    neupid?: boolean
+    displayName?: boolean
+    displayImage?: boolean
+    lastActive?: boolean
+    lastSynced?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["connectedAccount"]>
+
+  export type ConnectedAccountSelectScalar = {
+    id?: boolean
+    connectionId?: boolean
+    neupid?: boolean
+    displayName?: boolean
+    displayImage?: boolean
+    lastActive?: boolean
+    lastSynced?: boolean
+    status?: boolean
+  }
+
+  export type ConnectedAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "connectionId" | "neupid" | "displayName" | "displayImage" | "lastActive" | "lastSynced" | "status", ExtArgs["result"]["connectedAccount"]>
+  export type ConnectedAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    smtpAccounts?: boolean | ConnectedAccount$smtpAccountsArgs<ExtArgs>
+    _count?: boolean | ConnectedAccountCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ConnectedAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ConnectedAccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ConnectedAccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConnectedAccount"
+    objects: {
+      smtpAccounts: Prisma.$SmtpAccountPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      connectionId: string
+      neupid: string
+      displayName: string
+      displayImage: string | null
+      lastActive: Date | null
+      lastSynced: Date | null
+      status: string
+    }, ExtArgs["result"]["connectedAccount"]>
+    composites: {}
+  }
+
+  type ConnectedAccountGetPayload<S extends boolean | null | undefined | ConnectedAccountDefaultArgs> = $Result.GetResult<Prisma.$ConnectedAccountPayload, S>
+
+  type ConnectedAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConnectedAccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConnectedAccountCountAggregateInputType | true
+    }
+
+  export interface ConnectedAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConnectedAccount'], meta: { name: 'ConnectedAccount' } }
+    /**
+     * Find zero or one ConnectedAccount that matches the filter.
+     * @param {ConnectedAccountFindUniqueArgs} args - Arguments to find a ConnectedAccount
+     * @example
+     * // Get one ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConnectedAccountFindUniqueArgs>(args: SelectSubset<T, ConnectedAccountFindUniqueArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConnectedAccount that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConnectedAccountFindUniqueOrThrowArgs} args - Arguments to find a ConnectedAccount
+     * @example
+     * // Get one ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConnectedAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, ConnectedAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConnectedAccount that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountFindFirstArgs} args - Arguments to find a ConnectedAccount
+     * @example
+     * // Get one ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConnectedAccountFindFirstArgs>(args?: SelectSubset<T, ConnectedAccountFindFirstArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConnectedAccount that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountFindFirstOrThrowArgs} args - Arguments to find a ConnectedAccount
+     * @example
+     * // Get one ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConnectedAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, ConnectedAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConnectedAccounts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConnectedAccounts
+     * const connectedAccounts = await prisma.connectedAccount.findMany()
+     * 
+     * // Get first 10 ConnectedAccounts
+     * const connectedAccounts = await prisma.connectedAccount.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const connectedAccountWithIdOnly = await prisma.connectedAccount.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConnectedAccountFindManyArgs>(args?: SelectSubset<T, ConnectedAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConnectedAccount.
+     * @param {ConnectedAccountCreateArgs} args - Arguments to create a ConnectedAccount.
+     * @example
+     * // Create one ConnectedAccount
+     * const ConnectedAccount = await prisma.connectedAccount.create({
+     *   data: {
+     *     // ... data to create a ConnectedAccount
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConnectedAccountCreateArgs>(args: SelectSubset<T, ConnectedAccountCreateArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConnectedAccounts.
+     * @param {ConnectedAccountCreateManyArgs} args - Arguments to create many ConnectedAccounts.
+     * @example
+     * // Create many ConnectedAccounts
+     * const connectedAccount = await prisma.connectedAccount.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConnectedAccountCreateManyArgs>(args?: SelectSubset<T, ConnectedAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ConnectedAccounts and returns the data saved in the database.
+     * @param {ConnectedAccountCreateManyAndReturnArgs} args - Arguments to create many ConnectedAccounts.
+     * @example
+     * // Create many ConnectedAccounts
+     * const connectedAccount = await prisma.connectedAccount.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ConnectedAccounts and only return the `id`
+     * const connectedAccountWithIdOnly = await prisma.connectedAccount.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConnectedAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, ConnectedAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ConnectedAccount.
+     * @param {ConnectedAccountDeleteArgs} args - Arguments to delete one ConnectedAccount.
+     * @example
+     * // Delete one ConnectedAccount
+     * const ConnectedAccount = await prisma.connectedAccount.delete({
+     *   where: {
+     *     // ... filter to delete one ConnectedAccount
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConnectedAccountDeleteArgs>(args: SelectSubset<T, ConnectedAccountDeleteArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConnectedAccount.
+     * @param {ConnectedAccountUpdateArgs} args - Arguments to update one ConnectedAccount.
+     * @example
+     * // Update one ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConnectedAccountUpdateArgs>(args: SelectSubset<T, ConnectedAccountUpdateArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConnectedAccounts.
+     * @param {ConnectedAccountDeleteManyArgs} args - Arguments to filter ConnectedAccounts to delete.
+     * @example
+     * // Delete a few ConnectedAccounts
+     * const { count } = await prisma.connectedAccount.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConnectedAccountDeleteManyArgs>(args?: SelectSubset<T, ConnectedAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConnectedAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConnectedAccounts
+     * const connectedAccount = await prisma.connectedAccount.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConnectedAccountUpdateManyArgs>(args: SelectSubset<T, ConnectedAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConnectedAccounts and returns the data updated in the database.
+     * @param {ConnectedAccountUpdateManyAndReturnArgs} args - Arguments to update many ConnectedAccounts.
+     * @example
+     * // Update many ConnectedAccounts
+     * const connectedAccount = await prisma.connectedAccount.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ConnectedAccounts and only return the `id`
+     * const connectedAccountWithIdOnly = await prisma.connectedAccount.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ConnectedAccountUpdateManyAndReturnArgs>(args: SelectSubset<T, ConnectedAccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ConnectedAccount.
+     * @param {ConnectedAccountUpsertArgs} args - Arguments to update or create a ConnectedAccount.
+     * @example
+     * // Update or create a ConnectedAccount
+     * const connectedAccount = await prisma.connectedAccount.upsert({
+     *   create: {
+     *     // ... data to create a ConnectedAccount
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConnectedAccount we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConnectedAccountUpsertArgs>(args: SelectSubset<T, ConnectedAccountUpsertArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConnectedAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountCountArgs} args - Arguments to filter ConnectedAccounts to count.
+     * @example
+     * // Count the number of ConnectedAccounts
+     * const count = await prisma.connectedAccount.count({
+     *   where: {
+     *     // ... the filter for the ConnectedAccounts we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConnectedAccountCountArgs>(
+      args?: Subset<T, ConnectedAccountCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConnectedAccountCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConnectedAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConnectedAccountAggregateArgs>(args: Subset<T, ConnectedAccountAggregateArgs>): Prisma.PrismaPromise<GetConnectedAccountAggregateType<T>>
+
+    /**
+     * Group by ConnectedAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConnectedAccountGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConnectedAccountGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConnectedAccountGroupByArgs['orderBy'] }
+        : { orderBy?: ConnectedAccountGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConnectedAccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConnectedAccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConnectedAccount model
+   */
+  readonly fields: ConnectedAccountFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConnectedAccount.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConnectedAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    smtpAccounts<T extends ConnectedAccount$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, ConnectedAccount$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConnectedAccount model
+   */
+  interface ConnectedAccountFieldRefs {
+    readonly id: FieldRef<"ConnectedAccount", 'String'>
+    readonly connectionId: FieldRef<"ConnectedAccount", 'String'>
+    readonly neupid: FieldRef<"ConnectedAccount", 'String'>
+    readonly displayName: FieldRef<"ConnectedAccount", 'String'>
+    readonly displayImage: FieldRef<"ConnectedAccount", 'String'>
+    readonly lastActive: FieldRef<"ConnectedAccount", 'DateTime'>
+    readonly lastSynced: FieldRef<"ConnectedAccount", 'DateTime'>
+    readonly status: FieldRef<"ConnectedAccount", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConnectedAccount findUnique
+   */
+  export type ConnectedAccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ConnectedAccount to fetch.
+     */
+    where: ConnectedAccountWhereUniqueInput
+  }
+
+  /**
+   * ConnectedAccount findUniqueOrThrow
+   */
+  export type ConnectedAccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ConnectedAccount to fetch.
+     */
+    where: ConnectedAccountWhereUniqueInput
+  }
+
+  /**
+   * ConnectedAccount findFirst
+   */
+  export type ConnectedAccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ConnectedAccount to fetch.
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConnectedAccounts to fetch.
+     */
+    orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConnectedAccounts.
+     */
+    cursor?: ConnectedAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConnectedAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConnectedAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConnectedAccounts.
+     */
+    distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ConnectedAccount findFirstOrThrow
+   */
+  export type ConnectedAccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ConnectedAccount to fetch.
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConnectedAccounts to fetch.
+     */
+    orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConnectedAccounts.
+     */
+    cursor?: ConnectedAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConnectedAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConnectedAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConnectedAccounts.
+     */
+    distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ConnectedAccount findMany
+   */
+  export type ConnectedAccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ConnectedAccounts to fetch.
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConnectedAccounts to fetch.
+     */
+    orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConnectedAccounts.
+     */
+    cursor?: ConnectedAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConnectedAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConnectedAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConnectedAccounts.
+     */
+    distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ConnectedAccount create
+   */
+  export type ConnectedAccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ConnectedAccount.
+     */
+    data: XOR<ConnectedAccountCreateInput, ConnectedAccountUncheckedCreateInput>
+  }
+
+  /**
+   * ConnectedAccount createMany
+   */
+  export type ConnectedAccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConnectedAccounts.
+     */
+    data: ConnectedAccountCreateManyInput | ConnectedAccountCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConnectedAccount createManyAndReturn
+   */
+  export type ConnectedAccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * The data used to create many ConnectedAccounts.
+     */
+    data: ConnectedAccountCreateManyInput | ConnectedAccountCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConnectedAccount update
+   */
+  export type ConnectedAccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ConnectedAccount.
+     */
+    data: XOR<ConnectedAccountUpdateInput, ConnectedAccountUncheckedUpdateInput>
+    /**
+     * Choose, which ConnectedAccount to update.
+     */
+    where: ConnectedAccountWhereUniqueInput
+  }
+
+  /**
+   * ConnectedAccount updateMany
+   */
+  export type ConnectedAccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConnectedAccounts.
+     */
+    data: XOR<ConnectedAccountUpdateManyMutationInput, ConnectedAccountUncheckedUpdateManyInput>
+    /**
+     * Filter which ConnectedAccounts to update
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * Limit how many ConnectedAccounts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConnectedAccount updateManyAndReturn
+   */
+  export type ConnectedAccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * The data used to update ConnectedAccounts.
+     */
+    data: XOR<ConnectedAccountUpdateManyMutationInput, ConnectedAccountUncheckedUpdateManyInput>
+    /**
+     * Filter which ConnectedAccounts to update
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * Limit how many ConnectedAccounts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConnectedAccount upsert
+   */
+  export type ConnectedAccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ConnectedAccount to update in case it exists.
+     */
+    where: ConnectedAccountWhereUniqueInput
+    /**
+     * In case the ConnectedAccount found by the `where` argument doesn't exist, create a new ConnectedAccount with this data.
+     */
+    create: XOR<ConnectedAccountCreateInput, ConnectedAccountUncheckedCreateInput>
+    /**
+     * In case the ConnectedAccount was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConnectedAccountUpdateInput, ConnectedAccountUncheckedUpdateInput>
+  }
+
+  /**
+   * ConnectedAccount delete
+   */
+  export type ConnectedAccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+    /**
+     * Filter which ConnectedAccount to delete.
+     */
+    where: ConnectedAccountWhereUniqueInput
+  }
+
+  /**
+   * ConnectedAccount deleteMany
+   */
+  export type ConnectedAccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConnectedAccounts to delete
+     */
+    where?: ConnectedAccountWhereInput
+    /**
+     * Limit how many ConnectedAccounts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConnectedAccount.smtpAccounts
+   */
+  export type ConnectedAccount$smtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SmtpAccount
+     */
+    select?: SmtpAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SmtpAccount
+     */
+    omit?: SmtpAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SmtpAccountInclude<ExtArgs> | null
+    where?: SmtpAccountWhereInput
+    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
+    cursor?: SmtpAccountWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ConnectedAccount without action
+   */
+  export type ConnectedAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConnectedAccount
+     */
+    select?: ConnectedAccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConnectedAccount
+     */
+    omit?: ConnectedAccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectedAccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Account
+   */
+
+  export type AggregateAccount = {
+    _count: AccountCountAggregateOutputType | null
+    _min: AccountMinAggregateOutputType | null
+    _max: AccountMaxAggregateOutputType | null
+  }
+
+  export type AccountMinAggregateOutputType = {
+    id: string | null
+    displayName: string | null
+    displayImage: string | null
+    neupid: string | null
+    status: string | null
+  }
+
+  export type AccountMaxAggregateOutputType = {
+    id: string | null
+    displayName: string | null
+    displayImage: string | null
+    neupid: string | null
+    status: string | null
+  }
+
+  export type AccountCountAggregateOutputType = {
+    id: number
+    displayName: number
+    displayImage: number
+    neupid: number
+    status: number
+    _all: number
+  }
+
+
+  export type AccountMinAggregateInputType = {
+    id?: true
+    displayName?: true
+    displayImage?: true
+    neupid?: true
     status?: true
   }
 
   export type AccountMaxAggregateInputType = {
     id?: true
-    connectionId?: true
-    neupid?: true
     displayName?: true
     displayImage?: true
-    lastActive?: true
-    lastSynced?: true
+    neupid?: true
     status?: true
   }
 
   export type AccountCountAggregateInputType = {
     id?: true
-    connectionId?: true
-    neupid?: true
     displayName?: true
     displayImage?: true
-    lastActive?: true
-    lastSynced?: true
+    neupid?: true
     status?: true
     _all?: true
   }
@@ -1390,12 +2960,9 @@ export namespace Prisma {
 
   export type AccountGroupByOutputType = {
     id: string
-    connectionId: string
-    neupid: string
     displayName: string
     displayImage: string | null
-    lastActive: Date | null
-    lastSynced: Date | null
+    neupid: string
     status: string
     _count: AccountCountAggregateOutputType | null
     _min: AccountMinAggregateOutputType | null
@@ -1418,53 +2985,41 @@ export namespace Prisma {
 
   export type AccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    connectionId?: boolean
-    neupid?: boolean
     displayName?: boolean
     displayImage?: boolean
-    lastActive?: boolean
-    lastSynced?: boolean
+    neupid?: boolean
     status?: boolean
-    smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
+    emailAddresses?: boolean | Account$emailAddressesArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    connectionId?: boolean
-    neupid?: boolean
     displayName?: boolean
     displayImage?: boolean
-    lastActive?: boolean
-    lastSynced?: boolean
+    neupid?: boolean
     status?: boolean
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    connectionId?: boolean
-    neupid?: boolean
     displayName?: boolean
     displayImage?: boolean
-    lastActive?: boolean
-    lastSynced?: boolean
+    neupid?: boolean
     status?: boolean
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectScalar = {
     id?: boolean
-    connectionId?: boolean
-    neupid?: boolean
     displayName?: boolean
     displayImage?: boolean
-    lastActive?: boolean
-    lastSynced?: boolean
+    neupid?: boolean
     status?: boolean
   }
 
-  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "connectionId" | "neupid" | "displayName" | "displayImage" | "lastActive" | "lastSynced" | "status", ExtArgs["result"]["account"]>
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "displayImage" | "neupid" | "status", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    smtpAccounts?: boolean | Account$smtpAccountsArgs<ExtArgs>
+    emailAddresses?: boolean | Account$emailAddressesArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1473,16 +3028,13 @@ export namespace Prisma {
   export type $AccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Account"
     objects: {
-      smtpAccounts: Prisma.$SmtpAccountPayload<ExtArgs>[]
+      emailAddresses: Prisma.$EmailAddressPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      connectionId: string
-      neupid: string
       displayName: string
       displayImage: string | null
-      lastActive: Date | null
-      lastSynced: Date | null
+      neupid: string
       status: string
     }, ExtArgs["result"]["account"]>
     composites: {}
@@ -1878,7 +3430,7 @@ export namespace Prisma {
    */
   export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    smtpAccounts<T extends Account$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    emailAddresses<T extends Account$emailAddressesArgs<ExtArgs> = {}>(args?: Subset<T, Account$emailAddressesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1909,12 +3461,9 @@ export namespace Prisma {
    */
   interface AccountFieldRefs {
     readonly id: FieldRef<"Account", 'String'>
-    readonly connectionId: FieldRef<"Account", 'String'>
-    readonly neupid: FieldRef<"Account", 'String'>
     readonly displayName: FieldRef<"Account", 'String'>
     readonly displayImage: FieldRef<"Account", 'String'>
-    readonly lastActive: FieldRef<"Account", 'DateTime'>
-    readonly lastSynced: FieldRef<"Account", 'DateTime'>
+    readonly neupid: FieldRef<"Account", 'String'>
     readonly status: FieldRef<"Account", 'String'>
   }
     
@@ -2309,27 +3858,27 @@ export namespace Prisma {
   }
 
   /**
-   * Account.smtpAccounts
+   * Account.emailAddresses
    */
-  export type Account$smtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Account$emailAddressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the SmtpAccount
+     * Select specific fields to fetch from the EmailAddress
      */
-    select?: SmtpAccountSelect<ExtArgs> | null
+    select?: EmailAddressSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the SmtpAccount
+     * Omit specific fields from the EmailAddress
      */
-    omit?: SmtpAccountOmit<ExtArgs> | null
+    omit?: EmailAddressOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SmtpAccountInclude<ExtArgs> | null
-    where?: SmtpAccountWhereInput
-    orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
-    cursor?: SmtpAccountWhereUniqueInput
+    include?: EmailAddressInclude<ExtArgs> | null
+    where?: EmailAddressWhereInput
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    cursor?: EmailAddressWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+    distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
   }
 
   /**
@@ -2348,6 +3897,3310 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Domain
+   */
+
+  export type AggregateDomain = {
+    _count: DomainCountAggregateOutputType | null
+    _min: DomainMinAggregateOutputType | null
+    _max: DomainMaxAggregateOutputType | null
+  }
+
+  export type DomainMinAggregateOutputType = {
+    id: string | null
+    domainName: string | null
+    status: string | null
+  }
+
+  export type DomainMaxAggregateOutputType = {
+    id: string | null
+    domainName: string | null
+    status: string | null
+  }
+
+  export type DomainCountAggregateOutputType = {
+    id: number
+    domainName: number
+    status: number
+    _all: number
+  }
+
+
+  export type DomainMinAggregateInputType = {
+    id?: true
+    domainName?: true
+    status?: true
+  }
+
+  export type DomainMaxAggregateInputType = {
+    id?: true
+    domainName?: true
+    status?: true
+  }
+
+  export type DomainCountAggregateInputType = {
+    id?: true
+    domainName?: true
+    status?: true
+    _all?: true
+  }
+
+  export type DomainAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Domain to aggregate.
+     */
+    where?: DomainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Domains to fetch.
+     */
+    orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Domains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Domains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Domains
+    **/
+    _count?: true | DomainCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainMaxAggregateInputType
+  }
+
+  export type GetDomainAggregateType<T extends DomainAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomain]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomain[P]>
+      : GetScalarType<T[P], AggregateDomain[P]>
+  }
+
+
+
+
+  export type DomainGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainWhereInput
+    orderBy?: DomainOrderByWithAggregationInput | DomainOrderByWithAggregationInput[]
+    by: DomainScalarFieldEnum[] | DomainScalarFieldEnum
+    having?: DomainScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainCountAggregateInputType | true
+    _min?: DomainMinAggregateInputType
+    _max?: DomainMaxAggregateInputType
+  }
+
+  export type DomainGroupByOutputType = {
+    id: string
+    domainName: string
+    status: string
+    _count: DomainCountAggregateOutputType | null
+    _min: DomainMinAggregateOutputType | null
+    _max: DomainMaxAggregateOutputType | null
+  }
+
+  type GetDomainGroupByPayload<T extends DomainGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    domainName?: boolean
+    status?: boolean
+    emailAddresses?: boolean | Domain$emailAddressesArgs<ExtArgs>
+    _count?: boolean | DomainCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["domain"]>
+
+  export type DomainSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    domainName?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["domain"]>
+
+  export type DomainSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    domainName?: boolean
+    status?: boolean
+  }, ExtArgs["result"]["domain"]>
+
+  export type DomainSelectScalar = {
+    id?: boolean
+    domainName?: boolean
+    status?: boolean
+  }
+
+  export type DomainOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "domainName" | "status", ExtArgs["result"]["domain"]>
+  export type DomainInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailAddresses?: boolean | Domain$emailAddressesArgs<ExtArgs>
+    _count?: boolean | DomainCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type DomainIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type DomainIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $DomainPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Domain"
+    objects: {
+      emailAddresses: Prisma.$EmailAddressPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      domainName: string
+      status: string
+    }, ExtArgs["result"]["domain"]>
+    composites: {}
+  }
+
+  type DomainGetPayload<S extends boolean | null | undefined | DomainDefaultArgs> = $Result.GetResult<Prisma.$DomainPayload, S>
+
+  type DomainCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DomainFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DomainCountAggregateInputType | true
+    }
+
+  export interface DomainDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Domain'], meta: { name: 'Domain' } }
+    /**
+     * Find zero or one Domain that matches the filter.
+     * @param {DomainFindUniqueArgs} args - Arguments to find a Domain
+     * @example
+     * // Get one Domain
+     * const domain = await prisma.domain.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainFindUniqueArgs>(args: SelectSubset<T, DomainFindUniqueArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Domain that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DomainFindUniqueOrThrowArgs} args - Arguments to find a Domain
+     * @example
+     * // Get one Domain
+     * const domain = await prisma.domain.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Domain that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainFindFirstArgs} args - Arguments to find a Domain
+     * @example
+     * // Get one Domain
+     * const domain = await prisma.domain.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainFindFirstArgs>(args?: SelectSubset<T, DomainFindFirstArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Domain that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainFindFirstOrThrowArgs} args - Arguments to find a Domain
+     * @example
+     * // Get one Domain
+     * const domain = await prisma.domain.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Domains that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Domains
+     * const domains = await prisma.domain.findMany()
+     * 
+     * // Get first 10 Domains
+     * const domains = await prisma.domain.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const domainWithIdOnly = await prisma.domain.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DomainFindManyArgs>(args?: SelectSubset<T, DomainFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Domain.
+     * @param {DomainCreateArgs} args - Arguments to create a Domain.
+     * @example
+     * // Create one Domain
+     * const Domain = await prisma.domain.create({
+     *   data: {
+     *     // ... data to create a Domain
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainCreateArgs>(args: SelectSubset<T, DomainCreateArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Domains.
+     * @param {DomainCreateManyArgs} args - Arguments to create many Domains.
+     * @example
+     * // Create many Domains
+     * const domain = await prisma.domain.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainCreateManyArgs>(args?: SelectSubset<T, DomainCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Domains and returns the data saved in the database.
+     * @param {DomainCreateManyAndReturnArgs} args - Arguments to create many Domains.
+     * @example
+     * // Create many Domains
+     * const domain = await prisma.domain.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Domains and only return the `id`
+     * const domainWithIdOnly = await prisma.domain.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Domain.
+     * @param {DomainDeleteArgs} args - Arguments to delete one Domain.
+     * @example
+     * // Delete one Domain
+     * const Domain = await prisma.domain.delete({
+     *   where: {
+     *     // ... filter to delete one Domain
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainDeleteArgs>(args: SelectSubset<T, DomainDeleteArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Domain.
+     * @param {DomainUpdateArgs} args - Arguments to update one Domain.
+     * @example
+     * // Update one Domain
+     * const domain = await prisma.domain.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainUpdateArgs>(args: SelectSubset<T, DomainUpdateArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Domains.
+     * @param {DomainDeleteManyArgs} args - Arguments to filter Domains to delete.
+     * @example
+     * // Delete a few Domains
+     * const { count } = await prisma.domain.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainDeleteManyArgs>(args?: SelectSubset<T, DomainDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Domains.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Domains
+     * const domain = await prisma.domain.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainUpdateManyArgs>(args: SelectSubset<T, DomainUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Domains and returns the data updated in the database.
+     * @param {DomainUpdateManyAndReturnArgs} args - Arguments to update many Domains.
+     * @example
+     * // Update many Domains
+     * const domain = await prisma.domain.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Domains and only return the `id`
+     * const domainWithIdOnly = await prisma.domain.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DomainUpdateManyAndReturnArgs>(args: SelectSubset<T, DomainUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Domain.
+     * @param {DomainUpsertArgs} args - Arguments to update or create a Domain.
+     * @example
+     * // Update or create a Domain
+     * const domain = await prisma.domain.upsert({
+     *   create: {
+     *     // ... data to create a Domain
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Domain we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainUpsertArgs>(args: SelectSubset<T, DomainUpsertArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Domains.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainCountArgs} args - Arguments to filter Domains to count.
+     * @example
+     * // Count the number of Domains
+     * const count = await prisma.domain.count({
+     *   where: {
+     *     // ... the filter for the Domains we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainCountArgs>(
+      args?: Subset<T, DomainCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Domain.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainAggregateArgs>(args: Subset<T, DomainAggregateArgs>): Prisma.PrismaPromise<GetDomainAggregateType<T>>
+
+    /**
+     * Group by Domain.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainGroupByArgs['orderBy'] }
+        : { orderBy?: DomainGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Domain model
+   */
+  readonly fields: DomainFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Domain.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    emailAddresses<T extends Domain$emailAddressesArgs<ExtArgs> = {}>(args?: Subset<T, Domain$emailAddressesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Domain model
+   */
+  interface DomainFieldRefs {
+    readonly id: FieldRef<"Domain", 'String'>
+    readonly domainName: FieldRef<"Domain", 'String'>
+    readonly status: FieldRef<"Domain", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Domain findUnique
+   */
+  export type DomainFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter, which Domain to fetch.
+     */
+    where: DomainWhereUniqueInput
+  }
+
+  /**
+   * Domain findUniqueOrThrow
+   */
+  export type DomainFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter, which Domain to fetch.
+     */
+    where: DomainWhereUniqueInput
+  }
+
+  /**
+   * Domain findFirst
+   */
+  export type DomainFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter, which Domain to fetch.
+     */
+    where?: DomainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Domains to fetch.
+     */
+    orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Domains.
+     */
+    cursor?: DomainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Domains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Domains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Domains.
+     */
+    distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
+  }
+
+  /**
+   * Domain findFirstOrThrow
+   */
+  export type DomainFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter, which Domain to fetch.
+     */
+    where?: DomainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Domains to fetch.
+     */
+    orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Domains.
+     */
+    cursor?: DomainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Domains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Domains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Domains.
+     */
+    distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
+  }
+
+  /**
+   * Domain findMany
+   */
+  export type DomainFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter, which Domains to fetch.
+     */
+    where?: DomainWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Domains to fetch.
+     */
+    orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Domains.
+     */
+    cursor?: DomainWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Domains from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Domains.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Domains.
+     */
+    distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
+  }
+
+  /**
+   * Domain create
+   */
+  export type DomainCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Domain.
+     */
+    data: XOR<DomainCreateInput, DomainUncheckedCreateInput>
+  }
+
+  /**
+   * Domain createMany
+   */
+  export type DomainCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Domains.
+     */
+    data: DomainCreateManyInput | DomainCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Domain createManyAndReturn
+   */
+  export type DomainCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * The data used to create many Domains.
+     */
+    data: DomainCreateManyInput | DomainCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Domain update
+   */
+  export type DomainUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Domain.
+     */
+    data: XOR<DomainUpdateInput, DomainUncheckedUpdateInput>
+    /**
+     * Choose, which Domain to update.
+     */
+    where: DomainWhereUniqueInput
+  }
+
+  /**
+   * Domain updateMany
+   */
+  export type DomainUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Domains.
+     */
+    data: XOR<DomainUpdateManyMutationInput, DomainUncheckedUpdateManyInput>
+    /**
+     * Filter which Domains to update
+     */
+    where?: DomainWhereInput
+    /**
+     * Limit how many Domains to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Domain updateManyAndReturn
+   */
+  export type DomainUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * The data used to update Domains.
+     */
+    data: XOR<DomainUpdateManyMutationInput, DomainUncheckedUpdateManyInput>
+    /**
+     * Filter which Domains to update
+     */
+    where?: DomainWhereInput
+    /**
+     * Limit how many Domains to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Domain upsert
+   */
+  export type DomainUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Domain to update in case it exists.
+     */
+    where: DomainWhereUniqueInput
+    /**
+     * In case the Domain found by the `where` argument doesn't exist, create a new Domain with this data.
+     */
+    create: XOR<DomainCreateInput, DomainUncheckedCreateInput>
+    /**
+     * In case the Domain was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainUpdateInput, DomainUncheckedUpdateInput>
+  }
+
+  /**
+   * Domain delete
+   */
+  export type DomainDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+    /**
+     * Filter which Domain to delete.
+     */
+    where: DomainWhereUniqueInput
+  }
+
+  /**
+   * Domain deleteMany
+   */
+  export type DomainDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Domains to delete
+     */
+    where?: DomainWhereInput
+    /**
+     * Limit how many Domains to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Domain.emailAddresses
+   */
+  export type Domain$emailAddressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    where?: EmailAddressWhereInput
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    cursor?: EmailAddressWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
+  }
+
+  /**
+   * Domain without action
+   */
+  export type DomainDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Domain
+     */
+    select?: DomainSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Domain
+     */
+    omit?: DomainOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DomainInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmailAddress
+   */
+
+  export type AggregateEmailAddress = {
+    _count: EmailAddressCountAggregateOutputType | null
+    _min: EmailAddressMinAggregateOutputType | null
+    _max: EmailAddressMaxAggregateOutputType | null
+  }
+
+  export type EmailAddressMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    domainId: string | null
+    accountId: string | null
+    status: string | null
+  }
+
+  export type EmailAddressMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    domainId: string | null
+    accountId: string | null
+    status: string | null
+  }
+
+  export type EmailAddressCountAggregateOutputType = {
+    id: number
+    email: number
+    domainId: number
+    accountId: number
+    status: number
+    _all: number
+  }
+
+
+  export type EmailAddressMinAggregateInputType = {
+    id?: true
+    email?: true
+    domainId?: true
+    accountId?: true
+    status?: true
+  }
+
+  export type EmailAddressMaxAggregateInputType = {
+    id?: true
+    email?: true
+    domainId?: true
+    accountId?: true
+    status?: true
+  }
+
+  export type EmailAddressCountAggregateInputType = {
+    id?: true
+    email?: true
+    domainId?: true
+    accountId?: true
+    status?: true
+    _all?: true
+  }
+
+  export type EmailAddressAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailAddress to aggregate.
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailAddresses to fetch.
+     */
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmailAddressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailAddresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailAddresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmailAddresses
+    **/
+    _count?: true | EmailAddressCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmailAddressMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmailAddressMaxAggregateInputType
+  }
+
+  export type GetEmailAddressAggregateType<T extends EmailAddressAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmailAddress]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmailAddress[P]>
+      : GetScalarType<T[P], AggregateEmailAddress[P]>
+  }
+
+
+
+
+  export type EmailAddressGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailAddressWhereInput
+    orderBy?: EmailAddressOrderByWithAggregationInput | EmailAddressOrderByWithAggregationInput[]
+    by: EmailAddressScalarFieldEnum[] | EmailAddressScalarFieldEnum
+    having?: EmailAddressScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmailAddressCountAggregateInputType | true
+    _min?: EmailAddressMinAggregateInputType
+    _max?: EmailAddressMaxAggregateInputType
+  }
+
+  export type EmailAddressGroupByOutputType = {
+    id: string
+    email: string
+    domainId: string
+    accountId: string | null
+    status: string
+    _count: EmailAddressCountAggregateOutputType | null
+    _min: EmailAddressMinAggregateOutputType | null
+    _max: EmailAddressMaxAggregateOutputType | null
+  }
+
+  type GetEmailAddressGroupByPayload<T extends EmailAddressGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmailAddressGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmailAddressGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmailAddressGroupByOutputType[P]>
+            : GetScalarType<T[P], EmailAddressGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmailAddressSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    domainId?: boolean
+    accountId?: boolean
+    status?: boolean
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+    emailMessages?: boolean | EmailAddress$emailMessagesArgs<ExtArgs>
+    _count?: boolean | EmailAddressCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["emailAddress"]>
+
+  export type EmailAddressSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    domainId?: boolean
+    accountId?: boolean
+    status?: boolean
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+  }, ExtArgs["result"]["emailAddress"]>
+
+  export type EmailAddressSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    domainId?: boolean
+    accountId?: boolean
+    status?: boolean
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+  }, ExtArgs["result"]["emailAddress"]>
+
+  export type EmailAddressSelectScalar = {
+    id?: boolean
+    email?: boolean
+    domainId?: boolean
+    accountId?: boolean
+    status?: boolean
+  }
+
+  export type EmailAddressOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "domainId" | "accountId" | "status", ExtArgs["result"]["emailAddress"]>
+  export type EmailAddressInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+    emailMessages?: boolean | EmailAddress$emailMessagesArgs<ExtArgs>
+    _count?: boolean | EmailAddressCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EmailAddressIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+  }
+  export type EmailAddressIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    domain?: boolean | DomainDefaultArgs<ExtArgs>
+    account?: boolean | EmailAddress$accountArgs<ExtArgs>
+  }
+
+  export type $EmailAddressPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmailAddress"
+    objects: {
+      domain: Prisma.$DomainPayload<ExtArgs>
+      account: Prisma.$AccountPayload<ExtArgs> | null
+      emailMessages: Prisma.$EmailMessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      domainId: string
+      accountId: string | null
+      status: string
+    }, ExtArgs["result"]["emailAddress"]>
+    composites: {}
+  }
+
+  type EmailAddressGetPayload<S extends boolean | null | undefined | EmailAddressDefaultArgs> = $Result.GetResult<Prisma.$EmailAddressPayload, S>
+
+  type EmailAddressCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmailAddressFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmailAddressCountAggregateInputType | true
+    }
+
+  export interface EmailAddressDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailAddress'], meta: { name: 'EmailAddress' } }
+    /**
+     * Find zero or one EmailAddress that matches the filter.
+     * @param {EmailAddressFindUniqueArgs} args - Arguments to find a EmailAddress
+     * @example
+     * // Get one EmailAddress
+     * const emailAddress = await prisma.emailAddress.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmailAddressFindUniqueArgs>(args: SelectSubset<T, EmailAddressFindUniqueArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmailAddress that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmailAddressFindUniqueOrThrowArgs} args - Arguments to find a EmailAddress
+     * @example
+     * // Get one EmailAddress
+     * const emailAddress = await prisma.emailAddress.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmailAddressFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailAddressFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailAddress that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressFindFirstArgs} args - Arguments to find a EmailAddress
+     * @example
+     * // Get one EmailAddress
+     * const emailAddress = await prisma.emailAddress.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmailAddressFindFirstArgs>(args?: SelectSubset<T, EmailAddressFindFirstArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailAddress that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressFindFirstOrThrowArgs} args - Arguments to find a EmailAddress
+     * @example
+     * // Get one EmailAddress
+     * const emailAddress = await prisma.emailAddress.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmailAddressFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailAddressFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmailAddresses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmailAddresses
+     * const emailAddresses = await prisma.emailAddress.findMany()
+     * 
+     * // Get first 10 EmailAddresses
+     * const emailAddresses = await prisma.emailAddress.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const emailAddressWithIdOnly = await prisma.emailAddress.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmailAddressFindManyArgs>(args?: SelectSubset<T, EmailAddressFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmailAddress.
+     * @param {EmailAddressCreateArgs} args - Arguments to create a EmailAddress.
+     * @example
+     * // Create one EmailAddress
+     * const EmailAddress = await prisma.emailAddress.create({
+     *   data: {
+     *     // ... data to create a EmailAddress
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmailAddressCreateArgs>(args: SelectSubset<T, EmailAddressCreateArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmailAddresses.
+     * @param {EmailAddressCreateManyArgs} args - Arguments to create many EmailAddresses.
+     * @example
+     * // Create many EmailAddresses
+     * const emailAddress = await prisma.emailAddress.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmailAddressCreateManyArgs>(args?: SelectSubset<T, EmailAddressCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmailAddresses and returns the data saved in the database.
+     * @param {EmailAddressCreateManyAndReturnArgs} args - Arguments to create many EmailAddresses.
+     * @example
+     * // Create many EmailAddresses
+     * const emailAddress = await prisma.emailAddress.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmailAddresses and only return the `id`
+     * const emailAddressWithIdOnly = await prisma.emailAddress.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmailAddressCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailAddressCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmailAddress.
+     * @param {EmailAddressDeleteArgs} args - Arguments to delete one EmailAddress.
+     * @example
+     * // Delete one EmailAddress
+     * const EmailAddress = await prisma.emailAddress.delete({
+     *   where: {
+     *     // ... filter to delete one EmailAddress
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmailAddressDeleteArgs>(args: SelectSubset<T, EmailAddressDeleteArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmailAddress.
+     * @param {EmailAddressUpdateArgs} args - Arguments to update one EmailAddress.
+     * @example
+     * // Update one EmailAddress
+     * const emailAddress = await prisma.emailAddress.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmailAddressUpdateArgs>(args: SelectSubset<T, EmailAddressUpdateArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmailAddresses.
+     * @param {EmailAddressDeleteManyArgs} args - Arguments to filter EmailAddresses to delete.
+     * @example
+     * // Delete a few EmailAddresses
+     * const { count } = await prisma.emailAddress.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmailAddressDeleteManyArgs>(args?: SelectSubset<T, EmailAddressDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailAddresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmailAddresses
+     * const emailAddress = await prisma.emailAddress.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmailAddressUpdateManyArgs>(args: SelectSubset<T, EmailAddressUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailAddresses and returns the data updated in the database.
+     * @param {EmailAddressUpdateManyAndReturnArgs} args - Arguments to update many EmailAddresses.
+     * @example
+     * // Update many EmailAddresses
+     * const emailAddress = await prisma.emailAddress.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmailAddresses and only return the `id`
+     * const emailAddressWithIdOnly = await prisma.emailAddress.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmailAddressUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailAddressUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmailAddress.
+     * @param {EmailAddressUpsertArgs} args - Arguments to update or create a EmailAddress.
+     * @example
+     * // Update or create a EmailAddress
+     * const emailAddress = await prisma.emailAddress.upsert({
+     *   create: {
+     *     // ... data to create a EmailAddress
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmailAddress we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmailAddressUpsertArgs>(args: SelectSubset<T, EmailAddressUpsertArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmailAddresses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressCountArgs} args - Arguments to filter EmailAddresses to count.
+     * @example
+     * // Count the number of EmailAddresses
+     * const count = await prisma.emailAddress.count({
+     *   where: {
+     *     // ... the filter for the EmailAddresses we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmailAddressCountArgs>(
+      args?: Subset<T, EmailAddressCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmailAddressCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmailAddress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmailAddressAggregateArgs>(args: Subset<T, EmailAddressAggregateArgs>): Prisma.PrismaPromise<GetEmailAddressAggregateType<T>>
+
+    /**
+     * Group by EmailAddress.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailAddressGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmailAddressGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmailAddressGroupByArgs['orderBy'] }
+        : { orderBy?: EmailAddressGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmailAddressGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailAddressGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmailAddress model
+   */
+  readonly fields: EmailAddressFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmailAddress.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmailAddressClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    domain<T extends DomainDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DomainDefaultArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    account<T extends EmailAddress$accountArgs<ExtArgs> = {}>(args?: Subset<T, EmailAddress$accountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    emailMessages<T extends EmailAddress$emailMessagesArgs<ExtArgs> = {}>(args?: Subset<T, EmailAddress$emailMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmailAddress model
+   */
+  interface EmailAddressFieldRefs {
+    readonly id: FieldRef<"EmailAddress", 'String'>
+    readonly email: FieldRef<"EmailAddress", 'String'>
+    readonly domainId: FieldRef<"EmailAddress", 'String'>
+    readonly accountId: FieldRef<"EmailAddress", 'String'>
+    readonly status: FieldRef<"EmailAddress", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmailAddress findUnique
+   */
+  export type EmailAddressFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailAddress to fetch.
+     */
+    where: EmailAddressWhereUniqueInput
+  }
+
+  /**
+   * EmailAddress findUniqueOrThrow
+   */
+  export type EmailAddressFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailAddress to fetch.
+     */
+    where: EmailAddressWhereUniqueInput
+  }
+
+  /**
+   * EmailAddress findFirst
+   */
+  export type EmailAddressFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailAddress to fetch.
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailAddresses to fetch.
+     */
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailAddresses.
+     */
+    cursor?: EmailAddressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailAddresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailAddresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailAddresses.
+     */
+    distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
+  }
+
+  /**
+   * EmailAddress findFirstOrThrow
+   */
+  export type EmailAddressFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailAddress to fetch.
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailAddresses to fetch.
+     */
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailAddresses.
+     */
+    cursor?: EmailAddressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailAddresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailAddresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailAddresses.
+     */
+    distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
+  }
+
+  /**
+   * EmailAddress findMany
+   */
+  export type EmailAddressFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailAddresses to fetch.
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailAddresses to fetch.
+     */
+    orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmailAddresses.
+     */
+    cursor?: EmailAddressWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailAddresses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailAddresses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailAddresses.
+     */
+    distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
+  }
+
+  /**
+   * EmailAddress create
+   */
+  export type EmailAddressCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmailAddress.
+     */
+    data: XOR<EmailAddressCreateInput, EmailAddressUncheckedCreateInput>
+  }
+
+  /**
+   * EmailAddress createMany
+   */
+  export type EmailAddressCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmailAddresses.
+     */
+    data: EmailAddressCreateManyInput | EmailAddressCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailAddress createManyAndReturn
+   */
+  export type EmailAddressCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmailAddresses.
+     */
+    data: EmailAddressCreateManyInput | EmailAddressCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailAddress update
+   */
+  export type EmailAddressUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmailAddress.
+     */
+    data: XOR<EmailAddressUpdateInput, EmailAddressUncheckedUpdateInput>
+    /**
+     * Choose, which EmailAddress to update.
+     */
+    where: EmailAddressWhereUniqueInput
+  }
+
+  /**
+   * EmailAddress updateMany
+   */
+  export type EmailAddressUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmailAddresses.
+     */
+    data: XOR<EmailAddressUpdateManyMutationInput, EmailAddressUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailAddresses to update
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * Limit how many EmailAddresses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailAddress updateManyAndReturn
+   */
+  export type EmailAddressUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * The data used to update EmailAddresses.
+     */
+    data: XOR<EmailAddressUpdateManyMutationInput, EmailAddressUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailAddresses to update
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * Limit how many EmailAddresses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailAddress upsert
+   */
+  export type EmailAddressUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmailAddress to update in case it exists.
+     */
+    where: EmailAddressWhereUniqueInput
+    /**
+     * In case the EmailAddress found by the `where` argument doesn't exist, create a new EmailAddress with this data.
+     */
+    create: XOR<EmailAddressCreateInput, EmailAddressUncheckedCreateInput>
+    /**
+     * In case the EmailAddress was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmailAddressUpdateInput, EmailAddressUncheckedUpdateInput>
+  }
+
+  /**
+   * EmailAddress delete
+   */
+  export type EmailAddressDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    /**
+     * Filter which EmailAddress to delete.
+     */
+    where: EmailAddressWhereUniqueInput
+  }
+
+  /**
+   * EmailAddress deleteMany
+   */
+  export type EmailAddressDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailAddresses to delete
+     */
+    where?: EmailAddressWhereInput
+    /**
+     * Limit how many EmailAddresses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailAddress.account
+   */
+  export type EmailAddress$accountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+  }
+
+  /**
+   * EmailAddress.emailMessages
+   */
+  export type EmailAddress$emailMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    where?: EmailMessageWhereInput
+    orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
+    cursor?: EmailMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * EmailAddress without action
+   */
+  export type EmailAddressDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmailMessage
+   */
+
+  export type AggregateEmailMessage = {
+    _count: EmailMessageCountAggregateOutputType | null
+    _min: EmailMessageMinAggregateOutputType | null
+    _max: EmailMessageMaxAggregateOutputType | null
+  }
+
+  export type EmailMessageMinAggregateOutputType = {
+    id: string | null
+    emailId: string | null
+    subject: string | null
+    body: string | null
+    status: $Enums.EmailMessageStatus | null
+    mailerIdentifier: string | null
+    receivedAt: Date | null
+  }
+
+  export type EmailMessageMaxAggregateOutputType = {
+    id: string | null
+    emailId: string | null
+    subject: string | null
+    body: string | null
+    status: $Enums.EmailMessageStatus | null
+    mailerIdentifier: string | null
+    receivedAt: Date | null
+  }
+
+  export type EmailMessageCountAggregateOutputType = {
+    id: number
+    emailId: number
+    subject: number
+    body: number
+    attachments: number
+    senderMeta: number
+    recipientMeta: number
+    status: number
+    mailerIdentifier: number
+    receivedAt: number
+    _all: number
+  }
+
+
+  export type EmailMessageMinAggregateInputType = {
+    id?: true
+    emailId?: true
+    subject?: true
+    body?: true
+    status?: true
+    mailerIdentifier?: true
+    receivedAt?: true
+  }
+
+  export type EmailMessageMaxAggregateInputType = {
+    id?: true
+    emailId?: true
+    subject?: true
+    body?: true
+    status?: true
+    mailerIdentifier?: true
+    receivedAt?: true
+  }
+
+  export type EmailMessageCountAggregateInputType = {
+    id?: true
+    emailId?: true
+    subject?: true
+    body?: true
+    attachments?: true
+    senderMeta?: true
+    recipientMeta?: true
+    status?: true
+    mailerIdentifier?: true
+    receivedAt?: true
+    _all?: true
+  }
+
+  export type EmailMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailMessage to aggregate.
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailMessages to fetch.
+     */
+    orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmailMessages
+    **/
+    _count?: true | EmailMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmailMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmailMessageMaxAggregateInputType
+  }
+
+  export type GetEmailMessageAggregateType<T extends EmailMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmailMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmailMessage[P]>
+      : GetScalarType<T[P], AggregateEmailMessage[P]>
+  }
+
+
+
+
+  export type EmailMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailMessageWhereInput
+    orderBy?: EmailMessageOrderByWithAggregationInput | EmailMessageOrderByWithAggregationInput[]
+    by: EmailMessageScalarFieldEnum[] | EmailMessageScalarFieldEnum
+    having?: EmailMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmailMessageCountAggregateInputType | true
+    _min?: EmailMessageMinAggregateInputType
+    _max?: EmailMessageMaxAggregateInputType
+  }
+
+  export type EmailMessageGroupByOutputType = {
+    id: string
+    emailId: string | null
+    subject: string
+    body: string
+    attachments: JsonValue[]
+    senderMeta: JsonValue
+    recipientMeta: JsonValue
+    status: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt: Date
+    _count: EmailMessageCountAggregateOutputType | null
+    _min: EmailMessageMinAggregateOutputType | null
+    _max: EmailMessageMaxAggregateOutputType | null
+  }
+
+  type GetEmailMessageGroupByPayload<T extends EmailMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmailMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmailMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmailMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], EmailMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmailMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emailId?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    senderMeta?: boolean
+    recipientMeta?: boolean
+    status?: boolean
+    mailerIdentifier?: boolean
+    receivedAt?: boolean
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }, ExtArgs["result"]["emailMessage"]>
+
+  export type EmailMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emailId?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    senderMeta?: boolean
+    recipientMeta?: boolean
+    status?: boolean
+    mailerIdentifier?: boolean
+    receivedAt?: boolean
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }, ExtArgs["result"]["emailMessage"]>
+
+  export type EmailMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emailId?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    senderMeta?: boolean
+    recipientMeta?: boolean
+    status?: boolean
+    mailerIdentifier?: boolean
+    receivedAt?: boolean
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }, ExtArgs["result"]["emailMessage"]>
+
+  export type EmailMessageSelectScalar = {
+    id?: boolean
+    emailId?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    senderMeta?: boolean
+    recipientMeta?: boolean
+    status?: boolean
+    mailerIdentifier?: boolean
+    receivedAt?: boolean
+  }
+
+  export type EmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailId" | "subject" | "body" | "attachments" | "senderMeta" | "recipientMeta" | "status" | "mailerIdentifier" | "receivedAt", ExtArgs["result"]["emailMessage"]>
+  export type EmailMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }
+  export type EmailMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }
+  export type EmailMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
+  }
+
+  export type $EmailMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmailMessage"
+    objects: {
+      emailAddress: Prisma.$EmailAddressPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      emailId: string | null
+      subject: string
+      body: string
+      attachments: Prisma.JsonValue[]
+      senderMeta: Prisma.JsonValue
+      recipientMeta: Prisma.JsonValue
+      status: $Enums.EmailMessageStatus
+      mailerIdentifier: string
+      receivedAt: Date
+    }, ExtArgs["result"]["emailMessage"]>
+    composites: {}
+  }
+
+  type EmailMessageGetPayload<S extends boolean | null | undefined | EmailMessageDefaultArgs> = $Result.GetResult<Prisma.$EmailMessagePayload, S>
+
+  type EmailMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmailMessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmailMessageCountAggregateInputType | true
+    }
+
+  export interface EmailMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailMessage'], meta: { name: 'EmailMessage' } }
+    /**
+     * Find zero or one EmailMessage that matches the filter.
+     * @param {EmailMessageFindUniqueArgs} args - Arguments to find a EmailMessage
+     * @example
+     * // Get one EmailMessage
+     * const emailMessage = await prisma.emailMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmailMessageFindUniqueArgs>(args: SelectSubset<T, EmailMessageFindUniqueArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmailMessage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmailMessageFindUniqueOrThrowArgs} args - Arguments to find a EmailMessage
+     * @example
+     * // Get one EmailMessage
+     * const emailMessage = await prisma.emailMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmailMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageFindFirstArgs} args - Arguments to find a EmailMessage
+     * @example
+     * // Get one EmailMessage
+     * const emailMessage = await prisma.emailMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmailMessageFindFirstArgs>(args?: SelectSubset<T, EmailMessageFindFirstArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageFindFirstOrThrowArgs} args - Arguments to find a EmailMessage
+     * @example
+     * // Get one EmailMessage
+     * const emailMessage = await prisma.emailMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmailMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmailMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmailMessages
+     * const emailMessages = await prisma.emailMessage.findMany()
+     * 
+     * // Get first 10 EmailMessages
+     * const emailMessages = await prisma.emailMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const emailMessageWithIdOnly = await prisma.emailMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmailMessageFindManyArgs>(args?: SelectSubset<T, EmailMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmailMessage.
+     * @param {EmailMessageCreateArgs} args - Arguments to create a EmailMessage.
+     * @example
+     * // Create one EmailMessage
+     * const EmailMessage = await prisma.emailMessage.create({
+     *   data: {
+     *     // ... data to create a EmailMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmailMessageCreateArgs>(args: SelectSubset<T, EmailMessageCreateArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmailMessages.
+     * @param {EmailMessageCreateManyArgs} args - Arguments to create many EmailMessages.
+     * @example
+     * // Create many EmailMessages
+     * const emailMessage = await prisma.emailMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmailMessageCreateManyArgs>(args?: SelectSubset<T, EmailMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmailMessages and returns the data saved in the database.
+     * @param {EmailMessageCreateManyAndReturnArgs} args - Arguments to create many EmailMessages.
+     * @example
+     * // Create many EmailMessages
+     * const emailMessage = await prisma.emailMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmailMessages and only return the `id`
+     * const emailMessageWithIdOnly = await prisma.emailMessage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmailMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmailMessage.
+     * @param {EmailMessageDeleteArgs} args - Arguments to delete one EmailMessage.
+     * @example
+     * // Delete one EmailMessage
+     * const EmailMessage = await prisma.emailMessage.delete({
+     *   where: {
+     *     // ... filter to delete one EmailMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmailMessageDeleteArgs>(args: SelectSubset<T, EmailMessageDeleteArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmailMessage.
+     * @param {EmailMessageUpdateArgs} args - Arguments to update one EmailMessage.
+     * @example
+     * // Update one EmailMessage
+     * const emailMessage = await prisma.emailMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmailMessageUpdateArgs>(args: SelectSubset<T, EmailMessageUpdateArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmailMessages.
+     * @param {EmailMessageDeleteManyArgs} args - Arguments to filter EmailMessages to delete.
+     * @example
+     * // Delete a few EmailMessages
+     * const { count } = await prisma.emailMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmailMessageDeleteManyArgs>(args?: SelectSubset<T, EmailMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmailMessages
+     * const emailMessage = await prisma.emailMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmailMessageUpdateManyArgs>(args: SelectSubset<T, EmailMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailMessages and returns the data updated in the database.
+     * @param {EmailMessageUpdateManyAndReturnArgs} args - Arguments to update many EmailMessages.
+     * @example
+     * // Update many EmailMessages
+     * const emailMessage = await prisma.emailMessage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmailMessages and only return the `id`
+     * const emailMessageWithIdOnly = await prisma.emailMessage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmailMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmailMessage.
+     * @param {EmailMessageUpsertArgs} args - Arguments to update or create a EmailMessage.
+     * @example
+     * // Update or create a EmailMessage
+     * const emailMessage = await prisma.emailMessage.upsert({
+     *   create: {
+     *     // ... data to create a EmailMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmailMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmailMessageUpsertArgs>(args: SelectSubset<T, EmailMessageUpsertArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmailMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageCountArgs} args - Arguments to filter EmailMessages to count.
+     * @example
+     * // Count the number of EmailMessages
+     * const count = await prisma.emailMessage.count({
+     *   where: {
+     *     // ... the filter for the EmailMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmailMessageCountArgs>(
+      args?: Subset<T, EmailMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmailMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmailMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmailMessageAggregateArgs>(args: Subset<T, EmailMessageAggregateArgs>): Prisma.PrismaPromise<GetEmailMessageAggregateType<T>>
+
+    /**
+     * Group by EmailMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmailMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmailMessageGroupByArgs['orderBy'] }
+        : { orderBy?: EmailMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmailMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmailMessage model
+   */
+  readonly fields: EmailMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmailMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmailMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    emailAddress<T extends EmailMessage$emailAddressArgs<ExtArgs> = {}>(args?: Subset<T, EmailMessage$emailAddressArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmailMessage model
+   */
+  interface EmailMessageFieldRefs {
+    readonly id: FieldRef<"EmailMessage", 'String'>
+    readonly emailId: FieldRef<"EmailMessage", 'String'>
+    readonly subject: FieldRef<"EmailMessage", 'String'>
+    readonly body: FieldRef<"EmailMessage", 'String'>
+    readonly attachments: FieldRef<"EmailMessage", 'Json[]'>
+    readonly senderMeta: FieldRef<"EmailMessage", 'Json'>
+    readonly recipientMeta: FieldRef<"EmailMessage", 'Json'>
+    readonly status: FieldRef<"EmailMessage", 'EmailMessageStatus'>
+    readonly mailerIdentifier: FieldRef<"EmailMessage", 'String'>
+    readonly receivedAt: FieldRef<"EmailMessage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmailMessage findUnique
+   */
+  export type EmailMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailMessage to fetch.
+     */
+    where: EmailMessageWhereUniqueInput
+  }
+
+  /**
+   * EmailMessage findUniqueOrThrow
+   */
+  export type EmailMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailMessage to fetch.
+     */
+    where: EmailMessageWhereUniqueInput
+  }
+
+  /**
+   * EmailMessage findFirst
+   */
+  export type EmailMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailMessage to fetch.
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailMessages to fetch.
+     */
+    orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailMessages.
+     */
+    cursor?: EmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailMessages.
+     */
+    distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessage findFirstOrThrow
+   */
+  export type EmailMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailMessage to fetch.
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailMessages to fetch.
+     */
+    orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailMessages.
+     */
+    cursor?: EmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailMessages.
+     */
+    distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessage findMany
+   */
+  export type EmailMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailMessages to fetch.
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailMessages to fetch.
+     */
+    orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmailMessages.
+     */
+    cursor?: EmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailMessages.
+     */
+    distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessage create
+   */
+  export type EmailMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmailMessage.
+     */
+    data: XOR<EmailMessageCreateInput, EmailMessageUncheckedCreateInput>
+  }
+
+  /**
+   * EmailMessage createMany
+   */
+  export type EmailMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmailMessages.
+     */
+    data: EmailMessageCreateManyInput | EmailMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailMessage createManyAndReturn
+   */
+  export type EmailMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmailMessages.
+     */
+    data: EmailMessageCreateManyInput | EmailMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailMessage update
+   */
+  export type EmailMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmailMessage.
+     */
+    data: XOR<EmailMessageUpdateInput, EmailMessageUncheckedUpdateInput>
+    /**
+     * Choose, which EmailMessage to update.
+     */
+    where: EmailMessageWhereUniqueInput
+  }
+
+  /**
+   * EmailMessage updateMany
+   */
+  export type EmailMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmailMessages.
+     */
+    data: XOR<EmailMessageUpdateManyMutationInput, EmailMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailMessages to update
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * Limit how many EmailMessages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailMessage updateManyAndReturn
+   */
+  export type EmailMessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * The data used to update EmailMessages.
+     */
+    data: XOR<EmailMessageUpdateManyMutationInput, EmailMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailMessages to update
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * Limit how many EmailMessages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailMessage upsert
+   */
+  export type EmailMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmailMessage to update in case it exists.
+     */
+    where: EmailMessageWhereUniqueInput
+    /**
+     * In case the EmailMessage found by the `where` argument doesn't exist, create a new EmailMessage with this data.
+     */
+    create: XOR<EmailMessageCreateInput, EmailMessageUncheckedCreateInput>
+    /**
+     * In case the EmailMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmailMessageUpdateInput, EmailMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * EmailMessage delete
+   */
+  export type EmailMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter which EmailMessage to delete.
+     */
+    where: EmailMessageWhereUniqueInput
+  }
+
+  /**
+   * EmailMessage deleteMany
+   */
+  export type EmailMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailMessages to delete
+     */
+    where?: EmailMessageWhereInput
+    /**
+     * Limit how many EmailMessages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailMessage.emailAddress
+   */
+  export type EmailMessage$emailAddressArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailAddress
+     */
+    select?: EmailAddressSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailAddress
+     */
+    omit?: EmailAddressOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailAddressInclude<ExtArgs> | null
+    where?: EmailAddressWhereInput
+  }
+
+  /**
+   * EmailMessage without action
+   */
+  export type EmailMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessage
+     */
+    select?: EmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessage
+     */
+    omit?: EmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailMessageInclude<ExtArgs> | null
   }
 
 
@@ -4741,7 +9594,7 @@ export namespace Prisma {
     expiresOn?: boolean
     status?: boolean
     createdOn?: boolean
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["smtpAccount"]>
 
@@ -4753,7 +9606,7 @@ export namespace Prisma {
     expiresOn?: boolean
     status?: boolean
     createdOn?: boolean
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["smtpAccount"]>
 
@@ -4765,7 +9618,7 @@ export namespace Prisma {
     expiresOn?: boolean
     status?: boolean
     createdOn?: boolean
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["smtpAccount"]>
 
@@ -4781,22 +9634,22 @@ export namespace Prisma {
 
   export type SmtpAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "mailboxId" | "passphrase" | "expiresOn" | "status" | "createdOn", ExtArgs["result"]["smtpAccount"]>
   export type SmtpAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
   export type SmtpAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
   export type SmtpAccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | AccountDefaultArgs<ExtArgs>
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
     mailbox?: boolean | MailboxDefaultArgs<ExtArgs>
   }
 
   export type $SmtpAccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SmtpAccount"
     objects: {
-      account: Prisma.$AccountPayload<ExtArgs>
+      account: Prisma.$ConnectedAccountPayload<ExtArgs>
       mailbox: Prisma.$MailboxPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -5201,7 +10054,7 @@ export namespace Prisma {
    */
   export interface Prisma__SmtpAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    account<T extends ConnectedAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ConnectedAccountDefaultArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     mailbox<T extends MailboxDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MailboxDefaultArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -5672,7 +10525,7 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-  export const AccountScalarFieldEnum: {
+  export const ConnectedAccountScalarFieldEnum: {
     id: 'id',
     connectionId: 'connectionId',
     neupid: 'neupid',
@@ -5683,7 +10536,54 @@ export namespace Prisma {
     status: 'status'
   };
 
+  export type ConnectedAccountScalarFieldEnum = (typeof ConnectedAccountScalarFieldEnum)[keyof typeof ConnectedAccountScalarFieldEnum]
+
+
+  export const AccountScalarFieldEnum: {
+    id: 'id',
+    displayName: 'displayName',
+    displayImage: 'displayImage',
+    neupid: 'neupid',
+    status: 'status'
+  };
+
   export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+  export const DomainScalarFieldEnum: {
+    id: 'id',
+    domainName: 'domainName',
+    status: 'status'
+  };
+
+  export type DomainScalarFieldEnum = (typeof DomainScalarFieldEnum)[keyof typeof DomainScalarFieldEnum]
+
+
+  export const EmailAddressScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    domainId: 'domainId',
+    accountId: 'accountId',
+    status: 'status'
+  };
+
+  export type EmailAddressScalarFieldEnum = (typeof EmailAddressScalarFieldEnum)[keyof typeof EmailAddressScalarFieldEnum]
+
+
+  export const EmailMessageScalarFieldEnum: {
+    id: 'id',
+    emailId: 'emailId',
+    subject: 'subject',
+    body: 'body',
+    attachments: 'attachments',
+    senderMeta: 'senderMeta',
+    recipientMeta: 'recipientMeta',
+    status: 'status',
+    mailerIdentifier: 'mailerIdentifier',
+    receivedAt: 'receivedAt'
+  };
+
+  export type EmailMessageScalarFieldEnum = (typeof EmailMessageScalarFieldEnum)[keyof typeof EmailMessageScalarFieldEnum]
 
 
   export const MailboxScalarFieldEnum: {
@@ -5733,6 +10633,13 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
@@ -5747,6 +10654,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -5797,6 +10713,27 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmailMessageStatus'
+   */
+  export type EnumEmailMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmailMessageStatus[]'
+   */
+  export type ListEnumEmailMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -5813,22 +10750,22 @@ export namespace Prisma {
    */
 
 
-  export type AccountWhereInput = {
-    AND?: AccountWhereInput | AccountWhereInput[]
-    OR?: AccountWhereInput[]
-    NOT?: AccountWhereInput | AccountWhereInput[]
-    id?: StringFilter<"Account"> | string
-    connectionId?: StringFilter<"Account"> | string
-    neupid?: StringFilter<"Account"> | string
-    displayName?: StringFilter<"Account"> | string
-    displayImage?: StringNullableFilter<"Account"> | string | null
-    lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
-    lastSynced?: DateTimeNullableFilter<"Account"> | Date | string | null
-    status?: StringFilter<"Account"> | string
+  export type ConnectedAccountWhereInput = {
+    AND?: ConnectedAccountWhereInput | ConnectedAccountWhereInput[]
+    OR?: ConnectedAccountWhereInput[]
+    NOT?: ConnectedAccountWhereInput | ConnectedAccountWhereInput[]
+    id?: StringFilter<"ConnectedAccount"> | string
+    connectionId?: StringFilter<"ConnectedAccount"> | string
+    neupid?: StringFilter<"ConnectedAccount"> | string
+    displayName?: StringFilter<"ConnectedAccount"> | string
+    displayImage?: StringNullableFilter<"ConnectedAccount"> | string | null
+    lastActive?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
+    lastSynced?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
+    status?: StringFilter<"ConnectedAccount"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
   }
 
-  export type AccountOrderByWithRelationInput = {
+  export type ConnectedAccountOrderByWithRelationInput = {
     id?: SortOrder
     connectionId?: SortOrder
     neupid?: SortOrder
@@ -5840,22 +10777,22 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountOrderByRelationAggregateInput
   }
 
-  export type AccountWhereUniqueInput = Prisma.AtLeast<{
+  export type ConnectedAccountWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: AccountWhereInput | AccountWhereInput[]
-    OR?: AccountWhereInput[]
-    NOT?: AccountWhereInput | AccountWhereInput[]
-    connectionId?: StringFilter<"Account"> | string
-    neupid?: StringFilter<"Account"> | string
-    displayName?: StringFilter<"Account"> | string
-    displayImage?: StringNullableFilter<"Account"> | string | null
-    lastActive?: DateTimeNullableFilter<"Account"> | Date | string | null
-    lastSynced?: DateTimeNullableFilter<"Account"> | Date | string | null
-    status?: StringFilter<"Account"> | string
+    AND?: ConnectedAccountWhereInput | ConnectedAccountWhereInput[]
+    OR?: ConnectedAccountWhereInput[]
+    NOT?: ConnectedAccountWhereInput | ConnectedAccountWhereInput[]
+    connectionId?: StringFilter<"ConnectedAccount"> | string
+    neupid?: StringFilter<"ConnectedAccount"> | string
+    displayName?: StringFilter<"ConnectedAccount"> | string
+    displayImage?: StringNullableFilter<"ConnectedAccount"> | string | null
+    lastActive?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
+    lastSynced?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
+    status?: StringFilter<"ConnectedAccount"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
   }, "id">
 
-  export type AccountOrderByWithAggregationInput = {
+  export type ConnectedAccountOrderByWithAggregationInput = {
     id?: SortOrder
     connectionId?: SortOrder
     neupid?: SortOrder
@@ -5863,6 +10800,64 @@ export namespace Prisma {
     displayImage?: SortOrderInput | SortOrder
     lastActive?: SortOrderInput | SortOrder
     lastSynced?: SortOrderInput | SortOrder
+    status?: SortOrder
+    _count?: ConnectedAccountCountOrderByAggregateInput
+    _max?: ConnectedAccountMaxOrderByAggregateInput
+    _min?: ConnectedAccountMinOrderByAggregateInput
+  }
+
+  export type ConnectedAccountScalarWhereWithAggregatesInput = {
+    AND?: ConnectedAccountScalarWhereWithAggregatesInput | ConnectedAccountScalarWhereWithAggregatesInput[]
+    OR?: ConnectedAccountScalarWhereWithAggregatesInput[]
+    NOT?: ConnectedAccountScalarWhereWithAggregatesInput | ConnectedAccountScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConnectedAccount"> | string
+    connectionId?: StringWithAggregatesFilter<"ConnectedAccount"> | string
+    neupid?: StringWithAggregatesFilter<"ConnectedAccount"> | string
+    displayName?: StringWithAggregatesFilter<"ConnectedAccount"> | string
+    displayImage?: StringNullableWithAggregatesFilter<"ConnectedAccount"> | string | null
+    lastActive?: DateTimeNullableWithAggregatesFilter<"ConnectedAccount"> | Date | string | null
+    lastSynced?: DateTimeNullableWithAggregatesFilter<"ConnectedAccount"> | Date | string | null
+    status?: StringWithAggregatesFilter<"ConnectedAccount"> | string
+  }
+
+  export type AccountWhereInput = {
+    AND?: AccountWhereInput | AccountWhereInput[]
+    OR?: AccountWhereInput[]
+    NOT?: AccountWhereInput | AccountWhereInput[]
+    id?: UuidFilter<"Account"> | string
+    displayName?: StringFilter<"Account"> | string
+    displayImage?: StringNullableFilter<"Account"> | string | null
+    neupid?: StringFilter<"Account"> | string
+    status?: StringFilter<"Account"> | string
+    emailAddresses?: EmailAddressListRelationFilter
+  }
+
+  export type AccountOrderByWithRelationInput = {
+    id?: SortOrder
+    displayName?: SortOrder
+    displayImage?: SortOrderInput | SortOrder
+    neupid?: SortOrder
+    status?: SortOrder
+    emailAddresses?: EmailAddressOrderByRelationAggregateInput
+  }
+
+  export type AccountWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AccountWhereInput | AccountWhereInput[]
+    OR?: AccountWhereInput[]
+    NOT?: AccountWhereInput | AccountWhereInput[]
+    displayName?: StringFilter<"Account"> | string
+    displayImage?: StringNullableFilter<"Account"> | string | null
+    neupid?: StringFilter<"Account"> | string
+    status?: StringFilter<"Account"> | string
+    emailAddresses?: EmailAddressListRelationFilter
+  }, "id">
+
+  export type AccountOrderByWithAggregationInput = {
+    id?: SortOrder
+    displayName?: SortOrder
+    displayImage?: SortOrderInput | SortOrder
+    neupid?: SortOrder
     status?: SortOrder
     _count?: AccountCountOrderByAggregateInput
     _max?: AccountMaxOrderByAggregateInput
@@ -5873,14 +10868,197 @@ export namespace Prisma {
     AND?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
     OR?: AccountScalarWhereWithAggregatesInput[]
     NOT?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Account"> | string
-    connectionId?: StringWithAggregatesFilter<"Account"> | string
-    neupid?: StringWithAggregatesFilter<"Account"> | string
+    id?: UuidWithAggregatesFilter<"Account"> | string
     displayName?: StringWithAggregatesFilter<"Account"> | string
     displayImage?: StringNullableWithAggregatesFilter<"Account"> | string | null
-    lastActive?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
-    lastSynced?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+    neupid?: StringWithAggregatesFilter<"Account"> | string
     status?: StringWithAggregatesFilter<"Account"> | string
+  }
+
+  export type DomainWhereInput = {
+    AND?: DomainWhereInput | DomainWhereInput[]
+    OR?: DomainWhereInput[]
+    NOT?: DomainWhereInput | DomainWhereInput[]
+    id?: UuidFilter<"Domain"> | string
+    domainName?: StringFilter<"Domain"> | string
+    status?: StringFilter<"Domain"> | string
+    emailAddresses?: EmailAddressListRelationFilter
+  }
+
+  export type DomainOrderByWithRelationInput = {
+    id?: SortOrder
+    domainName?: SortOrder
+    status?: SortOrder
+    emailAddresses?: EmailAddressOrderByRelationAggregateInput
+  }
+
+  export type DomainWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DomainWhereInput | DomainWhereInput[]
+    OR?: DomainWhereInput[]
+    NOT?: DomainWhereInput | DomainWhereInput[]
+    domainName?: StringFilter<"Domain"> | string
+    status?: StringFilter<"Domain"> | string
+    emailAddresses?: EmailAddressListRelationFilter
+  }, "id">
+
+  export type DomainOrderByWithAggregationInput = {
+    id?: SortOrder
+    domainName?: SortOrder
+    status?: SortOrder
+    _count?: DomainCountOrderByAggregateInput
+    _max?: DomainMaxOrderByAggregateInput
+    _min?: DomainMinOrderByAggregateInput
+  }
+
+  export type DomainScalarWhereWithAggregatesInput = {
+    AND?: DomainScalarWhereWithAggregatesInput | DomainScalarWhereWithAggregatesInput[]
+    OR?: DomainScalarWhereWithAggregatesInput[]
+    NOT?: DomainScalarWhereWithAggregatesInput | DomainScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Domain"> | string
+    domainName?: StringWithAggregatesFilter<"Domain"> | string
+    status?: StringWithAggregatesFilter<"Domain"> | string
+  }
+
+  export type EmailAddressWhereInput = {
+    AND?: EmailAddressWhereInput | EmailAddressWhereInput[]
+    OR?: EmailAddressWhereInput[]
+    NOT?: EmailAddressWhereInput | EmailAddressWhereInput[]
+    id?: UuidFilter<"EmailAddress"> | string
+    email?: StringFilter<"EmailAddress"> | string
+    domainId?: UuidFilter<"EmailAddress"> | string
+    accountId?: UuidNullableFilter<"EmailAddress"> | string | null
+    status?: StringFilter<"EmailAddress"> | string
+    domain?: XOR<DomainScalarRelationFilter, DomainWhereInput>
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    emailMessages?: EmailMessageListRelationFilter
+  }
+
+  export type EmailAddressOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    domainId?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    domain?: DomainOrderByWithRelationInput
+    account?: AccountOrderByWithRelationInput
+    emailMessages?: EmailMessageOrderByRelationAggregateInput
+  }
+
+  export type EmailAddressWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EmailAddressWhereInput | EmailAddressWhereInput[]
+    OR?: EmailAddressWhereInput[]
+    NOT?: EmailAddressWhereInput | EmailAddressWhereInput[]
+    email?: StringFilter<"EmailAddress"> | string
+    domainId?: UuidFilter<"EmailAddress"> | string
+    accountId?: UuidNullableFilter<"EmailAddress"> | string | null
+    status?: StringFilter<"EmailAddress"> | string
+    domain?: XOR<DomainScalarRelationFilter, DomainWhereInput>
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    emailMessages?: EmailMessageListRelationFilter
+  }, "id">
+
+  export type EmailAddressOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    domainId?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    _count?: EmailAddressCountOrderByAggregateInput
+    _max?: EmailAddressMaxOrderByAggregateInput
+    _min?: EmailAddressMinOrderByAggregateInput
+  }
+
+  export type EmailAddressScalarWhereWithAggregatesInput = {
+    AND?: EmailAddressScalarWhereWithAggregatesInput | EmailAddressScalarWhereWithAggregatesInput[]
+    OR?: EmailAddressScalarWhereWithAggregatesInput[]
+    NOT?: EmailAddressScalarWhereWithAggregatesInput | EmailAddressScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"EmailAddress"> | string
+    email?: StringWithAggregatesFilter<"EmailAddress"> | string
+    domainId?: UuidWithAggregatesFilter<"EmailAddress"> | string
+    accountId?: UuidNullableWithAggregatesFilter<"EmailAddress"> | string | null
+    status?: StringWithAggregatesFilter<"EmailAddress"> | string
+  }
+
+  export type EmailMessageWhereInput = {
+    AND?: EmailMessageWhereInput | EmailMessageWhereInput[]
+    OR?: EmailMessageWhereInput[]
+    NOT?: EmailMessageWhereInput | EmailMessageWhereInput[]
+    id?: UuidFilter<"EmailMessage"> | string
+    emailId?: UuidNullableFilter<"EmailMessage"> | string | null
+    subject?: StringFilter<"EmailMessage"> | string
+    body?: StringFilter<"EmailMessage"> | string
+    attachments?: JsonNullableListFilter<"EmailMessage">
+    senderMeta?: JsonFilter<"EmailMessage">
+    recipientMeta?: JsonFilter<"EmailMessage">
+    status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFilter<"EmailMessage"> | string
+    receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
+    emailAddress?: XOR<EmailAddressNullableScalarRelationFilter, EmailAddressWhereInput> | null
+  }
+
+  export type EmailMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    emailId?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    senderMeta?: SortOrder
+    recipientMeta?: SortOrder
+    status?: SortOrder
+    mailerIdentifier?: SortOrder
+    receivedAt?: SortOrder
+    emailAddress?: EmailAddressOrderByWithRelationInput
+  }
+
+  export type EmailMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    mailerIdentifier?: string
+    AND?: EmailMessageWhereInput | EmailMessageWhereInput[]
+    OR?: EmailMessageWhereInput[]
+    NOT?: EmailMessageWhereInput | EmailMessageWhereInput[]
+    emailId?: UuidNullableFilter<"EmailMessage"> | string | null
+    subject?: StringFilter<"EmailMessage"> | string
+    body?: StringFilter<"EmailMessage"> | string
+    attachments?: JsonNullableListFilter<"EmailMessage">
+    senderMeta?: JsonFilter<"EmailMessage">
+    recipientMeta?: JsonFilter<"EmailMessage">
+    status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
+    receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
+    emailAddress?: XOR<EmailAddressNullableScalarRelationFilter, EmailAddressWhereInput> | null
+  }, "id" | "mailerIdentifier">
+
+  export type EmailMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    emailId?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    senderMeta?: SortOrder
+    recipientMeta?: SortOrder
+    status?: SortOrder
+    mailerIdentifier?: SortOrder
+    receivedAt?: SortOrder
+    _count?: EmailMessageCountOrderByAggregateInput
+    _max?: EmailMessageMaxOrderByAggregateInput
+    _min?: EmailMessageMinOrderByAggregateInput
+  }
+
+  export type EmailMessageScalarWhereWithAggregatesInput = {
+    AND?: EmailMessageScalarWhereWithAggregatesInput | EmailMessageScalarWhereWithAggregatesInput[]
+    OR?: EmailMessageScalarWhereWithAggregatesInput[]
+    NOT?: EmailMessageScalarWhereWithAggregatesInput | EmailMessageScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"EmailMessage"> | string
+    emailId?: UuidNullableWithAggregatesFilter<"EmailMessage"> | string | null
+    subject?: StringWithAggregatesFilter<"EmailMessage"> | string
+    body?: StringWithAggregatesFilter<"EmailMessage"> | string
+    attachments?: JsonNullableListFilter<"EmailMessage">
+    senderMeta?: JsonWithAggregatesFilter<"EmailMessage">
+    recipientMeta?: JsonWithAggregatesFilter<"EmailMessage">
+    status?: EnumEmailMessageStatusWithAggregatesFilter<"EmailMessage"> | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringWithAggregatesFilter<"EmailMessage"> | string
+    receivedAt?: DateTimeWithAggregatesFilter<"EmailMessage"> | Date | string
   }
 
   export type MailboxWhereInput = {
@@ -6027,7 +11205,7 @@ export namespace Prisma {
     expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
     status?: StringFilter<"SmtpAccount"> | string
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
-    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    account?: XOR<ConnectedAccountScalarRelationFilter, ConnectedAccountWhereInput>
     mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }
 
@@ -6039,7 +11217,7 @@ export namespace Prisma {
     expiresOn?: SortOrderInput | SortOrder
     status?: SortOrder
     createdOn?: SortOrder
-    account?: AccountOrderByWithRelationInput
+    account?: ConnectedAccountOrderByWithRelationInput
     mailbox?: MailboxOrderByWithRelationInput
   }
 
@@ -6054,7 +11232,7 @@ export namespace Prisma {
     expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
     status?: StringFilter<"SmtpAccount"> | string
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
-    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    account?: XOR<ConnectedAccountScalarRelationFilter, ConnectedAccountWhereInput>
     mailbox?: XOR<MailboxScalarRelationFilter, MailboxWhereInput>
   }, "id">
 
@@ -6084,7 +11262,7 @@ export namespace Prisma {
     createdOn?: DateTimeWithAggregatesFilter<"SmtpAccount"> | Date | string
   }
 
-  export type AccountCreateInput = {
+  export type ConnectedAccountCreateInput = {
     id?: string
     connectionId: string
     neupid: string
@@ -6096,7 +11274,7 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountCreateNestedManyWithoutAccountInput
   }
 
-  export type AccountUncheckedCreateInput = {
+  export type ConnectedAccountUncheckedCreateInput = {
     id?: string
     connectionId: string
     neupid: string
@@ -6108,7 +11286,7 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutAccountInput
   }
 
-  export type AccountUpdateInput = {
+  export type ConnectedAccountUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -6120,7 +11298,7 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountUpdateManyWithoutAccountNestedInput
   }
 
-  export type AccountUncheckedUpdateInput = {
+  export type ConnectedAccountUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -6132,7 +11310,7 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput
   }
 
-  export type AccountCreateManyInput = {
+  export type ConnectedAccountCreateManyInput = {
     id?: string
     connectionId: string
     neupid: string
@@ -6143,7 +11321,7 @@ export namespace Prisma {
     status: string
   }
 
-  export type AccountUpdateManyMutationInput = {
+  export type ConnectedAccountUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -6154,7 +11332,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AccountUncheckedUpdateManyInput = {
+  export type ConnectedAccountUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -6163,6 +11341,260 @@ export namespace Prisma {
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AccountCreateInput = {
+    id?: string
+    displayName: string
+    displayImage?: string | null
+    neupid: string
+    status: string
+    emailAddresses?: EmailAddressCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateInput = {
+    id?: string
+    displayName: string
+    displayImage?: string | null
+    neupid: string
+    status: string
+    emailAddresses?: EmailAddressUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    emailAddresses?: EmailAddressUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    emailAddresses?: EmailAddressUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountCreateManyInput = {
+    id?: string
+    displayName: string
+    displayImage?: string | null
+    neupid: string
+    status: string
+  }
+
+  export type AccountUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AccountUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DomainCreateInput = {
+    id?: string
+    domainName: string
+    status: string
+    emailAddresses?: EmailAddressCreateNestedManyWithoutDomainInput
+  }
+
+  export type DomainUncheckedCreateInput = {
+    id?: string
+    domainName: string
+    status: string
+    emailAddresses?: EmailAddressUncheckedCreateNestedManyWithoutDomainInput
+  }
+
+  export type DomainUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    emailAddresses?: EmailAddressUpdateManyWithoutDomainNestedInput
+  }
+
+  export type DomainUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    emailAddresses?: EmailAddressUncheckedUpdateManyWithoutDomainNestedInput
+  }
+
+  export type DomainCreateManyInput = {
+    id?: string
+    domainName: string
+    status: string
+  }
+
+  export type DomainUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DomainUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailAddressCreateInput = {
+    id?: string
+    email: string
+    status: string
+    domain: DomainCreateNestedOneWithoutEmailAddressesInput
+    account?: AccountCreateNestedOneWithoutEmailAddressesInput
+    emailMessages?: EmailMessageCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressUncheckedCreateInput = {
+    id?: string
+    email: string
+    domainId: string
+    accountId?: string | null
+    status: string
+    emailMessages?: EmailMessageUncheckedCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    domain?: DomainUpdateOneRequiredWithoutEmailAddressesNestedInput
+    account?: AccountUpdateOneWithoutEmailAddressesNestedInput
+    emailMessages?: EmailMessageUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    domainId?: StringFieldUpdateOperationsInput | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    emailMessages?: EmailMessageUncheckedUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressCreateManyInput = {
+    id?: string
+    email: string
+    domainId: string
+    accountId?: string | null
+    status: string
+  }
+
+  export type EmailAddressUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailAddressUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    domainId?: StringFieldUpdateOperationsInput | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageCreateInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+    emailAddress?: EmailAddressCreateNestedOneWithoutEmailMessagesInput
+  }
+
+  export type EmailMessageUncheckedCreateInput = {
+    id?: string
+    emailId?: string | null
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+  }
+
+  export type EmailMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    emailAddress?: EmailAddressUpdateOneWithoutEmailMessagesNestedInput
+  }
+
+  export type EmailMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailId?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailMessageCreateManyInput = {
+    id?: string
+    emailId?: string | null
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+  }
+
+  export type EmailMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailId?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MailboxCreateInput = {
@@ -6318,7 +11750,7 @@ export namespace Prisma {
     expiresOn?: Date | string | null
     status: string
     createdOn: Date | string
-    account: AccountCreateNestedOneWithoutSmtpAccountsInput
+    account: ConnectedAccountCreateNestedOneWithoutSmtpAccountsInput
     mailbox: MailboxCreateNestedOneWithoutSmtpAccountsInput
   }
 
@@ -6338,7 +11770,7 @@ export namespace Prisma {
     expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    account?: AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
+    account?: ConnectedAccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
     mailbox?: MailboxUpdateOneRequiredWithoutSmtpAccountsNestedInput
   }
 
@@ -6436,7 +11868,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type AccountCountOrderByAggregateInput = {
+  export type ConnectedAccountCountOrderByAggregateInput = {
     id?: SortOrder
     connectionId?: SortOrder
     neupid?: SortOrder
@@ -6447,7 +11879,7 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type AccountMaxOrderByAggregateInput = {
+  export type ConnectedAccountMaxOrderByAggregateInput = {
     id?: SortOrder
     connectionId?: SortOrder
     neupid?: SortOrder
@@ -6458,7 +11890,7 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type AccountMinOrderByAggregateInput = {
+  export type ConnectedAccountMinOrderByAggregateInput = {
     id?: SortOrder
     connectionId?: SortOrder
     neupid?: SortOrder
@@ -6519,6 +11951,200 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type UuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type EmailAddressListRelationFilter = {
+    every?: EmailAddressWhereInput
+    some?: EmailAddressWhereInput
+    none?: EmailAddressWhereInput
+  }
+
+  export type EmailAddressOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AccountCountOrderByAggregateInput = {
+    id?: SortOrder
+    displayName?: SortOrder
+    displayImage?: SortOrder
+    neupid?: SortOrder
+    status?: SortOrder
+  }
+
+  export type AccountMaxOrderByAggregateInput = {
+    id?: SortOrder
+    displayName?: SortOrder
+    displayImage?: SortOrder
+    neupid?: SortOrder
+    status?: SortOrder
+  }
+
+  export type AccountMinOrderByAggregateInput = {
+    id?: SortOrder
+    displayName?: SortOrder
+    displayImage?: SortOrder
+    neupid?: SortOrder
+    status?: SortOrder
+  }
+
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type DomainCountOrderByAggregateInput = {
+    id?: SortOrder
+    domainName?: SortOrder
+    status?: SortOrder
+  }
+
+  export type DomainMaxOrderByAggregateInput = {
+    id?: SortOrder
+    domainName?: SortOrder
+    status?: SortOrder
+  }
+
+  export type DomainMinOrderByAggregateInput = {
+    id?: SortOrder
+    domainName?: SortOrder
+    status?: SortOrder
+  }
+
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type DomainScalarRelationFilter = {
+    is?: DomainWhereInput
+    isNot?: DomainWhereInput
+  }
+
+  export type AccountNullableScalarRelationFilter = {
+    is?: AccountWhereInput | null
+    isNot?: AccountWhereInput | null
+  }
+
+  export type EmailMessageListRelationFilter = {
+    every?: EmailMessageWhereInput
+    some?: EmailMessageWhereInput
+    none?: EmailMessageWhereInput
+  }
+
+  export type EmailMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EmailAddressCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    domainId?: SortOrder
+    accountId?: SortOrder
+    status?: SortOrder
+  }
+
+  export type EmailAddressMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    domainId?: SortOrder
+    accountId?: SortOrder
+    status?: SortOrder
+  }
+
+  export type EmailAddressMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    domainId?: SortOrder
+    accountId?: SortOrder
+    status?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+  export type JsonNullableListFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableListFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableListFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel> | null
+    has?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    hasEvery?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
+    hasSome?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type EnumEmailMessageStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageStatusFilter<$PrismaModel> | $Enums.EmailMessageStatus
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -6528,6 +12154,94 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type EmailAddressNullableScalarRelationFilter = {
+    is?: EmailAddressWhereInput | null
+    isNot?: EmailAddressWhereInput | null
+  }
+
+  export type EmailMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    emailId?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    senderMeta?: SortOrder
+    recipientMeta?: SortOrder
+    status?: SortOrder
+    mailerIdentifier?: SortOrder
+    receivedAt?: SortOrder
+  }
+
+  export type EmailMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    emailId?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    status?: SortOrder
+    mailerIdentifier?: SortOrder
+    receivedAt?: SortOrder
+  }
+
+  export type EmailMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    emailId?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    status?: SortOrder
+    mailerIdentifier?: SortOrder
+    receivedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumEmailMessageStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
   export type MailBodyListRelationFilter = {
@@ -6559,34 +12273,6 @@ export namespace Prisma {
     email?: SortOrder
     createdOn?: SortOrder
     lastChecked?: SortOrder
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-  export type JsonNullableListFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableListFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableListFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel> | null
-    has?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    hasEvery?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
-    hasSome?: InputJsonValue[] | ListJsonFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
   }
 
   export type MailboxScalarRelationFilter = {
@@ -6629,9 +12315,9 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type AccountScalarRelationFilter = {
-    is?: AccountWhereInput
-    isNot?: AccountWhereInput
+  export type ConnectedAccountScalarRelationFilter = {
+    is?: ConnectedAccountWhereInput
+    isNot?: ConnectedAccountWhereInput
   }
 
   export type SmtpAccountCountOrderByAggregateInput = {
@@ -6718,6 +12404,195 @@ export namespace Prisma {
     deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
   }
 
+  export type EmailAddressCreateNestedManyWithoutAccountInput = {
+    create?: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput> | EmailAddressCreateWithoutAccountInput[] | EmailAddressUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutAccountInput | EmailAddressCreateOrConnectWithoutAccountInput[]
+    createMany?: EmailAddressCreateManyAccountInputEnvelope
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+  }
+
+  export type EmailAddressUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput> | EmailAddressCreateWithoutAccountInput[] | EmailAddressUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutAccountInput | EmailAddressCreateOrConnectWithoutAccountInput[]
+    createMany?: EmailAddressCreateManyAccountInputEnvelope
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+  }
+
+  export type EmailAddressUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput> | EmailAddressCreateWithoutAccountInput[] | EmailAddressUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutAccountInput | EmailAddressCreateOrConnectWithoutAccountInput[]
+    upsert?: EmailAddressUpsertWithWhereUniqueWithoutAccountInput | EmailAddressUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: EmailAddressCreateManyAccountInputEnvelope
+    set?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    disconnect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    delete?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    update?: EmailAddressUpdateWithWhereUniqueWithoutAccountInput | EmailAddressUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: EmailAddressUpdateManyWithWhereWithoutAccountInput | EmailAddressUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+  }
+
+  export type EmailAddressUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput> | EmailAddressCreateWithoutAccountInput[] | EmailAddressUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutAccountInput | EmailAddressCreateOrConnectWithoutAccountInput[]
+    upsert?: EmailAddressUpsertWithWhereUniqueWithoutAccountInput | EmailAddressUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: EmailAddressCreateManyAccountInputEnvelope
+    set?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    disconnect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    delete?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    update?: EmailAddressUpdateWithWhereUniqueWithoutAccountInput | EmailAddressUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: EmailAddressUpdateManyWithWhereWithoutAccountInput | EmailAddressUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+  }
+
+  export type EmailAddressCreateNestedManyWithoutDomainInput = {
+    create?: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput> | EmailAddressCreateWithoutDomainInput[] | EmailAddressUncheckedCreateWithoutDomainInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutDomainInput | EmailAddressCreateOrConnectWithoutDomainInput[]
+    createMany?: EmailAddressCreateManyDomainInputEnvelope
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+  }
+
+  export type EmailAddressUncheckedCreateNestedManyWithoutDomainInput = {
+    create?: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput> | EmailAddressCreateWithoutDomainInput[] | EmailAddressUncheckedCreateWithoutDomainInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutDomainInput | EmailAddressCreateOrConnectWithoutDomainInput[]
+    createMany?: EmailAddressCreateManyDomainInputEnvelope
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+  }
+
+  export type EmailAddressUpdateManyWithoutDomainNestedInput = {
+    create?: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput> | EmailAddressCreateWithoutDomainInput[] | EmailAddressUncheckedCreateWithoutDomainInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutDomainInput | EmailAddressCreateOrConnectWithoutDomainInput[]
+    upsert?: EmailAddressUpsertWithWhereUniqueWithoutDomainInput | EmailAddressUpsertWithWhereUniqueWithoutDomainInput[]
+    createMany?: EmailAddressCreateManyDomainInputEnvelope
+    set?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    disconnect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    delete?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    update?: EmailAddressUpdateWithWhereUniqueWithoutDomainInput | EmailAddressUpdateWithWhereUniqueWithoutDomainInput[]
+    updateMany?: EmailAddressUpdateManyWithWhereWithoutDomainInput | EmailAddressUpdateManyWithWhereWithoutDomainInput[]
+    deleteMany?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+  }
+
+  export type EmailAddressUncheckedUpdateManyWithoutDomainNestedInput = {
+    create?: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput> | EmailAddressCreateWithoutDomainInput[] | EmailAddressUncheckedCreateWithoutDomainInput[]
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutDomainInput | EmailAddressCreateOrConnectWithoutDomainInput[]
+    upsert?: EmailAddressUpsertWithWhereUniqueWithoutDomainInput | EmailAddressUpsertWithWhereUniqueWithoutDomainInput[]
+    createMany?: EmailAddressCreateManyDomainInputEnvelope
+    set?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    disconnect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    delete?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    connect?: EmailAddressWhereUniqueInput | EmailAddressWhereUniqueInput[]
+    update?: EmailAddressUpdateWithWhereUniqueWithoutDomainInput | EmailAddressUpdateWithWhereUniqueWithoutDomainInput[]
+    updateMany?: EmailAddressUpdateManyWithWhereWithoutDomainInput | EmailAddressUpdateManyWithWhereWithoutDomainInput[]
+    deleteMany?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+  }
+
+  export type DomainCreateNestedOneWithoutEmailAddressesInput = {
+    create?: XOR<DomainCreateWithoutEmailAddressesInput, DomainUncheckedCreateWithoutEmailAddressesInput>
+    connectOrCreate?: DomainCreateOrConnectWithoutEmailAddressesInput
+    connect?: DomainWhereUniqueInput
+  }
+
+  export type AccountCreateNestedOneWithoutEmailAddressesInput = {
+    create?: XOR<AccountCreateWithoutEmailAddressesInput, AccountUncheckedCreateWithoutEmailAddressesInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutEmailAddressesInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type EmailMessageCreateNestedManyWithoutEmailAddressInput = {
+    create?: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput> | EmailMessageCreateWithoutEmailAddressInput[] | EmailMessageUncheckedCreateWithoutEmailAddressInput[]
+    connectOrCreate?: EmailMessageCreateOrConnectWithoutEmailAddressInput | EmailMessageCreateOrConnectWithoutEmailAddressInput[]
+    createMany?: EmailMessageCreateManyEmailAddressInputEnvelope
+    connect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+  }
+
+  export type EmailMessageUncheckedCreateNestedManyWithoutEmailAddressInput = {
+    create?: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput> | EmailMessageCreateWithoutEmailAddressInput[] | EmailMessageUncheckedCreateWithoutEmailAddressInput[]
+    connectOrCreate?: EmailMessageCreateOrConnectWithoutEmailAddressInput | EmailMessageCreateOrConnectWithoutEmailAddressInput[]
+    createMany?: EmailMessageCreateManyEmailAddressInputEnvelope
+    connect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+  }
+
+  export type DomainUpdateOneRequiredWithoutEmailAddressesNestedInput = {
+    create?: XOR<DomainCreateWithoutEmailAddressesInput, DomainUncheckedCreateWithoutEmailAddressesInput>
+    connectOrCreate?: DomainCreateOrConnectWithoutEmailAddressesInput
+    upsert?: DomainUpsertWithoutEmailAddressesInput
+    connect?: DomainWhereUniqueInput
+    update?: XOR<XOR<DomainUpdateToOneWithWhereWithoutEmailAddressesInput, DomainUpdateWithoutEmailAddressesInput>, DomainUncheckedUpdateWithoutEmailAddressesInput>
+  }
+
+  export type AccountUpdateOneWithoutEmailAddressesNestedInput = {
+    create?: XOR<AccountCreateWithoutEmailAddressesInput, AccountUncheckedCreateWithoutEmailAddressesInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutEmailAddressesInput
+    upsert?: AccountUpsertWithoutEmailAddressesInput
+    disconnect?: AccountWhereInput | boolean
+    delete?: AccountWhereInput | boolean
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutEmailAddressesInput, AccountUpdateWithoutEmailAddressesInput>, AccountUncheckedUpdateWithoutEmailAddressesInput>
+  }
+
+  export type EmailMessageUpdateManyWithoutEmailAddressNestedInput = {
+    create?: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput> | EmailMessageCreateWithoutEmailAddressInput[] | EmailMessageUncheckedCreateWithoutEmailAddressInput[]
+    connectOrCreate?: EmailMessageCreateOrConnectWithoutEmailAddressInput | EmailMessageCreateOrConnectWithoutEmailAddressInput[]
+    upsert?: EmailMessageUpsertWithWhereUniqueWithoutEmailAddressInput | EmailMessageUpsertWithWhereUniqueWithoutEmailAddressInput[]
+    createMany?: EmailMessageCreateManyEmailAddressInputEnvelope
+    set?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    disconnect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    delete?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    connect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    update?: EmailMessageUpdateWithWhereUniqueWithoutEmailAddressInput | EmailMessageUpdateWithWhereUniqueWithoutEmailAddressInput[]
+    updateMany?: EmailMessageUpdateManyWithWhereWithoutEmailAddressInput | EmailMessageUpdateManyWithWhereWithoutEmailAddressInput[]
+    deleteMany?: EmailMessageScalarWhereInput | EmailMessageScalarWhereInput[]
+  }
+
+  export type EmailMessageUncheckedUpdateManyWithoutEmailAddressNestedInput = {
+    create?: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput> | EmailMessageCreateWithoutEmailAddressInput[] | EmailMessageUncheckedCreateWithoutEmailAddressInput[]
+    connectOrCreate?: EmailMessageCreateOrConnectWithoutEmailAddressInput | EmailMessageCreateOrConnectWithoutEmailAddressInput[]
+    upsert?: EmailMessageUpsertWithWhereUniqueWithoutEmailAddressInput | EmailMessageUpsertWithWhereUniqueWithoutEmailAddressInput[]
+    createMany?: EmailMessageCreateManyEmailAddressInputEnvelope
+    set?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    disconnect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    delete?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    connect?: EmailMessageWhereUniqueInput | EmailMessageWhereUniqueInput[]
+    update?: EmailMessageUpdateWithWhereUniqueWithoutEmailAddressInput | EmailMessageUpdateWithWhereUniqueWithoutEmailAddressInput[]
+    updateMany?: EmailMessageUpdateManyWithWhereWithoutEmailAddressInput | EmailMessageUpdateManyWithWhereWithoutEmailAddressInput[]
+    deleteMany?: EmailMessageScalarWhereInput | EmailMessageScalarWhereInput[]
+  }
+
+  export type EmailMessageCreateattachmentsInput = {
+    set: InputJsonValue[]
+  }
+
+  export type EmailAddressCreateNestedOneWithoutEmailMessagesInput = {
+    create?: XOR<EmailAddressCreateWithoutEmailMessagesInput, EmailAddressUncheckedCreateWithoutEmailMessagesInput>
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutEmailMessagesInput
+    connect?: EmailAddressWhereUniqueInput
+  }
+
+  export type EmailMessageUpdateattachmentsInput = {
+    set?: InputJsonValue[]
+    push?: InputJsonValue | InputJsonValue[]
+  }
+
+  export type EnumEmailMessageStatusFieldUpdateOperationsInput = {
+    set?: $Enums.EmailMessageStatus
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type EmailAddressUpdateOneWithoutEmailMessagesNestedInput = {
+    create?: XOR<EmailAddressCreateWithoutEmailMessagesInput, EmailAddressUncheckedCreateWithoutEmailMessagesInput>
+    connectOrCreate?: EmailAddressCreateOrConnectWithoutEmailMessagesInput
+    upsert?: EmailAddressUpsertWithoutEmailMessagesInput
+    disconnect?: EmailAddressWhereInput | boolean
+    delete?: EmailAddressWhereInput | boolean
+    connect?: EmailAddressWhereUniqueInput
+    update?: XOR<XOR<EmailAddressUpdateToOneWithWhereWithoutEmailMessagesInput, EmailAddressUpdateWithoutEmailMessagesInput>, EmailAddressUncheckedUpdateWithoutEmailMessagesInput>
+  }
+
   export type MailBodyCreateNestedManyWithoutMailboxInput = {
     create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
     connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
@@ -6744,10 +12619,6 @@ export namespace Prisma {
     connectOrCreate?: SmtpAccountCreateOrConnectWithoutMailboxInput | SmtpAccountCreateOrConnectWithoutMailboxInput[]
     createMany?: SmtpAccountCreateManyMailboxInputEnvelope
     connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type MailBodyUpdateManyWithoutMailboxNestedInput = {
@@ -6838,10 +12709,10 @@ export namespace Prisma {
     update?: XOR<XOR<MailboxUpdateToOneWithWhereWithoutMailBodiesInput, MailboxUpdateWithoutMailBodiesInput>, MailboxUncheckedUpdateWithoutMailBodiesInput>
   }
 
-  export type AccountCreateNestedOneWithoutSmtpAccountsInput = {
-    create?: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutSmtpAccountsInput
-    connect?: AccountWhereUniqueInput
+  export type ConnectedAccountCreateNestedOneWithoutSmtpAccountsInput = {
+    create?: XOR<ConnectedAccountCreateWithoutSmtpAccountsInput, ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: ConnectedAccountCreateOrConnectWithoutSmtpAccountsInput
+    connect?: ConnectedAccountWhereUniqueInput
   }
 
   export type MailboxCreateNestedOneWithoutSmtpAccountsInput = {
@@ -6850,12 +12721,12 @@ export namespace Prisma {
     connect?: MailboxWhereUniqueInput
   }
 
-  export type AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput = {
-    create?: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutSmtpAccountsInput
-    upsert?: AccountUpsertWithoutSmtpAccountsInput
-    connect?: AccountWhereUniqueInput
-    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutSmtpAccountsInput, AccountUpdateWithoutSmtpAccountsInput>, AccountUncheckedUpdateWithoutSmtpAccountsInput>
+  export type ConnectedAccountUpdateOneRequiredWithoutSmtpAccountsNestedInput = {
+    create?: XOR<ConnectedAccountCreateWithoutSmtpAccountsInput, ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput>
+    connectOrCreate?: ConnectedAccountCreateOrConnectWithoutSmtpAccountsInput
+    upsert?: ConnectedAccountUpsertWithoutSmtpAccountsInput
+    connect?: ConnectedAccountWhereUniqueInput
+    update?: XOR<XOR<ConnectedAccountUpdateToOneWithWhereWithoutSmtpAccountsInput, ConnectedAccountUpdateWithoutSmtpAccountsInput>, ConnectedAccountUncheckedUpdateWithoutSmtpAccountsInput>
   }
 
   export type MailboxUpdateOneRequiredWithoutSmtpAccountsNestedInput = {
@@ -6975,6 +12846,63 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmailMessageStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageStatusFilter<$PrismaModel> | $Enums.EmailMessageStatus
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -6984,6 +12912,39 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumEmailMessageStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageStatusWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageStatusFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageStatusFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -7057,6 +13018,303 @@ export namespace Prisma {
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
   }
 
+  export type EmailAddressCreateWithoutAccountInput = {
+    id?: string
+    email: string
+    status: string
+    domain: DomainCreateNestedOneWithoutEmailAddressesInput
+    emailMessages?: EmailMessageCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressUncheckedCreateWithoutAccountInput = {
+    id?: string
+    email: string
+    domainId: string
+    status: string
+    emailMessages?: EmailMessageUncheckedCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressCreateOrConnectWithoutAccountInput = {
+    where: EmailAddressWhereUniqueInput
+    create: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput>
+  }
+
+  export type EmailAddressCreateManyAccountInputEnvelope = {
+    data: EmailAddressCreateManyAccountInput | EmailAddressCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmailAddressUpsertWithWhereUniqueWithoutAccountInput = {
+    where: EmailAddressWhereUniqueInput
+    update: XOR<EmailAddressUpdateWithoutAccountInput, EmailAddressUncheckedUpdateWithoutAccountInput>
+    create: XOR<EmailAddressCreateWithoutAccountInput, EmailAddressUncheckedCreateWithoutAccountInput>
+  }
+
+  export type EmailAddressUpdateWithWhereUniqueWithoutAccountInput = {
+    where: EmailAddressWhereUniqueInput
+    data: XOR<EmailAddressUpdateWithoutAccountInput, EmailAddressUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type EmailAddressUpdateManyWithWhereWithoutAccountInput = {
+    where: EmailAddressScalarWhereInput
+    data: XOR<EmailAddressUpdateManyMutationInput, EmailAddressUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type EmailAddressScalarWhereInput = {
+    AND?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+    OR?: EmailAddressScalarWhereInput[]
+    NOT?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+    id?: UuidFilter<"EmailAddress"> | string
+    email?: StringFilter<"EmailAddress"> | string
+    domainId?: UuidFilter<"EmailAddress"> | string
+    accountId?: UuidNullableFilter<"EmailAddress"> | string | null
+    status?: StringFilter<"EmailAddress"> | string
+  }
+
+  export type EmailAddressCreateWithoutDomainInput = {
+    id?: string
+    email: string
+    status: string
+    account?: AccountCreateNestedOneWithoutEmailAddressesInput
+    emailMessages?: EmailMessageCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressUncheckedCreateWithoutDomainInput = {
+    id?: string
+    email: string
+    accountId?: string | null
+    status: string
+    emailMessages?: EmailMessageUncheckedCreateNestedManyWithoutEmailAddressInput
+  }
+
+  export type EmailAddressCreateOrConnectWithoutDomainInput = {
+    where: EmailAddressWhereUniqueInput
+    create: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput>
+  }
+
+  export type EmailAddressCreateManyDomainInputEnvelope = {
+    data: EmailAddressCreateManyDomainInput | EmailAddressCreateManyDomainInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmailAddressUpsertWithWhereUniqueWithoutDomainInput = {
+    where: EmailAddressWhereUniqueInput
+    update: XOR<EmailAddressUpdateWithoutDomainInput, EmailAddressUncheckedUpdateWithoutDomainInput>
+    create: XOR<EmailAddressCreateWithoutDomainInput, EmailAddressUncheckedCreateWithoutDomainInput>
+  }
+
+  export type EmailAddressUpdateWithWhereUniqueWithoutDomainInput = {
+    where: EmailAddressWhereUniqueInput
+    data: XOR<EmailAddressUpdateWithoutDomainInput, EmailAddressUncheckedUpdateWithoutDomainInput>
+  }
+
+  export type EmailAddressUpdateManyWithWhereWithoutDomainInput = {
+    where: EmailAddressScalarWhereInput
+    data: XOR<EmailAddressUpdateManyMutationInput, EmailAddressUncheckedUpdateManyWithoutDomainInput>
+  }
+
+  export type DomainCreateWithoutEmailAddressesInput = {
+    id?: string
+    domainName: string
+    status: string
+  }
+
+  export type DomainUncheckedCreateWithoutEmailAddressesInput = {
+    id?: string
+    domainName: string
+    status: string
+  }
+
+  export type DomainCreateOrConnectWithoutEmailAddressesInput = {
+    where: DomainWhereUniqueInput
+    create: XOR<DomainCreateWithoutEmailAddressesInput, DomainUncheckedCreateWithoutEmailAddressesInput>
+  }
+
+  export type AccountCreateWithoutEmailAddressesInput = {
+    id?: string
+    displayName: string
+    displayImage?: string | null
+    neupid: string
+    status: string
+  }
+
+  export type AccountUncheckedCreateWithoutEmailAddressesInput = {
+    id?: string
+    displayName: string
+    displayImage?: string | null
+    neupid: string
+    status: string
+  }
+
+  export type AccountCreateOrConnectWithoutEmailAddressesInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutEmailAddressesInput, AccountUncheckedCreateWithoutEmailAddressesInput>
+  }
+
+  export type EmailMessageCreateWithoutEmailAddressInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+  }
+
+  export type EmailMessageUncheckedCreateWithoutEmailAddressInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+  }
+
+  export type EmailMessageCreateOrConnectWithoutEmailAddressInput = {
+    where: EmailMessageWhereUniqueInput
+    create: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput>
+  }
+
+  export type EmailMessageCreateManyEmailAddressInputEnvelope = {
+    data: EmailMessageCreateManyEmailAddressInput | EmailMessageCreateManyEmailAddressInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DomainUpsertWithoutEmailAddressesInput = {
+    update: XOR<DomainUpdateWithoutEmailAddressesInput, DomainUncheckedUpdateWithoutEmailAddressesInput>
+    create: XOR<DomainCreateWithoutEmailAddressesInput, DomainUncheckedCreateWithoutEmailAddressesInput>
+    where?: DomainWhereInput
+  }
+
+  export type DomainUpdateToOneWithWhereWithoutEmailAddressesInput = {
+    where?: DomainWhereInput
+    data: XOR<DomainUpdateWithoutEmailAddressesInput, DomainUncheckedUpdateWithoutEmailAddressesInput>
+  }
+
+  export type DomainUpdateWithoutEmailAddressesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DomainUncheckedUpdateWithoutEmailAddressesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domainName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AccountUpsertWithoutEmailAddressesInput = {
+    update: XOR<AccountUpdateWithoutEmailAddressesInput, AccountUncheckedUpdateWithoutEmailAddressesInput>
+    create: XOR<AccountCreateWithoutEmailAddressesInput, AccountUncheckedCreateWithoutEmailAddressesInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutEmailAddressesInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutEmailAddressesInput, AccountUncheckedUpdateWithoutEmailAddressesInput>
+  }
+
+  export type AccountUpdateWithoutEmailAddressesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AccountUncheckedUpdateWithoutEmailAddressesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    neupid?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageUpsertWithWhereUniqueWithoutEmailAddressInput = {
+    where: EmailMessageWhereUniqueInput
+    update: XOR<EmailMessageUpdateWithoutEmailAddressInput, EmailMessageUncheckedUpdateWithoutEmailAddressInput>
+    create: XOR<EmailMessageCreateWithoutEmailAddressInput, EmailMessageUncheckedCreateWithoutEmailAddressInput>
+  }
+
+  export type EmailMessageUpdateWithWhereUniqueWithoutEmailAddressInput = {
+    where: EmailMessageWhereUniqueInput
+    data: XOR<EmailMessageUpdateWithoutEmailAddressInput, EmailMessageUncheckedUpdateWithoutEmailAddressInput>
+  }
+
+  export type EmailMessageUpdateManyWithWhereWithoutEmailAddressInput = {
+    where: EmailMessageScalarWhereInput
+    data: XOR<EmailMessageUpdateManyMutationInput, EmailMessageUncheckedUpdateManyWithoutEmailAddressInput>
+  }
+
+  export type EmailMessageScalarWhereInput = {
+    AND?: EmailMessageScalarWhereInput | EmailMessageScalarWhereInput[]
+    OR?: EmailMessageScalarWhereInput[]
+    NOT?: EmailMessageScalarWhereInput | EmailMessageScalarWhereInput[]
+    id?: UuidFilter<"EmailMessage"> | string
+    emailId?: UuidNullableFilter<"EmailMessage"> | string | null
+    subject?: StringFilter<"EmailMessage"> | string
+    body?: StringFilter<"EmailMessage"> | string
+    attachments?: JsonNullableListFilter<"EmailMessage">
+    senderMeta?: JsonFilter<"EmailMessage">
+    recipientMeta?: JsonFilter<"EmailMessage">
+    status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFilter<"EmailMessage"> | string
+    receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
+  }
+
+  export type EmailAddressCreateWithoutEmailMessagesInput = {
+    id?: string
+    email: string
+    status: string
+    domain: DomainCreateNestedOneWithoutEmailAddressesInput
+    account?: AccountCreateNestedOneWithoutEmailAddressesInput
+  }
+
+  export type EmailAddressUncheckedCreateWithoutEmailMessagesInput = {
+    id?: string
+    email: string
+    domainId: string
+    accountId?: string | null
+    status: string
+  }
+
+  export type EmailAddressCreateOrConnectWithoutEmailMessagesInput = {
+    where: EmailAddressWhereUniqueInput
+    create: XOR<EmailAddressCreateWithoutEmailMessagesInput, EmailAddressUncheckedCreateWithoutEmailMessagesInput>
+  }
+
+  export type EmailAddressUpsertWithoutEmailMessagesInput = {
+    update: XOR<EmailAddressUpdateWithoutEmailMessagesInput, EmailAddressUncheckedUpdateWithoutEmailMessagesInput>
+    create: XOR<EmailAddressCreateWithoutEmailMessagesInput, EmailAddressUncheckedCreateWithoutEmailMessagesInput>
+    where?: EmailAddressWhereInput
+  }
+
+  export type EmailAddressUpdateToOneWithWhereWithoutEmailMessagesInput = {
+    where?: EmailAddressWhereInput
+    data: XOR<EmailAddressUpdateWithoutEmailMessagesInput, EmailAddressUncheckedUpdateWithoutEmailMessagesInput>
+  }
+
+  export type EmailAddressUpdateWithoutEmailMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    domain?: DomainUpdateOneRequiredWithoutEmailAddressesNestedInput
+    account?: AccountUpdateOneWithoutEmailAddressesNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateWithoutEmailMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    domainId?: StringFieldUpdateOperationsInput | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
   export type MailBodyCreateWithoutMailboxInput = {
     id?: string
     subject: string
@@ -7097,7 +13355,7 @@ export namespace Prisma {
     expiresOn?: Date | string | null
     status: string
     createdOn: Date | string
-    account: AccountCreateNestedOneWithoutSmtpAccountsInput
+    account: ConnectedAccountCreateNestedOneWithoutSmtpAccountsInput
   }
 
   export type SmtpAccountUncheckedCreateWithoutMailboxInput = {
@@ -7215,7 +13473,7 @@ export namespace Prisma {
     smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutMailboxNestedInput
   }
 
-  export type AccountCreateWithoutSmtpAccountsInput = {
+  export type ConnectedAccountCreateWithoutSmtpAccountsInput = {
     id?: string
     connectionId: string
     neupid: string
@@ -7226,7 +13484,7 @@ export namespace Prisma {
     status: string
   }
 
-  export type AccountUncheckedCreateWithoutSmtpAccountsInput = {
+  export type ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput = {
     id?: string
     connectionId: string
     neupid: string
@@ -7237,9 +13495,9 @@ export namespace Prisma {
     status: string
   }
 
-  export type AccountCreateOrConnectWithoutSmtpAccountsInput = {
-    where: AccountWhereUniqueInput
-    create: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
+  export type ConnectedAccountCreateOrConnectWithoutSmtpAccountsInput = {
+    where: ConnectedAccountWhereUniqueInput
+    create: XOR<ConnectedAccountCreateWithoutSmtpAccountsInput, ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput>
   }
 
   export type MailboxCreateWithoutSmtpAccountsInput = {
@@ -7263,18 +13521,18 @@ export namespace Prisma {
     create: XOR<MailboxCreateWithoutSmtpAccountsInput, MailboxUncheckedCreateWithoutSmtpAccountsInput>
   }
 
-  export type AccountUpsertWithoutSmtpAccountsInput = {
-    update: XOR<AccountUpdateWithoutSmtpAccountsInput, AccountUncheckedUpdateWithoutSmtpAccountsInput>
-    create: XOR<AccountCreateWithoutSmtpAccountsInput, AccountUncheckedCreateWithoutSmtpAccountsInput>
-    where?: AccountWhereInput
+  export type ConnectedAccountUpsertWithoutSmtpAccountsInput = {
+    update: XOR<ConnectedAccountUpdateWithoutSmtpAccountsInput, ConnectedAccountUncheckedUpdateWithoutSmtpAccountsInput>
+    create: XOR<ConnectedAccountCreateWithoutSmtpAccountsInput, ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput>
+    where?: ConnectedAccountWhereInput
   }
 
-  export type AccountUpdateToOneWithWhereWithoutSmtpAccountsInput = {
-    where?: AccountWhereInput
-    data: XOR<AccountUpdateWithoutSmtpAccountsInput, AccountUncheckedUpdateWithoutSmtpAccountsInput>
+  export type ConnectedAccountUpdateToOneWithWhereWithoutSmtpAccountsInput = {
+    where?: ConnectedAccountWhereInput
+    data: XOR<ConnectedAccountUpdateWithoutSmtpAccountsInput, ConnectedAccountUncheckedUpdateWithoutSmtpAccountsInput>
   }
 
-  export type AccountUpdateWithoutSmtpAccountsInput = {
+  export type ConnectedAccountUpdateWithoutSmtpAccountsInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -7285,7 +13543,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AccountUncheckedUpdateWithoutSmtpAccountsInput = {
+  export type ConnectedAccountUncheckedUpdateWithoutSmtpAccountsInput = {
     id?: StringFieldUpdateOperationsInput | string
     connectionId?: StringFieldUpdateOperationsInput | string
     neupid?: StringFieldUpdateOperationsInput | string
@@ -7359,6 +13617,114 @@ export namespace Prisma {
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EmailAddressCreateManyAccountInput = {
+    id?: string
+    email: string
+    domainId: string
+    status: string
+  }
+
+  export type EmailAddressUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    domain?: DomainUpdateOneRequiredWithoutEmailAddressesNestedInput
+    emailMessages?: EmailMessageUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    domainId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    emailMessages?: EmailMessageUncheckedUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    domainId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailAddressCreateManyDomainInput = {
+    id?: string
+    email: string
+    accountId?: string | null
+    status: string
+  }
+
+  export type EmailAddressUpdateWithoutDomainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    account?: AccountUpdateOneWithoutEmailAddressesNestedInput
+    emailMessages?: EmailMessageUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateWithoutDomainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    emailMessages?: EmailMessageUncheckedUpdateManyWithoutEmailAddressNestedInput
+  }
+
+  export type EmailAddressUncheckedUpdateManyWithoutDomainInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageCreateManyEmailAddressInput = {
+    id?: string
+    subject: string
+    body: string
+    attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: $Enums.EmailMessageStatus
+    mailerIdentifier: string
+    receivedAt?: Date | string
+  }
+
+  export type EmailMessageUpdateWithoutEmailAddressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailMessageUncheckedUpdateWithoutEmailAddressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailMessageUncheckedUpdateManyWithoutEmailAddressInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
+    senderMeta?: JsonNullValueInput | InputJsonValue
+    recipientMeta?: JsonNullValueInput | InputJsonValue
+    status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
+    mailerIdentifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MailBodyCreateManyMailboxInput = {
     id?: string
     subject: string
@@ -7422,7 +13788,7 @@ export namespace Prisma {
     expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    account?: AccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
+    account?: ConnectedAccountUpdateOneRequiredWithoutSmtpAccountsNestedInput
   }
 
   export type SmtpAccountUncheckedUpdateWithoutMailboxInput = {

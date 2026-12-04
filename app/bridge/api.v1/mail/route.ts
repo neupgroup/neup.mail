@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       tags: [] as Prisma.InputJsonValue[],
       receivedAt: parsed.data.receivedAt ?? null,
     });
-    return Response.json({ status: "received", mailBodyId: saved.id }, { status: 201 });
+    return Response.json({ status: "received", emailMessageId: saved.id }, { status: 201 });
   } catch (error) {
     console.error("Failed to persist received mail:", error);
     return Response.json(

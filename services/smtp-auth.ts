@@ -31,7 +31,7 @@ export type CreateSmtpAccountInput = {
 
 export async function getSmtpAuthSettings() {
   const [accounts, mailboxes, smtpAccounts] = await Promise.all([
-    prisma.account.findMany({
+    prisma.connectedAccount.findMany({
       orderBy: {
         displayName: "asc",
       },

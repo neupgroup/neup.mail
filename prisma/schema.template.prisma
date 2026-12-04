@@ -8,7 +8,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Account {
+model ConnectedAccount {
   id           String        @id @default(cuid())
   connectionId String
   neupid       String
@@ -20,6 +20,64 @@ model Account {
   smtpAccounts SmtpAccount[]
 
   @@map("account")
+}
+
+enum EmailMessageStatus {
+  opened
+  unopened
+}
+
+model Account {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  displayName    String         @map("display_name")
+  displayImage   String?        @map("display_image")
+  neupid         String
+  status         String
+  emailAddresses EmailAddress[]
+
+  @@map("accounts")
+}
+
+model Domain {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  domainName     String         @map("domain_name")
+  status         String
+  emailAddresses EmailAddress[]
+
+  @@map("domains")
+}
+
+model EmailAddress {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email         String
+  domainId      String         @map("domain_id") @db.Uuid
+  domain        Domain         @relation(fields: [domainId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  accountId     String?        @map("account_id") @db.Uuid
+  account       Account?       @relation(fields: [accountId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  emailMessages EmailMessage[]
+  status        String
+
+  @@index([domainId])
+  @@index([accountId])
+  @@map("email_addresses")
+}
+
+model EmailMessage {
+  id               String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  emailId          String?            @map("email_id") @db.Uuid
+  emailAddress     EmailAddress?      @relation(fields: [emailId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  subject          String
+  body             String
+  attachments      Json[]             @default([])
+  senderMeta       Json               @default("{}") @map("sender_meta")
+  recipientMeta    Json               @default("{}") @map("receipent_meta")
+  status           EmailMessageStatus @default(unopened)
+  mailerIdentifier String             @unique @map("mailer_identifier")
+  receivedAt       DateTime           @default(now()) @map("received_at")
+
+  @@index([emailId])
+  @@index([receivedAt])
+  @@map("email_messages")
 }
 
 model Mailbox {
@@ -50,11 +108,11 @@ model MailBody {
 }
 
 model SmtpAccount {
-  id         String    @id @default(cuid())
+  id         String           @id @default(cuid())
   accountId  String
-  account    Account   @relation(fields: [accountId], references: [id])
+  account    ConnectedAccount @relation(fields: [accountId], references: [id])
   mailboxId  String
-  mailbox    Mailbox   @relation(fields: [mailboxId], references: [id])
+  mailbox    Mailbox          @relation(fields: [mailboxId], references: [id])
   passphrase String
   expiresOn  DateTime?
   status     String

@@ -123,7 +123,7 @@ export async function checkAccountExistence(
   const identity = getAccountIdentity(authAccountToken);
   if (!identity) return null;
 
-  const account = await prisma.account.findFirst({
+  const account = await prisma.connectedAccount.findFirst({
     where: {
       OR: [
         { connectionId: identity.accountId },
@@ -192,7 +192,7 @@ export async function createLocalAccount(
     throw new Error("Authenticated account token is required before creating a local account.");
   }
 
-  const existingAccount = await prisma.account.findFirst({
+  const existingAccount = await prisma.connectedAccount.findFirst({
     where: {
       OR: [
         { connectionId: remoteAccount.connectionId },
@@ -205,7 +205,7 @@ export async function createLocalAccount(
   });
 
   if (existingAccount) {
-    const updatedAccount = await prisma.account.update({
+    const updatedAccount = await prisma.connectedAccount.update({
       where: {
         id: existingAccount.id,
       },
@@ -223,7 +223,7 @@ export async function createLocalAccount(
     return toActiveAccount(updatedAccount);
   }
 
-  const account = await prisma.account.create({
+  const account = await prisma.connectedAccount.create({
     data: {
       connectionId: remoteAccount.connectionId,
       neupid: identity.neupid,
@@ -246,7 +246,7 @@ export async function useAccount(
 
   const existingAccount = await checkAccountExistence(identity.authAccountToken);
   if (existingAccount) {
-    const account = await prisma.account.update({
+    const account = await prisma.connectedAccount.update({
       where: {
         id: existingAccount.id,
       },

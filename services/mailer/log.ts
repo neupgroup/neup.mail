@@ -1,10 +1,11 @@
 import { prisma, type Prisma } from "@neup/core/database/prisma";
+import { saveEmailMessage } from "@/services/mailer/email-messages";
 
 export type MailerLogAttachment = Prisma.InputJsonValue;
 export type MailerLogTag = Prisma.InputJsonValue;
 
 // Payload persisted for an inbound email received by the Go mailer.
-// Stored as mailbody.direction="received" and mailbody.folder="inbox".
+// Stored in email_messages with sender and recipient metadata.
 export type LogReceiveInput = {
   mailboxEmail: string;
   from: string;
@@ -47,24 +48,14 @@ export type LogCancelInput = {
 };
 
 export async function logReceivedMail(input: LogReceiveInput) {
-  const mailbox = await getOrCreateMailbox(input.mailboxEmail);
-
-  return prisma.mailBody.create({
-    data: {
-      owner: mailbox.id,
-      subject: input.subject || "No Subject",
-      body: input.body,
-      attachments: input.attachments ?? [],
-      direction: "received",
-      folder: "inbox",
-      tags: [
-        ...baseTags("received", input.tags),
-        { name: "from", value: input.from },
-        { name: "to", value: input.to },
-      ],
-      doneOn: input.receivedAt ?? new Date(),
-      status: input.status ?? "unread",
-    },
+  return saveEmailMessage({
+    subject: input.subject,
+    body: input.body,
+    attachments: input.attachments,
+    senderMeta: { address: input.from },
+    recipientMeta: { addresses: input.to },
+    status: input.status?.toLowerCase() === "read" ? "opened" : "unopened",
+    receivedAt: input.receivedAt ?? new Date(),
   });
 }
 

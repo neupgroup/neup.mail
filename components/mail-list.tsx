@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { ScrollArea } from "@neup/components/ui/scroll-area"
 import { useMail } from "@/hooks/use-mail"
 import type { Mail } from "@/lib/types"
+import { getMailPreview } from "@/lib/mail-content"
 import { Avatar, AvatarFallback } from "@neup/components/ui/avatar"
 
 interface MailListProps {
@@ -55,7 +56,7 @@ export function MailList({ items }: MailListProps) {
                 </div>
               </div>
               <div className="mt-1 line-clamp-1 text-sm text-slate-500">
-                {item.text}
+                {getMailPreview(item.text || item.body)}
               </div>
             </div>
             {item.labels.includes("updates") && (

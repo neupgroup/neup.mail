@@ -4,11 +4,14 @@ import (
 	"bufio"
 	"bytes"
 	"crypto/tls"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"io"
 	"log"
 	"mime"
+	"mime/multipart"
+	"mime/quotedprintable"
 	"net"
 	"net/mail"
 	"regexp"
@@ -211,6 +214,7 @@ func parseMessage(id string, raw []byte, flags []string) (Message, error) {
 	}
 
 	body, _ := io.ReadAll(parsed.Body)
+	body, _ = extractMessageBody(parsed.Header, body)
 	date := time.Now()
 	if rawDate := parsed.Header.Get("Date"); rawDate != "" {
 		if parsedDate, err := mail.ParseDate(rawDate); err == nil {
@@ -228,6 +232,66 @@ func parseMessage(id string, raw []byte, flags []string) (Message, error) {
 		Read:    hasFlag(flags, "\\Seen"),
 		Labels:  flags,
 	}, nil
+}
+
+// extractMessageBody selects a renderable message body, preferring HTML while retaining plain-text fallback.
+func extractMessageBody(header mail.Header, raw []byte) ([]byte, bool) {
+	mediaType, params, err := mime.ParseMediaType(header.Get("Content-Type"))
+	if err != nil {
+		mediaType = "text/plain"
+	}
+
+	if strings.HasPrefix(mediaType, "multipart/") {
+		reader := multipart.NewReader(bytes.NewReader(raw), params["boundary"])
+		var plain []byte
+		for {
+			part, err := reader.NextPart()
+			if err != nil {
+				break
+			}
+			partBody, readErr := io.ReadAll(part)
+			if readErr != nil {
+				_ = part.Close()
+				continue
+			}
+			extracted, isHTML := extractMessageBody(mail.Header(part.Header), partBody)
+			if isHTML {
+				_ = part.Close()
+				return extracted, true
+			}
+			partType, _, _ := mime.ParseMediaType(part.Header.Get("Content-Type"))
+			if (partType == "text/plain" || partType == "") && plain == nil {
+				plain = extracted
+			}
+			_ = part.Close()
+		}
+		if plain != nil {
+			return plain, false
+		}
+		return raw, false
+	}
+
+	if mediaType != "text/html" && mediaType != "text/plain" {
+		return raw, false
+	}
+	return decodeTransferEncoding(header.Get("Content-Transfer-Encoding"), raw), mediaType == "text/html"
+}
+
+// decodeTransferEncoding decodes common MIME body encodings without failing the whole message.
+func decodeTransferEncoding(encoding string, body []byte) []byte {
+	switch strings.ToLower(strings.TrimSpace(encoding)) {
+	case "base64":
+		decoded, err := io.ReadAll(base64.NewDecoder(base64.StdEncoding, bytes.NewReader(body)))
+		if err == nil {
+			return decoded
+		}
+	case "quoted-printable":
+		decoded, err := io.ReadAll(quotedprintable.NewReader(bytes.NewReader(body)))
+		if err == nil {
+			return decoded
+		}
+	}
+	return body
 }
 
 func splitAddresses(raw string) []string {

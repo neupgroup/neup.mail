@@ -25,6 +25,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 
 import { Mail } from "@/lib/types"
+import { EmailBody } from "@/components/email-body"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -189,9 +190,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             </div>
           )}
         </div>
-        <div className="max-w-3xl whitespace-pre-wrap py-10 text-base leading-7 text-slate-950">
-          {mail.body}
-        </div>
+        <EmailBody body={mail.body} />
         <div className="border-t border-border/80 py-7">
           <div className="flex items-center gap-2 text-sm">
             <span className="font-semibold text-slate-900">1 Attachments</span>

@@ -120,7 +120,7 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.AccountScalarFieldEnum = {
+exports.Prisma.ConnectedAccountScalarFieldEnum = {
   id: 'id',
   connectionId: 'connectionId',
   neupid: 'neupid',
@@ -129,6 +129,41 @@ exports.Prisma.AccountScalarFieldEnum = {
   lastActive: 'lastActive',
   lastSynced: 'lastSynced',
   status: 'status'
+};
+
+exports.Prisma.AccountScalarFieldEnum = {
+  id: 'id',
+  displayName: 'displayName',
+  displayImage: 'displayImage',
+  neupid: 'neupid',
+  status: 'status'
+};
+
+exports.Prisma.DomainScalarFieldEnum = {
+  id: 'id',
+  domainName: 'domainName',
+  status: 'status'
+};
+
+exports.Prisma.EmailAddressScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  domainId: 'domainId',
+  accountId: 'accountId',
+  status: 'status'
+};
+
+exports.Prisma.EmailMessageScalarFieldEnum = {
+  id: 'id',
+  emailId: 'emailId',
+  subject: 'subject',
+  body: 'body',
+  attachments: 'attachments',
+  senderMeta: 'senderMeta',
+  recipientMeta: 'recipientMeta',
+  status: 'status',
+  mailerIdentifier: 'mailerIdentifier',
+  receivedAt: 'receivedAt'
 };
 
 exports.Prisma.MailboxScalarFieldEnum = {
@@ -166,6 +201,10 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -176,9 +215,22 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+exports.EmailMessageStatus = exports.$Enums.EmailMessageStatus = {
+  opened: 'opened',
+  unopened: 'unopened'
+};
 
 exports.Prisma.ModelName = {
+  ConnectedAccount: 'ConnectedAccount',
   Account: 'Account',
+  Domain: 'Domain',
+  EmailAddress: 'EmailAddress',
+  EmailMessage: 'EmailMessage',
   Mailbox: 'Mailbox',
   MailBody: 'MailBody',
   SmtpAccount: 'SmtpAccount'

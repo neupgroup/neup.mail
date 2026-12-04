@@ -20,7 +20,7 @@ import type { Prisma } from "@neup/core/database/prisma";
 // }
 //
 // Success response: 201
-// { "mailBodyId": "mail_body_id", "status": "logged" }
+// { "emailMessageId": "email_message_uuid", "status": "logged" }
 //
 // Failure response: 400
 // { "error": "invalid_json" }
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     receivedAt: parsed.data.receivedAt ?? null,
   });
 
-  return Response.json({ mailBodyId: mail.id, status: "logged" }, { status: 201 });
+  return Response.json({ emailMessageId: mail.id, status: "logged" }, { status: 201 });
 }
 
 async function parseJsonRequest<T extends z.ZodTypeAny>(request: Request, schema: T) {

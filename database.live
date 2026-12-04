@@ -1,0 +1,81 @@
+Table: account, Model: ConnectedAccount
+Fields:
+> id: string, cuid;
+> connectionId: string;
+> neupid: string;
+> displayName: string;
+> displayImage: string, nullable;
+> lastActive: timestamp, nullable;
+> lastSynced: timestamp, nullable;
+> status: string;
+
+Table: accounts, Model: Account
+Fields:
+> id: uuid, default: gen_random_uuid();
+> display_name: string;
+> display_image: string, nullable;
+> neupid: string;
+> status: string;
+
+Table: domains, Model: Domain
+Fields:
+> id: uuid, default: gen_random_uuid();
+> domain_name: string;
+> status: string;
+
+Table: email_addresses, Model: EmailAddress
+Fields:
+> id: uuid, default: gen_random_uuid();
+> email: string;
+> domain_id: uuid;
+.. references domains.id;
+> account_id: uuid, nullable;
+.. references accounts.id;
+> status: string;
+
+Table: email_messages, Model: EmailMessage
+Fields:
+> id: uuid, default: gen_random_uuid();
+> email_id: uuid, nullable;
+.. references email_addresses.id;
+> subject: string;
+> body: string;
+> attachments: jsonb array, default: [];
+> sender_meta: jsonb, default: {};
+> receipent_meta: jsonb, default: {};
+> status: enum(opened, unopened), default: unopened;
+> mailer_identifier: string, unique;
+> received_at: timestamp, default: current_timestamp;
+
+Table: mailbox, Model: Mailbox
+Fields:
+> id: string, cuid;
+> email: string;
+> createdOn: timestamp;
+> lastChecked: timestamp, nullable;
+
+Table: mailbody, Model: MailBody
+Fields:
+> id: string, cuid;
+> owner: string;
+.. references mailbox.id;
+> subject: string;
+> body: string;
+> attachments: jsonb array;
+> direction: string;
+> folder: string;
+> tags: jsonb array;
+> doneOn: timestamp, nullable;
+> status: string;
+
+Table: smtp_account, Model: SmtpAccount
+Fields:
+> id: string, cuid;
+> accountId: string;
+.. references account.id;
+> mailboxId: string;
+.. references mailbox.id;
+> passphrase: string;
+> expiresOn: timestamp, nullable;
+> status: string;
+> createdOn: timestamp;

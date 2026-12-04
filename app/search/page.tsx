@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
 
 import { searchMails } from "@/services/mail";
+import { getMailPreview } from "@/lib/mail-content";
 import { Avatar, AvatarFallback } from "@neup/components/ui/avatar";
 import { Badge } from "@neup/components/ui/badge";
 import { Button } from "@neup/components/ui/button";
@@ -97,7 +98,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="line-clamp-2 text-sm leading-6 text-slate-600">{mail.text || mail.body}</p>
+                  <p className="line-clamp-2 text-sm leading-6 text-slate-600">{getMailPreview(mail.text || mail.body)}</p>
                 </CardContent>
               </Card>
             ))

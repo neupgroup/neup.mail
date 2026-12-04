@@ -9,6 +9,7 @@ import { useMail } from "@/hooks/use-mail"
 import type { Mail } from "@/lib/types"
 import { getMailPreview } from "@/lib/mail-content"
 import { Avatar, AvatarFallback } from "@neup/components/ui/avatar"
+import { updateMessageReadStatus } from "@/app/actions"
 
 interface MailListProps {
   items: Mail[]
@@ -27,12 +28,15 @@ export function MailList({ items }: MailListProps) {
               "group flex min-h-[104px] items-center gap-4 border-b border-border/70 px-5 py-4 text-left transition-colors hover:bg-slate-50",
               mail.selected === item.id && "bg-primary/5 shadow-[inset_4px_0_0_hsl(var(--primary))]"
             )}
-            onClick={() =>
+            onClick={() => {
               setMail({
                 ...mail,
                 selected: item.id,
               })
-            }
+              if (!item.read) {
+                void updateMessageReadStatus({ id: item.id, read: true })
+              }
+            }}
           >
             <span
               className={cn(
@@ -49,13 +53,24 @@ export function MailList({ items }: MailListProps) {
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-semibold text-slate-950">{item.name}</div>
-                  <div className="mt-1 truncate text-sm font-semibold text-slate-900">{item.subject}</div>
+                  <div
+                    className="mt-1 block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-slate-900"
+                    title={item.subject}
+                  >
+                    {item.subject}
+                  </div>
                 </div>
-                <div className="shrink-0 text-xs text-slate-500">
-                  {formatMailDate(item.date)}
+                <div className="flex shrink-0 flex-col items-end gap-1 text-xs">
+                  <span className="text-slate-500">{formatMailDate(item.date)}</span>
+                  <span className={cn("font-medium", item.read ? "text-slate-400" : "text-primary")}>
+                    {item.read ? "Read" : "Unread"}
+                  </span>
                 </div>
               </div>
-              <div className="mt-1 line-clamp-1 text-sm text-slate-500">
+              <div
+                className="mt-1 block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm text-slate-500"
+                title={getMailPreview(item.text || item.body)}
+              >
                 {getMailPreview(item.text || item.body)}
               </div>
             </div>

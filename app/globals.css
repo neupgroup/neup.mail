@@ -2,6 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+.mail-body {
+  overflow-wrap: anywhere;
+  color: #334155;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.mail-body .forwarded-message {
+  margin: 1.25rem 0;
+  border-left: 3px solid #64748b;
+  border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+  color: #334155;
+}
+
+.mail-body .forwarded-message__title {
+  margin-bottom: 0.6rem;
+  color: #0f172a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.mail-body .forwarded-message__row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+}
+
+.mail-body .forwarded-message__row strong {
+  color: #64748b;
+}
+
+.mail-body p {
+  margin: 0 0 1rem;
+}
+
+.mail-body p:last-child {
+  margin-bottom: 0;
+}
+
 @layer base {
   :root {
     --background: 220 33% 98%;

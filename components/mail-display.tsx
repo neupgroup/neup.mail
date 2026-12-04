@@ -102,7 +102,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
   }
 
   return (
-    <div className="flex h-full flex-col bg-white">
+    <div className="h-full overflow-y-auto bg-white">
       <div className="flex h-[72px] shrink-0 items-center border-b border-border/80 px-5 text-slate-600">
         <div className="flex items-center gap-3">
           <Button type="ghost" variant="tertiary" size="icon" disabled={!mail}>
@@ -149,7 +149,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-7 py-7">
+      <div className="px-7 py-7">
         <div className="mb-8 flex items-center gap-3">
           <h2 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-normal text-slate-950">
             {mail.subject}

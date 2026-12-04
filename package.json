@@ -50,6 +50,7 @@
     "jotai": "2.8.0",
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.475.0",
+    "mailparser": "^3.7.4",
     "next": "^16.2.11",
     "patch-package": "^8.0.0",
     "pg": "^8.22.0",

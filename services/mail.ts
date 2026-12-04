@@ -1,5 +1,6 @@
 import { prisma } from '@neup/core/database/prisma';
 import { saveEmailMessage } from "@/services/mailer/email-messages";
+import { renderInboundMailBody } from "@/lib/inbound-mail";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
 const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
@@ -22,6 +23,8 @@ type Mail = {
   labels: string[];
   body: string;
 };
+
+export type MailDetail = Mail & { rawBody: string };
 
 type MailerMessage = {
   id: string;
@@ -101,7 +104,6 @@ export async function fetchPendingMailsFromMailer(): Promise<{
       };
     }
 
-    const mappedMails = payload.result.map(mapMailerMessage);
     try {
       await Promise.all(payload.result.map(savePendingMailerMessage));
     } catch {
@@ -113,6 +115,8 @@ export async function fetchPendingMailsFromMailer(): Promise<{
         error: "Fetched emails could not be saved.",
       };
     }
+
+    const mappedMails = await Promise.all(payload.result.map(mapMailerMessage));
 
     return {
       mails: mappedMails,
@@ -191,16 +195,17 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
   }
 }
 
-function mapMailerMessage(message: MailerMessage): Mail {
+async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
   const from = parseMailerFrom(message.from);
+  const body = await renderInboundMailBody(message.body || "");
 
   return {
     id: message.id,
     name: from.name,
     email: from.email,
     subject: message.subject || "No Subject",
-    text: message.body || "",
-    body: message.body || "",
+    text: body.text,
+    body: body.html,
     date: message.receivedAt || new Date().toISOString(),
     read: message.status.toLowerCase() === "read",
     labels: ["pending"],
@@ -247,43 +252,86 @@ export async function getMails(): Promise<Mail[]> {
     prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
   ]);
 
-  const legacyMails = mailBodies.map((mail) => {
+  const legacyMails = await Promise.all(mailBodies.map(async (mail) => {
     const labels = mail.tags
       .map((tag) => parseTagName(tag))
       .filter((tag): tag is string => Boolean(tag));
+    const body = await renderInboundMailBody(mail.body);
 
     return {
       id: mail.id,
       name: mail.mailbox.email,
       email: mail.mailbox.email,
       subject: mail.subject || "No Subject",
-      text: mail.body,
-      body: mail.body,
+      text: body.text,
+      body: body.html,
       date: (mail.doneOn ?? new Date()).toISOString(),
       read: mail.status.toLowerCase() === "read",
       labels,
     };
-  });
+  }));
 
-  const savedEmails = emailMessages.map((email) => {
+  const savedEmails = await Promise.all(emailMessages.map(async (email) => {
     const sender = readMetadataAddress(email.senderMeta);
+    const body = await renderInboundMailBody(email.body);
 
     return {
       id: email.id,
       name: sender.name,
       email: sender.email,
       subject: email.subject || "No Subject",
-      text: email.body,
-      body: email.body,
+      text: body.text,
+      body: body.html,
       date: email.receivedAt.toISOString(),
       read: email.status === "opened",
       labels: [],
     };
-  });
+  }));
 
   return [...legacyMails, ...savedEmails].sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
+}
+
+// getMailById returns one stored message with its MIME-rendered body and raw source.
+export async function getMailById(id: string): Promise<MailDetail | null> {
+  const [legacyMail, savedEmail] = await Promise.all([
+    prisma.mailBody.findUnique({ where: { id }, include: { mailbox: true } }),
+    prisma.emailMessage.findUnique({ where: { id } }),
+  ]);
+
+  if (legacyMail) {
+    const body = await renderInboundMailBody(legacyMail.body);
+    const labels = legacyMail.tags.map(parseTagName).filter((tag): tag is string => Boolean(tag));
+    return {
+      id: legacyMail.id,
+      name: legacyMail.mailbox.email,
+      email: legacyMail.mailbox.email,
+      subject: legacyMail.subject || "No Subject",
+      text: body.text,
+      body: body.html,
+      rawBody: legacyMail.body,
+      date: (legacyMail.doneOn ?? new Date()).toISOString(),
+      read: legacyMail.status.toLowerCase() === "read",
+      labels,
+    };
+  }
+
+  if (!savedEmail) return null;
+  const sender = readMetadataAddress(savedEmail.senderMeta);
+  const body = await renderInboundMailBody(savedEmail.body);
+  return {
+    id: savedEmail.id,
+    name: sender.name,
+    email: sender.email,
+    subject: savedEmail.subject || "No Subject",
+    text: body.text,
+    body: body.html,
+    rawBody: savedEmail.body,
+    date: savedEmail.receivedAt.toISOString(),
+    read: savedEmail.status === "opened",
+    labels: [],
+  };
 }
 
 // readMetadataAddress extracts display and address values from a JSON sender object.

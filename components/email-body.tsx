@@ -55,7 +55,7 @@ function sanitizeEmailHtml(body: string): string {
     .map((style) => `<style>${style}</style>`)
     .join("")
 
-  return `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${safeEmailCsp}">${styles}<meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${parsed.body.innerHTML}</body></html>`
+  return `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${safeEmailCsp}">${styles}<style>html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{margin:8px}</style><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${parsed.body.innerHTML}</body></html>`
 }
 
 // EmailBody renders plain text directly and HTML inside an isolated, script-disabled frame.
@@ -72,12 +72,19 @@ export function EmailBody({ body }: EmailBodyProps) {
   }
 
   return (
-    <iframe
-      title="Email message content"
-      className="my-6 h-[65vh] min-h-[420px] w-full max-w-4xl border border-slate-200 bg-white"
-      sandbox=""
-      referrerPolicy="no-referrer"
-      srcDoc={sanitizedBody.body === body ? sanitizedBody.document : ""}
+    <div
+      className="my-6 w-full rounded-lg border border-slate-200/70 bg-white p-2"
+      dangerouslySetInnerHTML={{
+        __html: sanitizedBody.body === body ? extractSanitizedBody(sanitizedBody.document) : "",
+      }}
     />
   )
+}
+
+// extractSanitizedBody returns only the sanitized document body markup.
+function extractSanitizedBody(document: string): string {
+  const bodyStart = document.indexOf("<body>")
+  const bodyEnd = document.lastIndexOf("</body>")
+  if (bodyStart < 0 || bodyEnd < bodyStart) return ""
+  return document.slice(bodyStart + "<body>".length, bodyEnd)
 }

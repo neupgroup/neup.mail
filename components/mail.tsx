@@ -52,7 +52,7 @@ export function Mail({
   accounts,
   activeAccount,
   mails,
-  defaultLayout = [22, 34, 44],
+  defaultLayout = [22, 28, 50],
   defaultCollapsed = false,
   navCollapsedSize,
 }: MailProps) {
@@ -270,7 +270,7 @@ export function Mail({
           <ResizablePanel defaultSize={defaultLayout[1] + defaultLayout[2]} minSize={60}>
             <div className="flex h-full flex-col bg-white">
               <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
-                <ResizablePanel defaultSize={defaultLayout[1]} minSize={32}>
+                <ResizablePanel defaultSize={defaultLayout[1]} minSize={24}>
                   <Tabs defaultValue="primary" className="flex h-full flex-col">
                     <TabsList className="grid h-[72px] shrink-0 grid-cols-3 rounded-none border-b border-border/80 bg-white p-0">
                       <TabsTrigger

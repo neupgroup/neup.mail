@@ -32,7 +32,7 @@ export default async function ManageEmailsPage() {
               <li key={`${mail.id}-${mail.date}`} className="flex flex-col gap-2 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-6">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="truncate font-semibold text-slate-950">{mail.subject}</h2>
+                  <h2 className="truncate font-semibold text-slate-950"><Link href={`/manage/emails/${encodeURIComponent(mail.id)}`} className="hover:text-primary">{mail.subject}</Link></h2>
                     {mail.labels.includes("pending") && <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">Pending</span>}
                   </div>
                   <p className="mt-1 truncate text-sm text-slate-500">{mail.name} &lt;{mail.email}&gt;</p>

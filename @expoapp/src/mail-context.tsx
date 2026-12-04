@@ -5,6 +5,7 @@ import type { MailMessage, SendMessageInput } from "./mail-types";
 const storageKey = "neup-mail.messages.v1";
 const apiBaseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL?.trim() || "https://neupgroup.com/mail").replace(/\/$/, "");
 const avatarColors = ["#e8d9fa", "#d6e9df", "#f4dfd5", "#f8e8bf", "#d8e4fb"];
+const fetchErrorMessage = "Unable to fetch emails, We're working on solving this. Please try again later.";
 type MailContextValue = { messages: MailMessage[]; loading: boolean; error: string | null; refresh: () => Promise<void>; markRead: (id: string) => void; toggleStar: (id: string) => void; archive: (id: string) => void; send: (input: SendMessageInput) => Promise<void> };
 const MailContext = createContext<MailContextValue | null>(null);
 
@@ -58,8 +59,7 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
       if (!Array.isArray(payload.result)) throw new Error(payload.error?.description ?? "Mail server returned an invalid inbox response.");
       await persistMessages(payload.result.map(mapApiMail));
     } catch (cause) {
-      const message = cause instanceof Error ? cause.message : "Mail server could not load your inbox.";
-      setError(message);
+      setError(fetchErrorMessage);
       throw cause;
     } finally { setLoading(false); }
   }, [persistMessages]);

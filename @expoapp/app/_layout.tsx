@@ -6,7 +6,7 @@ import { MailProvider } from "@/src/mail-context";
 export default function RootLayout() {
   return (
     <MailProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="dark" backgroundColor="#fff" />
       <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="search" />

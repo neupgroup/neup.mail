@@ -305,6 +305,60 @@ export async function getMails(): Promise<Mail[]> {
   );
 }
 
+// getInboxMails returns stored inbox messages without requesting another sync from the mailer.
+export async function getInboxMails(): Promise<Mail[]> {
+  const [mailBodies, emailMessages, identities] = await Promise.all([
+    prisma.mailBody.findMany({
+      where: { folder: "inbox" },
+      include: { mailbox: true },
+      orderBy: { doneOn: "desc" },
+    }),
+    prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
+    prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
+  ]);
+
+  const legacyMails = await Promise.all(mailBodies.map(async (mail) => {
+    const body = await renderInboundMailBody(mail.body);
+    return {
+      id: mail.id,
+      name: mail.mailbox.email,
+      email: mail.mailbox.email,
+      subject: mail.subject || "No Subject",
+      text: body.text,
+      body: body.html,
+      date: (mail.doneOn ?? new Date()).toISOString(),
+      read: mail.status.toLowerCase() === "read",
+      labels: mail.tags.map(parseTagName).filter((tag): tag is string => Boolean(tag)),
+      attachments: mail.attachments,
+      recipients: getRecipientsFromTags(mail.tags),
+      senderImage: null,
+    };
+  }));
+
+  const savedEmails = await Promise.all(emailMessages.map(async (email) => {
+    const sender = readMetadataAddress(email.senderMeta);
+    const body = await renderInboundMailBody(email.body);
+    return {
+      id: email.id,
+      name: sender.name,
+      email: sender.email,
+      subject: email.subject || "No Subject",
+      text: body.text,
+      body: body.html,
+      date: email.receivedAt.toISOString(),
+      read: email.status === "opened",
+      labels: [],
+      attachments: email.attachments,
+      recipients: readMetadataAddresses(email.recipientMeta),
+      senderImage: readMetadataImage(email.senderMeta),
+    };
+  }));
+
+  return [...legacyMails, ...savedEmails]
+    .map((mail) => applyIdentity(mail, identities))
+    .sort((first, second) => Date.parse(second.date) - Date.parse(first.date));
+}
+
 // getMailById returns one stored message with its MIME-rendered body and raw source.
 export async function getMailById(id: string): Promise<MailDetail | null> {
   const [legacyMail, savedEmail, identities] = await Promise.all([

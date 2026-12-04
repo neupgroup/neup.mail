@@ -1,12 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { MailMessage, SendMessageInput } from "./mail-types";
-import { sampleMessages } from "./sample-messages";
 
 const storageKey = "neup-mail.messages.v1";
 const apiBaseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL?.trim() || "https://neupgroup.com/mail").replace(/\/$/, "");
 const avatarColors = ["#e8d9fa", "#d6e9df", "#f4dfd5", "#f8e8bf", "#d8e4fb"];
-type MailContextValue = { messages: MailMessage[]; loading: boolean; refresh: () => Promise<void>; markRead: (id: string) => void; toggleStar: (id: string) => void; archive: (id: string) => void; send: (input: SendMessageInput) => Promise<void> };
+type MailContextValue = { messages: MailMessage[]; loading: boolean; error: string | null; refresh: () => Promise<void>; markRead: (id: string) => void; toggleStar: (id: string) => void; archive: (id: string) => void; send: (input: SendMessageInput) => Promise<void> };
 const MailContext = createContext<MailContextValue | null>(null);
 
 type ApiMail = {
@@ -40,8 +39,9 @@ function mapApiMail(mail: ApiMail, index: number): MailMessage {
 
 // Loads cached messages and refreshes from the configured mail API.
 export function MailProvider({ children }: { children: React.ReactNode }) {
-  const [messages, setMessages] = useState(sampleMessages);
+  const [messages, setMessages] = useState<MailMessage[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const persistMessages = useCallback(async (nextMessages: MailMessage[]) => {
     setMessages(nextMessages);
@@ -49,13 +49,18 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refresh = useCallback(async () => {
-    if (!apiBaseUrl) return;
     setLoading(true);
+    setError(null);
     try {
       const response = await fetch(`${apiBaseUrl}/bridge/api.v1/mails`);
       if (!response.ok) throw new Error("Mail server could not load your inbox.");
-      const payload: { result?: ApiMail[] } = await response.json();
-      if (Array.isArray(payload.result)) await persistMessages(payload.result.map(mapApiMail));
+      const payload: { status?: string; result?: ApiMail[]; error?: { description?: string } } = await response.json();
+      if (!Array.isArray(payload.result)) throw new Error(payload.error?.description ?? "Mail server returned an invalid inbox response.");
+      await persistMessages(payload.result.map(mapApiMail));
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : "Mail server could not load your inbox.";
+      setError(message);
+      throw cause;
     } finally { setLoading(false); }
   }, [persistMessages]);
 
@@ -63,7 +68,14 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
     let mounted = true;
     const loadMessages = async () => {
       const cached = await AsyncStorage.getItem(storageKey);
-      if (cached && mounted) setMessages(JSON.parse(cached) as MailMessage[]);
+      if (cached && mounted) {
+        const cachedMessages = JSON.parse(cached) as MailMessage[];
+        const inboxMessages = cachedMessages.filter((message) => !message.id.startsWith("welcome-"));
+        setMessages(inboxMessages);
+        if (inboxMessages.length !== cachedMessages.length) {
+          await AsyncStorage.setItem(storageKey, JSON.stringify(inboxMessages));
+        }
+      }
       try { await refresh(); } catch { /* Cached messages remain available offline. */ }
     };
     void loadMessages();
@@ -80,7 +92,7 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
     await refresh();
   }, [refresh]);
 
-  const value = useMemo(() => ({ messages, loading, refresh, markRead, toggleStar, archive, send }), [messages, loading, refresh, markRead, toggleStar, archive, send]);
+  const value = useMemo(() => ({ messages, loading, error, refresh, markRead, toggleStar, archive, send }), [messages, loading, error, refresh, markRead, toggleStar, archive, send]);
   return <MailContext.Provider value={value}>{children}</MailContext.Provider>;
 }
 

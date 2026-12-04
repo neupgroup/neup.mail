@@ -11,7 +11,7 @@ type Folder = (typeof folders)[number];
 
 // Renders inbox navigation, search, and the selected message list.
 export default function InboxScreen() {
-  const { messages, refresh, loading, toggleStar } = useMail();
+  const { messages, refresh, loading, error, toggleStar } = useMail();
   const [folder, setFolder] = useState<Folder>("Inbox");
   const filteredMessages = useMemo(() => messages.filter((message) => {
     const matchesFolder = folder === "Starred" ? message.starred : folder === "Sent" ? message.folder === "sent" : folder === "Drafts" ? message.folder === "drafts" : folder === "Archive" ? message.folder === "archive" : message.folder === "inbox";
@@ -49,7 +49,7 @@ export default function InboxScreen() {
             </View>
             <Pressable accessibilityLabel={item.starred ? "Unstar message" : "Star message"} hitSlop={10} onPress={() => toggleStar(item.id)} style={{ padding: 4 }}><Ionicons name={item.starred ? "star" : "star-outline"} size={17} color={item.starred ? colors.gold : "#b9bec9"} /></Pressable>
           </Pressable>
-        )} ListEmptyComponent={<View style={{ alignItems: "center", paddingTop: 70, paddingHorizontal: 30 }}><Ionicons name="file-tray-outline" size={38} color="#c1c7d2" /><Text style={{ color: colors.ink, fontWeight: "700", marginTop: 14 }}>Nothing here yet</Text><Text style={{ color: colors.muted, textAlign: "center", marginTop: 6 }}>Your {folder.toLowerCase()} messages will show up here.</Text></View>} />
+        )} ListEmptyComponent={<View style={{ alignItems: "center", paddingTop: 70, paddingHorizontal: 30 }}><Ionicons name={error ? "cloud-offline-outline" : "file-tray-outline"} size={38} color="#c1c7d2" /><Text style={{ color: colors.ink, fontWeight: "700", marginTop: 14 }}>{error ? "Couldn’t connect to Neup Mail" : "Nothing here yet"}</Text><Text style={{ color: colors.muted, textAlign: "center", marginTop: 6 }}>{error ?? `Your ${folder.toLowerCase()} messages will show up here.`}</Text>{error ? <Pressable onPress={() => { void refresh().catch(() => undefined); }} style={{ marginTop: 16, paddingHorizontal: 18, paddingVertical: 10, borderRadius: 16, backgroundColor: colors.ink }}><Text style={{ color: "#fff", fontWeight: "700" }}>Try again</Text></Pressable> : null}</View>} />
       </View>
       <Link href="/compose" asChild><Pressable accessibilityLabel="Compose email" style={{ position: "absolute", right: 22, bottom: 28, height: 58, paddingHorizontal: 21, borderRadius: 20, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", gap: 10, shadowColor: colors.ink, shadowOpacity: 0.2, shadowRadius: 12, elevation: 6 }}><Ionicons name="create-outline" size={20} color="#fff" /><Text style={{ color: "#fff", fontSize: 14, fontWeight: "700" }}>Compose</Text></Pressable></Link>
     </SafeAreaView>

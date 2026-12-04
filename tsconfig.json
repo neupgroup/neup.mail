@@ -24,7 +24,8 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@neup/*": ["./@neup/*"]
+      "@neup/*": ["./@neup/*"],
+      "@base/*": ["./@base/*"],
     }
   },
   "include": [
@@ -35,6 +36,8 @@
     ".next/dev/types/**/*.ts"
 , "mail.config"  ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "@mailer",
+    "@expoapp"
   ]
 }

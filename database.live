@@ -22,9 +22,18 @@ Fields:
 > id: uuid, default: gen_random_uuid();
 > email: varchar;
 > name: varchar;
-> Organization: jsonb, default: {};
+> Organization: uuid, nullable;
+.. references organizations_identity.id;
+> organization_metadata: jsonb, default: {};
 > image: varchar, nullable;
 > details: jsonb, default: {};
+
+Table: organizations_identity, Model: OrganizationIdentity
+Fields:
+> id: uuid, default: gen_random_uuid();
+> name: varchar;
+> domain: varchar;
+> displayImage: varchar, nullable;
 
 Table: domains, Model: Domain
 Fields:

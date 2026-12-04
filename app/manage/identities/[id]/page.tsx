@@ -13,7 +13,10 @@ export default async function IdentityDetailPage({ params }: IdentityDetailPageP
   const { id } = await params;
   if (!isUuid(id)) notFound();
 
-  const identity = await prisma.identity.findUnique({ where: { id } });
+  const [identity, organizations] = await Promise.all([
+    prisma.identity.findUnique({ where: { id } }),
+    prisma.organizationIdentity.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, domain: true } }),
+  ]);
   if (!identity) notFound();
 
   const updateAction = updateIdentityAction.bind(null, identity.id);
@@ -27,7 +30,7 @@ export default async function IdentityDetailPage({ params }: IdentityDetailPageP
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Edit identity</h1>
         <p className="mt-3 text-base text-slate-500">Matching sender addresses will appear as {identity.name} in the mail list.</p>
       </div>
-      <IdentityForm action={updateAction} initial={identity} submitLabel="Save changes" />
+      <IdentityForm action={updateAction} initial={identity} organizations={organizations} submitLabel="Save changes" />
     </main>
   );
 }

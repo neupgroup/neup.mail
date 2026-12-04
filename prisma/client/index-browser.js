@@ -143,9 +143,17 @@ exports.Prisma.IdentityScalarFieldEnum = {
   id: 'id',
   email: 'email',
   name: 'name',
-  organization: 'organization',
+  organizationId: 'organizationId',
+  organizationMetadata: 'organizationMetadata',
   image: 'image',
   details: 'details'
+};
+
+exports.Prisma.OrganizationIdentityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  domain: 'domain',
+  displayImage: 'displayImage'
 };
 
 exports.Prisma.DomainScalarFieldEnum = {
@@ -238,6 +246,7 @@ exports.Prisma.ModelName = {
   ConnectedAccount: 'ConnectedAccount',
   Account: 'Account',
   Identity: 'Identity',
+  OrganizationIdentity: 'OrganizationIdentity',
   Domain: 'Domain',
   EmailAddress: 'EmailAddress',
   EmailMessage: 'EmailMessage',

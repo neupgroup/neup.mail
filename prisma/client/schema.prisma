@@ -39,14 +39,26 @@ model Account {
 }
 
 model Identity {
-  id           String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email        String  @db.VarChar
-  name         String  @db.VarChar
-  organization Json    @default("{}") @map("Organization") @db.JsonB
-  image        String? @db.VarChar
-  details      Json    @default("{}") @db.JsonB
+  id                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                String                @db.VarChar
+  name                 String                @db.VarChar
+  organizationId       String?               @map("Organization") @db.Uuid
+  organization         OrganizationIdentity? @relation(fields: [organizationId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  organizationMetadata Json                  @default("{}") @map("organization_metadata") @db.JsonB
+  image                String?               @db.VarChar
+  details              Json                  @default("{}") @db.JsonB
 
   @@map("identities")
+}
+
+model OrganizationIdentity {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String     @db.VarChar
+  domain       String     @db.VarChar
+  displayImage String?    @db.VarChar
+  identities   Identity[]
+
+  @@map("organizations_identity")
 }
 
 model Domain {

@@ -10,6 +10,7 @@ const identitySchema = z.object({
   name: z.string().trim().min(1, "Enter a name."),
   email: z.string().trim().min(3, "Enter an email match pattern.").refine(isValidEmailPattern, "Use an exact email or [local-part regex]@domain.com."),
   image: z.string().trim().url("Enter a valid image URL.").or(z.literal("")).optional(),
+  organizationId: z.string().uuid().or(z.literal("")),
 });
 
 // isValidEmailPattern accepts an exact email or a bracketed local-part regex.
@@ -46,6 +47,7 @@ export async function createIdentityAction(formData: FormData) {
       name: input.name,
       email: input.email,
       image: input.image || null,
+      organizationId: input.organizationId || null,
     },
   });
 
@@ -62,6 +64,7 @@ export async function updateIdentityAction(id: string, formData: FormData) {
       name: input.name,
       email: input.email,
       image: input.image || null,
+      organizationId: input.organizationId || null,
     },
   });
 

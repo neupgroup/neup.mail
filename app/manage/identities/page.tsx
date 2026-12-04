@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ContactRound, Mail, Plus } from "lucide-react";
+import { ArrowLeft, Building2, ContactRound, Mail, Plus } from "lucide-react";
 
 import { prisma } from "@neup/core/database/prisma";
 
@@ -16,8 +16,9 @@ export default async function ManageIdentitiesPage() {
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Identities</h1>
           <p className="mt-3 text-base text-slate-500">Match sender email addresses to the people and organizations they belong to.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500"><span className="font-semibold text-slate-950">{identities.length}</span> identities</div>
+          <Link href="/manage/identities/organization" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"><Building2 className="h-4 w-4" />Organizations</Link>
           <Link href="/manage/identities/new" className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"><Plus className="h-4 w-4" />New identity</Link>
         </div>
       </div>

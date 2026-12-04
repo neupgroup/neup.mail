@@ -29,6 +29,11 @@ export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
  */
 export type Identity = $Result.DefaultSelection<Prisma.$IdentityPayload>
 /**
+ * Model OrganizationIdentity
+ * 
+ */
+export type OrganizationIdentity = $Result.DefaultSelection<Prisma.$OrganizationIdentityPayload>
+/**
  * Model Domain
  * 
  */
@@ -226,6 +231,16 @@ export class PrismaClient<
     * ```
     */
   get identity(): Prisma.IdentityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizationIdentity`: Exposes CRUD operations for the **OrganizationIdentity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizationIdentities
+    * const organizationIdentities = await prisma.organizationIdentity.findMany()
+    * ```
+    */
+  get organizationIdentity(): Prisma.OrganizationIdentityDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.domain`: Exposes CRUD operations for the **Domain** model.
@@ -736,6 +751,7 @@ export namespace Prisma {
     ConnectedAccount: 'ConnectedAccount',
     Account: 'Account',
     Identity: 'Identity',
+    OrganizationIdentity: 'OrganizationIdentity',
     Domain: 'Domain',
     EmailAddress: 'EmailAddress',
     EmailMessage: 'EmailMessage',
@@ -757,7 +773,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "connectedAccount" | "account" | "identity" | "domain" | "emailAddress" | "emailMessage" | "mailbox" | "mailBody" | "smtpAccount"
+      modelProps: "connectedAccount" | "account" | "identity" | "organizationIdentity" | "domain" | "emailAddress" | "emailMessage" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -980,6 +996,80 @@ export namespace Prisma {
           count: {
             args: Prisma.IdentityCountArgs<ExtArgs>
             result: $Utils.Optional<IdentityCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrganizationIdentity: {
+        payload: Prisma.$OrganizationIdentityPayload<ExtArgs>
+        fields: Prisma.OrganizationIdentityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizationIdentityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizationIdentityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizationIdentityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizationIdentityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizationIdentityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizationIdentityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizationIdentityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OrganizationIdentityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>[]
+          }
+          delete: {
+            args: Prisma.OrganizationIdentityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          update: {
+            args: Prisma.OrganizationIdentityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizationIdentityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizationIdentityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OrganizationIdentityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>[]
+          }
+          upsert: {
+            args: Prisma.OrganizationIdentityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizationIdentityPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizationIdentityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizationIdentity>
+          }
+          groupBy: {
+            args: Prisma.OrganizationIdentityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizationIdentityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizationIdentityCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizationIdentityCountAggregateOutputType> | number
           }
         }
       }
@@ -1553,6 +1643,7 @@ export namespace Prisma {
     connectedAccount?: ConnectedAccountOmit
     account?: AccountOmit
     identity?: IdentityOmit
+    organizationIdentity?: OrganizationIdentityOmit
     domain?: DomainOmit
     emailAddress?: EmailAddressOmit
     emailMessage?: EmailMessageOmit
@@ -1693,6 +1784,37 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountEmailAddressesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmailAddressWhereInput
+  }
+
+
+  /**
+   * Count Type OrganizationIdentityCountOutputType
+   */
+
+  export type OrganizationIdentityCountOutputType = {
+    identities: number
+  }
+
+  export type OrganizationIdentityCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    identities?: boolean | OrganizationIdentityCountOutputTypeCountIdentitiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrganizationIdentityCountOutputType without action
+   */
+  export type OrganizationIdentityCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentityCountOutputType
+     */
+    select?: OrganizationIdentityCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrganizationIdentityCountOutputType without action
+   */
+  export type OrganizationIdentityCountOutputTypeCountIdentitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IdentityWhereInput
   }
 
 
@@ -4005,6 +4127,7 @@ export namespace Prisma {
     id: string | null
     email: string | null
     name: string | null
+    organizationId: string | null
     image: string | null
   }
 
@@ -4012,6 +4135,7 @@ export namespace Prisma {
     id: string | null
     email: string | null
     name: string | null
+    organizationId: string | null
     image: string | null
   }
 
@@ -4019,7 +4143,8 @@ export namespace Prisma {
     id: number
     email: number
     name: number
-    organization: number
+    organizationId: number
+    organizationMetadata: number
     image: number
     details: number
     _all: number
@@ -4030,6 +4155,7 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
+    organizationId?: true
     image?: true
   }
 
@@ -4037,6 +4163,7 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
+    organizationId?: true
     image?: true
   }
 
@@ -4044,7 +4171,8 @@ export namespace Prisma {
     id?: true
     email?: true
     name?: true
-    organization?: true
+    organizationId?: true
+    organizationMetadata?: true
     image?: true
     details?: true
     _all?: true
@@ -4126,7 +4254,8 @@ export namespace Prisma {
     id: string
     email: string
     name: string
-    organization: JsonValue
+    organizationId: string | null
+    organizationMetadata: JsonValue
     image: string | null
     details: JsonValue
     _count: IdentityCountAggregateOutputType | null
@@ -4152,48 +4281,67 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
-    organization?: boolean
+    organizationId?: boolean
+    organizationMetadata?: boolean
     image?: boolean
     details?: boolean
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["identity"]>
 
   export type IdentitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
     name?: boolean
-    organization?: boolean
+    organizationId?: boolean
+    organizationMetadata?: boolean
     image?: boolean
     details?: boolean
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["identity"]>
 
   export type IdentitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
     name?: boolean
-    organization?: boolean
+    organizationId?: boolean
+    organizationMetadata?: boolean
     image?: boolean
     details?: boolean
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
   }, ExtArgs["result"]["identity"]>
 
   export type IdentitySelectScalar = {
     id?: boolean
     email?: boolean
     name?: boolean
-    organization?: boolean
+    organizationId?: boolean
+    organizationMetadata?: boolean
     image?: boolean
     details?: boolean
   }
 
-  export type IdentityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "organization" | "image" | "details", ExtArgs["result"]["identity"]>
+  export type IdentityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "organizationId" | "organizationMetadata" | "image" | "details", ExtArgs["result"]["identity"]>
+  export type IdentityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
+  }
+  export type IdentityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
+  }
+  export type IdentityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | Identity$organizationArgs<ExtArgs>
+  }
 
   export type $IdentityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Identity"
-    objects: {}
+    objects: {
+      organization: Prisma.$OrganizationIdentityPayload<ExtArgs> | null
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       email: string
       name: string
-      organization: Prisma.JsonValue
+      organizationId: string | null
+      organizationMetadata: Prisma.JsonValue
       image: string | null
       details: Prisma.JsonValue
     }, ExtArgs["result"]["identity"]>
@@ -4590,6 +4738,7 @@ export namespace Prisma {
    */
   export interface Prisma__IdentityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends Identity$organizationArgs<ExtArgs> = {}>(args?: Subset<T, Identity$organizationArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4622,7 +4771,8 @@ export namespace Prisma {
     readonly id: FieldRef<"Identity", 'String'>
     readonly email: FieldRef<"Identity", 'String'>
     readonly name: FieldRef<"Identity", 'String'>
-    readonly organization: FieldRef<"Identity", 'Json'>
+    readonly organizationId: FieldRef<"Identity", 'String'>
+    readonly organizationMetadata: FieldRef<"Identity", 'Json'>
     readonly image: FieldRef<"Identity", 'String'>
     readonly details: FieldRef<"Identity", 'Json'>
   }
@@ -4642,6 +4792,10 @@ export namespace Prisma {
      */
     omit?: IdentityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    /**
      * Filter, which Identity to fetch.
      */
     where: IdentityWhereUniqueInput
@@ -4660,6 +4814,10 @@ export namespace Prisma {
      */
     omit?: IdentityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    /**
      * Filter, which Identity to fetch.
      */
     where: IdentityWhereUniqueInput
@@ -4677,6 +4835,10 @@ export namespace Prisma {
      * Omit specific fields from the Identity
      */
     omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
     /**
      * Filter, which Identity to fetch.
      */
@@ -4726,6 +4888,10 @@ export namespace Prisma {
      */
     omit?: IdentityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    /**
      * Filter, which Identity to fetch.
      */
     where?: IdentityWhereInput
@@ -4773,6 +4939,10 @@ export namespace Prisma {
      * Omit specific fields from the Identity
      */
     omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
     /**
      * Filter, which Identities to fetch.
      */
@@ -4822,6 +4992,10 @@ export namespace Prisma {
      */
     omit?: IdentityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    /**
      * The data needed to create a Identity.
      */
     data: XOR<IdentityCreateInput, IdentityUncheckedCreateInput>
@@ -4855,6 +5029,10 @@ export namespace Prisma {
      */
     data: IdentityCreateManyInput | IdentityCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4869,6 +5047,10 @@ export namespace Prisma {
      * Omit specific fields from the Identity
      */
     omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
     /**
      * The data needed to update a Identity.
      */
@@ -4921,6 +5103,10 @@ export namespace Prisma {
      * Limit how many Identities to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4935,6 +5121,10 @@ export namespace Prisma {
      * Omit specific fields from the Identity
      */
     omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
     /**
      * The filter to search for the Identity to update in case it exists.
      */
@@ -4962,6 +5152,10 @@ export namespace Prisma {
      */
     omit?: IdentityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    /**
      * Filter which Identity to delete.
      */
     where: IdentityWhereUniqueInput
@@ -4982,6 +5176,25 @@ export namespace Prisma {
   }
 
   /**
+   * Identity.organization
+   */
+  export type Identity$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    where?: OrganizationIdentityWhereInput
+  }
+
+  /**
    * Identity without action
    */
   export type IdentityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4993,6 +5206,1072 @@ export namespace Prisma {
      * Omit specific fields from the Identity
      */
     omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizationIdentity
+   */
+
+  export type AggregateOrganizationIdentity = {
+    _count: OrganizationIdentityCountAggregateOutputType | null
+    _min: OrganizationIdentityMinAggregateOutputType | null
+    _max: OrganizationIdentityMaxAggregateOutputType | null
+  }
+
+  export type OrganizationIdentityMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    domain: string | null
+    displayImage: string | null
+  }
+
+  export type OrganizationIdentityMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    domain: string | null
+    displayImage: string | null
+  }
+
+  export type OrganizationIdentityCountAggregateOutputType = {
+    id: number
+    name: number
+    domain: number
+    displayImage: number
+    _all: number
+  }
+
+
+  export type OrganizationIdentityMinAggregateInputType = {
+    id?: true
+    name?: true
+    domain?: true
+    displayImage?: true
+  }
+
+  export type OrganizationIdentityMaxAggregateInputType = {
+    id?: true
+    name?: true
+    domain?: true
+    displayImage?: true
+  }
+
+  export type OrganizationIdentityCountAggregateInputType = {
+    id?: true
+    name?: true
+    domain?: true
+    displayImage?: true
+    _all?: true
+  }
+
+  export type OrganizationIdentityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizationIdentity to aggregate.
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationIdentities to fetch.
+     */
+    orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizationIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizationIdentities
+    **/
+    _count?: true | OrganizationIdentityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizationIdentityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizationIdentityMaxAggregateInputType
+  }
+
+  export type GetOrganizationIdentityAggregateType<T extends OrganizationIdentityAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizationIdentity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizationIdentity[P]>
+      : GetScalarType<T[P], AggregateOrganizationIdentity[P]>
+  }
+
+
+
+
+  export type OrganizationIdentityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizationIdentityWhereInput
+    orderBy?: OrganizationIdentityOrderByWithAggregationInput | OrganizationIdentityOrderByWithAggregationInput[]
+    by: OrganizationIdentityScalarFieldEnum[] | OrganizationIdentityScalarFieldEnum
+    having?: OrganizationIdentityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizationIdentityCountAggregateInputType | true
+    _min?: OrganizationIdentityMinAggregateInputType
+    _max?: OrganizationIdentityMaxAggregateInputType
+  }
+
+  export type OrganizationIdentityGroupByOutputType = {
+    id: string
+    name: string
+    domain: string
+    displayImage: string | null
+    _count: OrganizationIdentityCountAggregateOutputType | null
+    _min: OrganizationIdentityMinAggregateOutputType | null
+    _max: OrganizationIdentityMaxAggregateOutputType | null
+  }
+
+  type GetOrganizationIdentityGroupByPayload<T extends OrganizationIdentityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizationIdentityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizationIdentityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizationIdentityGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizationIdentityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizationIdentitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    domain?: boolean
+    displayImage?: boolean
+    identities?: boolean | OrganizationIdentity$identitiesArgs<ExtArgs>
+    _count?: boolean | OrganizationIdentityCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizationIdentity"]>
+
+  export type OrganizationIdentitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    domain?: boolean
+    displayImage?: boolean
+  }, ExtArgs["result"]["organizationIdentity"]>
+
+  export type OrganizationIdentitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    domain?: boolean
+    displayImage?: boolean
+  }, ExtArgs["result"]["organizationIdentity"]>
+
+  export type OrganizationIdentitySelectScalar = {
+    id?: boolean
+    name?: boolean
+    domain?: boolean
+    displayImage?: boolean
+  }
+
+  export type OrganizationIdentityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "domain" | "displayImage", ExtArgs["result"]["organizationIdentity"]>
+  export type OrganizationIdentityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    identities?: boolean | OrganizationIdentity$identitiesArgs<ExtArgs>
+    _count?: boolean | OrganizationIdentityCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type OrganizationIdentityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type OrganizationIdentityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $OrganizationIdentityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizationIdentity"
+    objects: {
+      identities: Prisma.$IdentityPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      domain: string
+      displayImage: string | null
+    }, ExtArgs["result"]["organizationIdentity"]>
+    composites: {}
+  }
+
+  type OrganizationIdentityGetPayload<S extends boolean | null | undefined | OrganizationIdentityDefaultArgs> = $Result.GetResult<Prisma.$OrganizationIdentityPayload, S>
+
+  type OrganizationIdentityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizationIdentityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizationIdentityCountAggregateInputType | true
+    }
+
+  export interface OrganizationIdentityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizationIdentity'], meta: { name: 'OrganizationIdentity' } }
+    /**
+     * Find zero or one OrganizationIdentity that matches the filter.
+     * @param {OrganizationIdentityFindUniqueArgs} args - Arguments to find a OrganizationIdentity
+     * @example
+     * // Get one OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizationIdentityFindUniqueArgs>(args: SelectSubset<T, OrganizationIdentityFindUniqueArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizationIdentity that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizationIdentityFindUniqueOrThrowArgs} args - Arguments to find a OrganizationIdentity
+     * @example
+     * // Get one OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizationIdentityFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizationIdentityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizationIdentity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityFindFirstArgs} args - Arguments to find a OrganizationIdentity
+     * @example
+     * // Get one OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizationIdentityFindFirstArgs>(args?: SelectSubset<T, OrganizationIdentityFindFirstArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizationIdentity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityFindFirstOrThrowArgs} args - Arguments to find a OrganizationIdentity
+     * @example
+     * // Get one OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizationIdentityFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizationIdentityFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizationIdentities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizationIdentities
+     * const organizationIdentities = await prisma.organizationIdentity.findMany()
+     * 
+     * // Get first 10 OrganizationIdentities
+     * const organizationIdentities = await prisma.organizationIdentity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizationIdentityFindManyArgs>(args?: SelectSubset<T, OrganizationIdentityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizationIdentity.
+     * @param {OrganizationIdentityCreateArgs} args - Arguments to create a OrganizationIdentity.
+     * @example
+     * // Create one OrganizationIdentity
+     * const OrganizationIdentity = await prisma.organizationIdentity.create({
+     *   data: {
+     *     // ... data to create a OrganizationIdentity
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizationIdentityCreateArgs>(args: SelectSubset<T, OrganizationIdentityCreateArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizationIdentities.
+     * @param {OrganizationIdentityCreateManyArgs} args - Arguments to create many OrganizationIdentities.
+     * @example
+     * // Create many OrganizationIdentities
+     * const organizationIdentity = await prisma.organizationIdentity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizationIdentityCreateManyArgs>(args?: SelectSubset<T, OrganizationIdentityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OrganizationIdentities and returns the data saved in the database.
+     * @param {OrganizationIdentityCreateManyAndReturnArgs} args - Arguments to create many OrganizationIdentities.
+     * @example
+     * // Create many OrganizationIdentities
+     * const organizationIdentity = await prisma.organizationIdentity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OrganizationIdentities and only return the `id`
+     * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OrganizationIdentityCreateManyAndReturnArgs>(args?: SelectSubset<T, OrganizationIdentityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OrganizationIdentity.
+     * @param {OrganizationIdentityDeleteArgs} args - Arguments to delete one OrganizationIdentity.
+     * @example
+     * // Delete one OrganizationIdentity
+     * const OrganizationIdentity = await prisma.organizationIdentity.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizationIdentity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizationIdentityDeleteArgs>(args: SelectSubset<T, OrganizationIdentityDeleteArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizationIdentity.
+     * @param {OrganizationIdentityUpdateArgs} args - Arguments to update one OrganizationIdentity.
+     * @example
+     * // Update one OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizationIdentityUpdateArgs>(args: SelectSubset<T, OrganizationIdentityUpdateArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizationIdentities.
+     * @param {OrganizationIdentityDeleteManyArgs} args - Arguments to filter OrganizationIdentities to delete.
+     * @example
+     * // Delete a few OrganizationIdentities
+     * const { count } = await prisma.organizationIdentity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizationIdentityDeleteManyArgs>(args?: SelectSubset<T, OrganizationIdentityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizationIdentities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizationIdentities
+     * const organizationIdentity = await prisma.organizationIdentity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizationIdentityUpdateManyArgs>(args: SelectSubset<T, OrganizationIdentityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizationIdentities and returns the data updated in the database.
+     * @param {OrganizationIdentityUpdateManyAndReturnArgs} args - Arguments to update many OrganizationIdentities.
+     * @example
+     * // Update many OrganizationIdentities
+     * const organizationIdentity = await prisma.organizationIdentity.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OrganizationIdentities and only return the `id`
+     * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OrganizationIdentityUpdateManyAndReturnArgs>(args: SelectSubset<T, OrganizationIdentityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OrganizationIdentity.
+     * @param {OrganizationIdentityUpsertArgs} args - Arguments to update or create a OrganizationIdentity.
+     * @example
+     * // Update or create a OrganizationIdentity
+     * const organizationIdentity = await prisma.organizationIdentity.upsert({
+     *   create: {
+     *     // ... data to create a OrganizationIdentity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizationIdentity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizationIdentityUpsertArgs>(args: SelectSubset<T, OrganizationIdentityUpsertArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizationIdentities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityCountArgs} args - Arguments to filter OrganizationIdentities to count.
+     * @example
+     * // Count the number of OrganizationIdentities
+     * const count = await prisma.organizationIdentity.count({
+     *   where: {
+     *     // ... the filter for the OrganizationIdentities we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizationIdentityCountArgs>(
+      args?: Subset<T, OrganizationIdentityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizationIdentityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizationIdentity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizationIdentityAggregateArgs>(args: Subset<T, OrganizationIdentityAggregateArgs>): Prisma.PrismaPromise<GetOrganizationIdentityAggregateType<T>>
+
+    /**
+     * Group by OrganizationIdentity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizationIdentityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizationIdentityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizationIdentityGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizationIdentityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizationIdentityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizationIdentityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizationIdentity model
+   */
+  readonly fields: OrganizationIdentityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizationIdentity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizationIdentityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    identities<T extends OrganizationIdentity$identitiesArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationIdentity$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizationIdentity model
+   */
+  interface OrganizationIdentityFieldRefs {
+    readonly id: FieldRef<"OrganizationIdentity", 'String'>
+    readonly name: FieldRef<"OrganizationIdentity", 'String'>
+    readonly domain: FieldRef<"OrganizationIdentity", 'String'>
+    readonly displayImage: FieldRef<"OrganizationIdentity", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizationIdentity findUnique
+   */
+  export type OrganizationIdentityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationIdentity to fetch.
+     */
+    where: OrganizationIdentityWhereUniqueInput
+  }
+
+  /**
+   * OrganizationIdentity findUniqueOrThrow
+   */
+  export type OrganizationIdentityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationIdentity to fetch.
+     */
+    where: OrganizationIdentityWhereUniqueInput
+  }
+
+  /**
+   * OrganizationIdentity findFirst
+   */
+  export type OrganizationIdentityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationIdentity to fetch.
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationIdentities to fetch.
+     */
+    orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizationIdentities.
+     */
+    cursor?: OrganizationIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizationIdentities.
+     */
+    distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationIdentity findFirstOrThrow
+   */
+  export type OrganizationIdentityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationIdentity to fetch.
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationIdentities to fetch.
+     */
+    orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizationIdentities.
+     */
+    cursor?: OrganizationIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizationIdentities.
+     */
+    distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationIdentity findMany
+   */
+  export type OrganizationIdentityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizationIdentities to fetch.
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizationIdentities to fetch.
+     */
+    orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizationIdentities.
+     */
+    cursor?: OrganizationIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizationIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizationIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizationIdentities.
+     */
+    distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationIdentity create
+   */
+  export type OrganizationIdentityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizationIdentity.
+     */
+    data: XOR<OrganizationIdentityCreateInput, OrganizationIdentityUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizationIdentity createMany
+   */
+  export type OrganizationIdentityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizationIdentities.
+     */
+    data: OrganizationIdentityCreateManyInput | OrganizationIdentityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizationIdentity createManyAndReturn
+   */
+  export type OrganizationIdentityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * The data used to create many OrganizationIdentities.
+     */
+    data: OrganizationIdentityCreateManyInput | OrganizationIdentityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizationIdentity update
+   */
+  export type OrganizationIdentityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizationIdentity.
+     */
+    data: XOR<OrganizationIdentityUpdateInput, OrganizationIdentityUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizationIdentity to update.
+     */
+    where: OrganizationIdentityWhereUniqueInput
+  }
+
+  /**
+   * OrganizationIdentity updateMany
+   */
+  export type OrganizationIdentityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizationIdentities.
+     */
+    data: XOR<OrganizationIdentityUpdateManyMutationInput, OrganizationIdentityUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizationIdentities to update
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * Limit how many OrganizationIdentities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizationIdentity updateManyAndReturn
+   */
+  export type OrganizationIdentityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * The data used to update OrganizationIdentities.
+     */
+    data: XOR<OrganizationIdentityUpdateManyMutationInput, OrganizationIdentityUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizationIdentities to update
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * Limit how many OrganizationIdentities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizationIdentity upsert
+   */
+  export type OrganizationIdentityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizationIdentity to update in case it exists.
+     */
+    where: OrganizationIdentityWhereUniqueInput
+    /**
+     * In case the OrganizationIdentity found by the `where` argument doesn't exist, create a new OrganizationIdentity with this data.
+     */
+    create: XOR<OrganizationIdentityCreateInput, OrganizationIdentityUncheckedCreateInput>
+    /**
+     * In case the OrganizationIdentity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizationIdentityUpdateInput, OrganizationIdentityUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizationIdentity delete
+   */
+  export type OrganizationIdentityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizationIdentity to delete.
+     */
+    where: OrganizationIdentityWhereUniqueInput
+  }
+
+  /**
+   * OrganizationIdentity deleteMany
+   */
+  export type OrganizationIdentityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizationIdentities to delete
+     */
+    where?: OrganizationIdentityWhereInput
+    /**
+     * Limit how many OrganizationIdentities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizationIdentity.identities
+   */
+  export type OrganizationIdentity$identitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Identity
+     */
+    select?: IdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Identity
+     */
+    omit?: IdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdentityInclude<ExtArgs> | null
+    where?: IdentityWhereInput
+    orderBy?: IdentityOrderByWithRelationInput | IdentityOrderByWithRelationInput[]
+    cursor?: IdentityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: IdentityScalarFieldEnum | IdentityScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizationIdentity without action
+   */
+  export type OrganizationIdentityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizationIdentity
+     */
+    select?: OrganizationIdentitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizationIdentity
+     */
+    omit?: OrganizationIdentityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizationIdentityInclude<ExtArgs> | null
   }
 
 
@@ -11650,12 +12929,23 @@ export namespace Prisma {
     id: 'id',
     email: 'email',
     name: 'name',
-    organization: 'organization',
+    organizationId: 'organizationId',
+    organizationMetadata: 'organizationMetadata',
     image: 'image',
     details: 'details'
   };
 
   export type IdentityScalarFieldEnum = (typeof IdentityScalarFieldEnum)[keyof typeof IdentityScalarFieldEnum]
+
+
+  export const OrganizationIdentityScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    domain: 'domain',
+    displayImage: 'displayImage'
+  };
+
+  export type OrganizationIdentityScalarFieldEnum = (typeof OrganizationIdentityScalarFieldEnum)[keyof typeof OrganizationIdentityScalarFieldEnum]
 
 
   export const DomainScalarFieldEnum: {
@@ -11990,18 +13280,22 @@ export namespace Prisma {
     id?: UuidFilter<"Identity"> | string
     email?: StringFilter<"Identity"> | string
     name?: StringFilter<"Identity"> | string
-    organization?: JsonFilter<"Identity">
+    organizationId?: UuidNullableFilter<"Identity"> | string | null
+    organizationMetadata?: JsonFilter<"Identity">
     image?: StringNullableFilter<"Identity"> | string | null
     details?: JsonFilter<"Identity">
+    organization?: XOR<OrganizationIdentityNullableScalarRelationFilter, OrganizationIdentityWhereInput> | null
   }
 
   export type IdentityOrderByWithRelationInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
-    organization?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    organizationMetadata?: SortOrder
     image?: SortOrderInput | SortOrder
     details?: SortOrder
+    organization?: OrganizationIdentityOrderByWithRelationInput
   }
 
   export type IdentityWhereUniqueInput = Prisma.AtLeast<{
@@ -12011,16 +13305,19 @@ export namespace Prisma {
     NOT?: IdentityWhereInput | IdentityWhereInput[]
     email?: StringFilter<"Identity"> | string
     name?: StringFilter<"Identity"> | string
-    organization?: JsonFilter<"Identity">
+    organizationId?: UuidNullableFilter<"Identity"> | string | null
+    organizationMetadata?: JsonFilter<"Identity">
     image?: StringNullableFilter<"Identity"> | string | null
     details?: JsonFilter<"Identity">
+    organization?: XOR<OrganizationIdentityNullableScalarRelationFilter, OrganizationIdentityWhereInput> | null
   }, "id">
 
   export type IdentityOrderByWithAggregationInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
-    organization?: SortOrder
+    organizationId?: SortOrderInput | SortOrder
+    organizationMetadata?: SortOrder
     image?: SortOrderInput | SortOrder
     details?: SortOrder
     _count?: IdentityCountOrderByAggregateInput
@@ -12035,9 +13332,60 @@ export namespace Prisma {
     id?: UuidWithAggregatesFilter<"Identity"> | string
     email?: StringWithAggregatesFilter<"Identity"> | string
     name?: StringWithAggregatesFilter<"Identity"> | string
-    organization?: JsonWithAggregatesFilter<"Identity">
+    organizationId?: UuidNullableWithAggregatesFilter<"Identity"> | string | null
+    organizationMetadata?: JsonWithAggregatesFilter<"Identity">
     image?: StringNullableWithAggregatesFilter<"Identity"> | string | null
     details?: JsonWithAggregatesFilter<"Identity">
+  }
+
+  export type OrganizationIdentityWhereInput = {
+    AND?: OrganizationIdentityWhereInput | OrganizationIdentityWhereInput[]
+    OR?: OrganizationIdentityWhereInput[]
+    NOT?: OrganizationIdentityWhereInput | OrganizationIdentityWhereInput[]
+    id?: UuidFilter<"OrganizationIdentity"> | string
+    name?: StringFilter<"OrganizationIdentity"> | string
+    domain?: StringFilter<"OrganizationIdentity"> | string
+    displayImage?: StringNullableFilter<"OrganizationIdentity"> | string | null
+    identities?: IdentityListRelationFilter
+  }
+
+  export type OrganizationIdentityOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    displayImage?: SortOrderInput | SortOrder
+    identities?: IdentityOrderByRelationAggregateInput
+  }
+
+  export type OrganizationIdentityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrganizationIdentityWhereInput | OrganizationIdentityWhereInput[]
+    OR?: OrganizationIdentityWhereInput[]
+    NOT?: OrganizationIdentityWhereInput | OrganizationIdentityWhereInput[]
+    name?: StringFilter<"OrganizationIdentity"> | string
+    domain?: StringFilter<"OrganizationIdentity"> | string
+    displayImage?: StringNullableFilter<"OrganizationIdentity"> | string | null
+    identities?: IdentityListRelationFilter
+  }, "id">
+
+  export type OrganizationIdentityOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    displayImage?: SortOrderInput | SortOrder
+    _count?: OrganizationIdentityCountOrderByAggregateInput
+    _max?: OrganizationIdentityMaxOrderByAggregateInput
+    _min?: OrganizationIdentityMinOrderByAggregateInput
+  }
+
+  export type OrganizationIdentityScalarWhereWithAggregatesInput = {
+    AND?: OrganizationIdentityScalarWhereWithAggregatesInput | OrganizationIdentityScalarWhereWithAggregatesInput[]
+    OR?: OrganizationIdentityScalarWhereWithAggregatesInput[]
+    NOT?: OrganizationIdentityScalarWhereWithAggregatesInput | OrganizationIdentityScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"OrganizationIdentity"> | string
+    name?: StringWithAggregatesFilter<"OrganizationIdentity"> | string
+    domain?: StringWithAggregatesFilter<"OrganizationIdentity"> | string
+    displayImage?: StringNullableWithAggregatesFilter<"OrganizationIdentity"> | string | null
   }
 
   export type DomainWhereInput = {
@@ -12572,16 +13920,18 @@ export namespace Prisma {
     id?: string
     email: string
     name: string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: string | null
     details?: JsonNullValueInput | InputJsonValue
+    organization?: OrganizationIdentityCreateNestedOneWithoutIdentitiesInput
   }
 
   export type IdentityUncheckedCreateInput = {
     id?: string
     email: string
     name: string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationId?: string | null
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: string | null
     details?: JsonNullValueInput | InputJsonValue
   }
@@ -12590,16 +13940,18 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: NullableStringFieldUpdateOperationsInput | string | null
     details?: JsonNullValueInput | InputJsonValue
+    organization?: OrganizationIdentityUpdateOneWithoutIdentitiesNestedInput
   }
 
   export type IdentityUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: NullableStringFieldUpdateOperationsInput | string | null
     details?: JsonNullValueInput | InputJsonValue
   }
@@ -12608,7 +13960,8 @@ export namespace Prisma {
     id?: string
     email: string
     name: string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationId?: string | null
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: string | null
     details?: JsonNullValueInput | InputJsonValue
   }
@@ -12617,7 +13970,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: NullableStringFieldUpdateOperationsInput | string | null
     details?: JsonNullValueInput | InputJsonValue
   }
@@ -12626,9 +13979,63 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    organization?: JsonNullValueInput | InputJsonValue
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
     image?: NullableStringFieldUpdateOperationsInput | string | null
     details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type OrganizationIdentityCreateInput = {
+    id?: string
+    name: string
+    domain: string
+    displayImage?: string | null
+    identities?: IdentityCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationIdentityUncheckedCreateInput = {
+    id?: string
+    name: string
+    domain: string
+    displayImage?: string | null
+    identities?: IdentityUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationIdentityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    identities?: IdentityUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationIdentityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    identities?: IdentityUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationIdentityCreateManyInput = {
+    id?: string
+    name: string
+    domain: string
+    displayImage?: string | null
+  }
+
+  export type OrganizationIdentityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type OrganizationIdentityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type DomainCreateInput = {
@@ -13239,6 +14646,18 @@ export namespace Prisma {
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
   }
+
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -13263,11 +14682,17 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type OrganizationIdentityNullableScalarRelationFilter = {
+    is?: OrganizationIdentityWhereInput | null
+    isNot?: OrganizationIdentityWhereInput | null
+  }
+
   export type IdentityCountOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
-    organization?: SortOrder
+    organizationId?: SortOrder
+    organizationMetadata?: SortOrder
     image?: SortOrder
     details?: SortOrder
   }
@@ -13276,6 +14701,7 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    organizationId?: SortOrder
     image?: SortOrder
   }
 
@@ -13283,7 +14709,23 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    organizationId?: SortOrder
     image?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -13312,6 +14754,37 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type IdentityListRelationFilter = {
+    every?: IdentityWhereInput
+    some?: IdentityWhereInput
+    none?: IdentityWhereInput
+  }
+
+  export type IdentityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizationIdentityCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    displayImage?: SortOrder
+  }
+
+  export type OrganizationIdentityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    displayImage?: SortOrder
+  }
+
+  export type OrganizationIdentityMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    displayImage?: SortOrder
+  }
+
   export type DomainCountOrderByAggregateInput = {
     id?: SortOrder
     domainName?: SortOrder
@@ -13328,18 +14801,6 @@ export namespace Prisma {
     id?: SortOrder
     domainName?: SortOrder
     status?: SortOrder
-  }
-
-  export type UuidNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
 
   export type DomainScalarRelationFilter = {
@@ -13384,21 +14845,6 @@ export namespace Prisma {
     domainId?: SortOrder
     accountId?: SortOrder
     status?: SortOrder
-  }
-
-  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
   export type JsonNullableListFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -13695,6 +15141,64 @@ export namespace Prisma {
     update?: EmailAddressUpdateWithWhereUniqueWithoutAccountInput | EmailAddressUpdateWithWhereUniqueWithoutAccountInput[]
     updateMany?: EmailAddressUpdateManyWithWhereWithoutAccountInput | EmailAddressUpdateManyWithWhereWithoutAccountInput[]
     deleteMany?: EmailAddressScalarWhereInput | EmailAddressScalarWhereInput[]
+  }
+
+  export type OrganizationIdentityCreateNestedOneWithoutIdentitiesInput = {
+    create?: XOR<OrganizationIdentityCreateWithoutIdentitiesInput, OrganizationIdentityUncheckedCreateWithoutIdentitiesInput>
+    connectOrCreate?: OrganizationIdentityCreateOrConnectWithoutIdentitiesInput
+    connect?: OrganizationIdentityWhereUniqueInput
+  }
+
+  export type OrganizationIdentityUpdateOneWithoutIdentitiesNestedInput = {
+    create?: XOR<OrganizationIdentityCreateWithoutIdentitiesInput, OrganizationIdentityUncheckedCreateWithoutIdentitiesInput>
+    connectOrCreate?: OrganizationIdentityCreateOrConnectWithoutIdentitiesInput
+    upsert?: OrganizationIdentityUpsertWithoutIdentitiesInput
+    disconnect?: OrganizationIdentityWhereInput | boolean
+    delete?: OrganizationIdentityWhereInput | boolean
+    connect?: OrganizationIdentityWhereUniqueInput
+    update?: XOR<XOR<OrganizationIdentityUpdateToOneWithWhereWithoutIdentitiesInput, OrganizationIdentityUpdateWithoutIdentitiesInput>, OrganizationIdentityUncheckedUpdateWithoutIdentitiesInput>
+  }
+
+  export type IdentityCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput> | IdentityCreateWithoutOrganizationInput[] | IdentityUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IdentityCreateOrConnectWithoutOrganizationInput | IdentityCreateOrConnectWithoutOrganizationInput[]
+    createMany?: IdentityCreateManyOrganizationInputEnvelope
+    connect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+  }
+
+  export type IdentityUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput> | IdentityCreateWithoutOrganizationInput[] | IdentityUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IdentityCreateOrConnectWithoutOrganizationInput | IdentityCreateOrConnectWithoutOrganizationInput[]
+    createMany?: IdentityCreateManyOrganizationInputEnvelope
+    connect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+  }
+
+  export type IdentityUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput> | IdentityCreateWithoutOrganizationInput[] | IdentityUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IdentityCreateOrConnectWithoutOrganizationInput | IdentityCreateOrConnectWithoutOrganizationInput[]
+    upsert?: IdentityUpsertWithWhereUniqueWithoutOrganizationInput | IdentityUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: IdentityCreateManyOrganizationInputEnvelope
+    set?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    disconnect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    delete?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    connect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    update?: IdentityUpdateWithWhereUniqueWithoutOrganizationInput | IdentityUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: IdentityUpdateManyWithWhereWithoutOrganizationInput | IdentityUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: IdentityScalarWhereInput | IdentityScalarWhereInput[]
+  }
+
+  export type IdentityUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput> | IdentityCreateWithoutOrganizationInput[] | IdentityUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IdentityCreateOrConnectWithoutOrganizationInput | IdentityCreateOrConnectWithoutOrganizationInput[]
+    upsert?: IdentityUpsertWithWhereUniqueWithoutOrganizationInput | IdentityUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: IdentityCreateManyOrganizationInputEnvelope
+    set?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    disconnect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    delete?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    connect?: IdentityWhereUniqueInput | IdentityWhereUniqueInput[]
+    update?: IdentityUpdateWithWhereUniqueWithoutOrganizationInput | IdentityUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: IdentityUpdateManyWithWhereWithoutOrganizationInput | IdentityUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: IdentityScalarWhereInput | IdentityScalarWhereInput[]
   }
 
   export type EmailAddressCreateNestedManyWithoutDomainInput = {
@@ -14121,29 +15625,6 @@ export namespace Prisma {
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
   }
-  export type NestedJsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type NestedUuidNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
@@ -14168,6 +15649,29 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumEmailMessageStatusFilter<$PrismaModel = never> = {
@@ -14320,6 +15824,107 @@ export namespace Prisma {
     domainId?: UuidFilter<"EmailAddress"> | string
     accountId?: UuidNullableFilter<"EmailAddress"> | string | null
     status?: StringFilter<"EmailAddress"> | string
+  }
+
+  export type OrganizationIdentityCreateWithoutIdentitiesInput = {
+    id?: string
+    name: string
+    domain: string
+    displayImage?: string | null
+  }
+
+  export type OrganizationIdentityUncheckedCreateWithoutIdentitiesInput = {
+    id?: string
+    name: string
+    domain: string
+    displayImage?: string | null
+  }
+
+  export type OrganizationIdentityCreateOrConnectWithoutIdentitiesInput = {
+    where: OrganizationIdentityWhereUniqueInput
+    create: XOR<OrganizationIdentityCreateWithoutIdentitiesInput, OrganizationIdentityUncheckedCreateWithoutIdentitiesInput>
+  }
+
+  export type OrganizationIdentityUpsertWithoutIdentitiesInput = {
+    update: XOR<OrganizationIdentityUpdateWithoutIdentitiesInput, OrganizationIdentityUncheckedUpdateWithoutIdentitiesInput>
+    create: XOR<OrganizationIdentityCreateWithoutIdentitiesInput, OrganizationIdentityUncheckedCreateWithoutIdentitiesInput>
+    where?: OrganizationIdentityWhereInput
+  }
+
+  export type OrganizationIdentityUpdateToOneWithWhereWithoutIdentitiesInput = {
+    where?: OrganizationIdentityWhereInput
+    data: XOR<OrganizationIdentityUpdateWithoutIdentitiesInput, OrganizationIdentityUncheckedUpdateWithoutIdentitiesInput>
+  }
+
+  export type OrganizationIdentityUpdateWithoutIdentitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type OrganizationIdentityUncheckedUpdateWithoutIdentitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type IdentityCreateWithoutOrganizationInput = {
+    id?: string
+    email: string
+    name: string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: string | null
+    details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type IdentityUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    email: string
+    name: string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: string | null
+    details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type IdentityCreateOrConnectWithoutOrganizationInput = {
+    where: IdentityWhereUniqueInput
+    create: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type IdentityCreateManyOrganizationInputEnvelope = {
+    data: IdentityCreateManyOrganizationInput | IdentityCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type IdentityUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: IdentityWhereUniqueInput
+    update: XOR<IdentityUpdateWithoutOrganizationInput, IdentityUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<IdentityCreateWithoutOrganizationInput, IdentityUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type IdentityUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: IdentityWhereUniqueInput
+    data: XOR<IdentityUpdateWithoutOrganizationInput, IdentityUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type IdentityUpdateManyWithWhereWithoutOrganizationInput = {
+    where: IdentityScalarWhereInput
+    data: XOR<IdentityUpdateManyMutationInput, IdentityUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type IdentityScalarWhereInput = {
+    AND?: IdentityScalarWhereInput | IdentityScalarWhereInput[]
+    OR?: IdentityScalarWhereInput[]
+    NOT?: IdentityScalarWhereInput | IdentityScalarWhereInput[]
+    id?: UuidFilter<"Identity"> | string
+    email?: StringFilter<"Identity"> | string
+    name?: StringFilter<"Identity"> | string
+    organizationId?: UuidNullableFilter<"Identity"> | string | null
+    organizationMetadata?: JsonFilter<"Identity">
+    image?: StringNullableFilter<"Identity"> | string | null
+    details?: JsonFilter<"Identity">
   }
 
   export type EmailAddressCreateWithoutDomainInput = {
@@ -14896,6 +16501,42 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     domainId?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type IdentityCreateManyOrganizationInput = {
+    id?: string
+    email: string
+    name: string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: string | null
+    details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type IdentityUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type IdentityUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type IdentityUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    organizationMetadata?: JsonNullValueInput | InputJsonValue
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: JsonNullValueInput | InputJsonValue
   }
 
   export type EmailAddressCreateManyDomainInput = {

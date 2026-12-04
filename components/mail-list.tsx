@@ -6,6 +6,7 @@ import { Paperclip, Star } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ScrollArea } from "@neup/components/ui/scroll-area"
 import { useMail } from "@/hooks/use-mail"
+import { useState } from "react"
 import type { Mail } from "@/lib/types"
 import { getMailPreview } from "@/lib/mail-content"
 import { Avatar, AvatarFallback } from "@neup/components/ui/avatar"
@@ -17,15 +18,16 @@ interface MailListProps {
 
 export function MailList({ items }: MailListProps) {
   const [mail, setMail] = useMail()
+  const [openedMessageIds, setOpenedMessageIds] = useState<Set<string>>(() => new Set())
 
   return (
-    <ScrollArea className="h-full">
-      <div className="flex flex-col">
+    <ScrollArea className="h-full min-w-0 w-full max-w-full overflow-hidden">
+      <div className="flex w-full min-w-0 max-w-full flex-col overflow-hidden">
         {items.map((item) => (
           <button
             key={item.id}
             className={cn(
-              "group flex min-h-[104px] items-center gap-4 border-b border-border/70 px-5 py-4 text-left transition-colors hover:bg-slate-50",
+              "group flex w-full min-w-0 max-w-full min-h-[104px] items-center gap-3 overflow-hidden border-b border-border/70 px-4 py-4 text-left transition-colors hover:bg-slate-50",
               mail.selected === item.id && "bg-primary/5 shadow-[inset_4px_0_0_hsl(var(--primary))]"
             )}
             onClick={() => {
@@ -34,25 +36,31 @@ export function MailList({ items }: MailListProps) {
                 selected: item.id,
               })
               if (!item.read) {
+                setOpenedMessageIds((current) => new Set(current).add(item.id))
                 void updateMessageReadStatus({ id: item.id, read: true })
               }
             }}
           >
-            <span
-              className={cn(
-                "h-2.5 w-2.5 shrink-0 rounded-full",
-                item.read ? "bg-transparent" : "bg-primary"
-              )}
-            />
             <Avatar className="h-10 w-10 shrink-0">
               <AvatarFallback className={cn("font-semibold text-white", avatarTone(item.name))}>
                 {getInitials(item.name)}
               </AvatarFallback>
             </Avatar>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="flex min-w-0 items-start gap-3">
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold text-slate-950">{item.name}</div>
+                  <div
+                    className="block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-slate-950"
+                    title={item.name}
+                  >
+                    {item.name}
+                  </div>
+                  <div
+                    className="block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-xs text-slate-500"
+                    title={item.email}
+                  >
+                    {item.email}
+                  </div>
                   <div
                     className="mt-1 block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-slate-900"
                     title={item.subject}
@@ -60,10 +68,10 @@ export function MailList({ items }: MailListProps) {
                     {item.subject}
                   </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1 text-xs">
-                  <span className="text-slate-500">{formatMailDate(item.date)}</span>
-                  <span className={cn("font-medium", item.read ? "text-slate-400" : "text-primary")}>
-                    {item.read ? "Read" : "Unread"}
+                <div className="flex w-12 shrink-0 flex-col items-end gap-1 overflow-hidden text-xs">
+                  <span className="max-w-full truncate text-slate-500">{formatMailDate(item.date)}</span>
+                  <span className={cn("font-medium", item.read || openedMessageIds.has(item.id) ? "text-slate-400" : "text-primary")}>
+                    {item.read || openedMessageIds.has(item.id) ? "Read" : "Unread"}
                   </span>
                 </div>
               </div>

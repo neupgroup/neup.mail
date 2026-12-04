@@ -9,7 +9,6 @@ export type SaveEmailMessageInput = {
   attachments?: Prisma.InputJsonValue[];
   senderMeta: Prisma.InputJsonValue;
   recipientMeta: Prisma.InputJsonValue;
-  status?: "opened" | "unopened";
   receivedAt?: Date;
 };
 
@@ -24,7 +23,7 @@ export async function saveEmailMessage(input: SaveEmailMessageInput) {
     attachments: input.attachments ?? [],
     senderMeta: input.senderMeta,
     recipientMeta: input.recipientMeta,
-    status: input.status ?? "unopened",
+    status: "unopened" as const,
     receivedAt,
   };
 

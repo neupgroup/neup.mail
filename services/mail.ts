@@ -139,15 +139,12 @@ export async function fetchPendingMailsFromMailer(): Promise<{
 // savePendingMailerMessage persists one mailer message with an idempotency key.
 async function savePendingMailerMessage(message: MailerMessage) {
   const sentAt = new Date(message.receivedAt);
-  const status = message.status.toLowerCase() === "read" ? "opened" : "unopened";
-
   return saveEmailMessage({
     subject: message.subject || "No Subject",
     body: message.body || "",
     attachments: [],
     senderMeta: { address: message.from },
     recipientMeta: { addresses: message.to },
-    status,
     receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
   });
 }

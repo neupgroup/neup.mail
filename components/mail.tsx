@@ -52,7 +52,7 @@ export function Mail({
   accounts,
   activeAccount,
   mails,
-  defaultLayout = [22, 28, 50],
+  defaultLayout = [22, 20, 58],
   defaultCollapsed = false,
   navCollapsedSize,
 }: MailProps) {
@@ -270,8 +270,8 @@ export function Mail({
           <ResizablePanel defaultSize={defaultLayout[1] + defaultLayout[2]} minSize={60}>
             <div className="flex h-full flex-col bg-white">
               <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
-                <ResizablePanel defaultSize={defaultLayout[1]} minSize={24}>
-                  <Tabs defaultValue="primary" className="flex h-full flex-col">
+                <ResizablePanel defaultSize={defaultLayout[1]} minSize={18} maxSize={32} className="min-w-0 overflow-hidden">
+                  <Tabs defaultValue="primary" className="flex h-full min-w-0 flex-col overflow-hidden">
                     <TabsList className="grid h-[72px] shrink-0 grid-cols-3 rounded-none border-b border-border/80 bg-white p-0">
                       <TabsTrigger
                         value="primary"
@@ -323,13 +323,13 @@ export function Mail({
                       </div>
                       <div className="ml-auto text-sm text-slate-500">1-50 of {mails.length}</div>
                     </div>
-                    <TabsContent value="primary" className="m-0 min-h-0 flex-1">
+                    <TabsContent value="primary" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
                       <MailList items={mails} />
                     </TabsContent>
-                    <TabsContent value="promotions" className="m-0 min-h-0 flex-1">
+                    <TabsContent value="promotions" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
                       <MailList items={mails.filter((item) => item.labels.includes("promotions"))} />
                     </TabsContent>
-                    <TabsContent value="updates" className="m-0 min-h-0 flex-1">
+                    <TabsContent value="updates" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
                       <MailList items={mails.filter((item) => item.labels.includes("updates"))} />
                     </TabsContent>
                   </Tabs>

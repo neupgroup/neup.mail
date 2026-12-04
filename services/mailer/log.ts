@@ -54,7 +54,6 @@ export async function logReceivedMail(input: LogReceiveInput) {
     attachments: input.attachments,
     senderMeta: { address: input.from },
     recipientMeta: { addresses: input.to },
-    status: input.status?.toLowerCase() === "read" ? "opened" : "unopened",
     receivedAt: input.receivedAt ?? new Date(),
   });
 }

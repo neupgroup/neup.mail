@@ -34,10 +34,10 @@ import {
   PanelResizeHandle as ResizableHandle,
 } from "react-resizable-panels"
 import { Input } from "@neup/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@neup/components/ui/tabs"
 import { TooltipProvider } from "@neup/components/ui/tooltip"
 import { Button } from "@neup/components/ui/button"
 import { UserNav } from "@/components/user-nav"
+import { ScrollArea } from "@neup/components/ui/scroll-area"
 
 interface MailProps {
   accounts: Account[]
@@ -57,12 +57,39 @@ export function Mail({
   navCollapsedSize,
 }: MailProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
+  const [activeCategory, setActiveCategory] = React.useState("primary")
   const [mail] = useMail()
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
   const unreadCount = React.useMemo(() => mails.filter((item) => !item.read).length, [mails])
   const updatesCount = React.useMemo(() => mails.filter((m) => m.labels.includes("updates")).length, [mails])
   const promotionsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("promotions")).length, [mails])
+
+  // Read and update the selected category in the current page URL.
+  React.useEffect(() => {
+    function syncCategoryFromUrl() {
+      const tab = new URLSearchParams(window.location.search).get("tab")
+      if (tab === "primary" || tab === "promotions" || tab === "updates") {
+        setActiveCategory(tab)
+      }
+    }
+
+    syncCategoryFromUrl()
+    window.addEventListener("popstate", syncCategoryFromUrl)
+    return () => window.removeEventListener("popstate", syncCategoryFromUrl)
+  }, [])
+
+  // Keep the URL shareable while leaving the tab parameter off the all-mail view.
+  function selectCategory(category: string) {
+    setActiveCategory(category)
+    const url = new URL(window.location.href)
+    if (category === "all") {
+      url.searchParams.delete("tab")
+    } else {
+      url.searchParams.set("tab", category)
+    }
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`)
+  }
 
   React.useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -271,68 +298,28 @@ export function Mail({
             <div className="flex h-full flex-col bg-white">
               <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
                 <ResizablePanel defaultSize={defaultLayout[1]} minSize={18} maxSize={32} className="min-w-0 overflow-hidden">
-                  <Tabs defaultValue="primary" className="flex h-full min-w-0 flex-col overflow-hidden">
-                    <TabsList className="grid h-[72px] shrink-0 grid-cols-3 rounded-none border-b border-border/80 bg-white p-0">
-                      <TabsTrigger
-                        value="primary"
-                        className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
-                      >
-                        <Inbox className="mr-2 h-4 w-4" />
-                        Primary
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="promotions"
-                        className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
-                      >
-                        <Tag className="mr-2 h-4 w-4" />
-                        Promotions
-                        {!!promotionsCount && (
-                          <span className="ml-2 rounded-md bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">
-                            {promotionsCount} new
-                          </span>
-                        )}
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="updates"
-                        className="h-full rounded-none border-b-2 border-transparent text-sm font-semibold text-slate-600 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
-                      >
-                        <AlertCircle className="mr-2 h-4 w-4" />
-                        Updates
-                        {!!updatesCount && (
-                          <span className="ml-2 rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
-                            {updatesCount}
-                          </span>
-                        )}
-                      </TabsTrigger>
-                    </TabsList>
-                    <div className="flex h-16 shrink-0 items-center border-b border-border/70 px-4 text-slate-500">
-                      <div className="flex items-center gap-2">
-                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
-                          <CheckCircle2 className="h-4 w-4" />
-                          <span className="sr-only">Select messages</span>
-                        </Button>
-                        <ChevronDown className="h-4 w-4" />
-                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
-                          <RefreshCw className="h-4 w-4" />
-                          <span className="sr-only">Refresh</span>
-                        </Button>
-                        <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
-                          <SlidersHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Filter</span>
-                        </Button>
-                      </div>
-                      <div className="ml-auto text-sm text-slate-500">1-50 of {mails.length}</div>
+                  <ScrollArea data-mail-list className="h-full min-w-0 w-full max-w-full overflow-hidden">
+                    <div className="flex min-h-full min-w-0 flex-col overflow-hidden">
+                    <div className="flex h-[72px] shrink-0 items-center gap-2 bg-white px-4" role="group" aria-label="Mail categories">
+                      <button type="button" onClick={() => selectCategory("primary")} aria-pressed={activeCategory === "primary"} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors", activeCategory === "primary" ? "border-primary/20 bg-primary/10 text-primary" : "border-border bg-white text-slate-600 hover:bg-slate-50")}>
+                        <Inbox className="h-4 w-4" />Primary
+                      </button>
+                      <button type="button" onClick={() => selectCategory("promotions")} aria-pressed={activeCategory === "promotions"} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors", activeCategory === "promotions" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-border bg-white text-slate-600 hover:bg-slate-50")}>
+                        <Tag className="h-4 w-4" />Promotions
+                        {!!promotionsCount && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-700">{promotionsCount}</span>}
+                      </button>
+                      <button type="button" onClick={() => selectCategory("updates")} aria-pressed={activeCategory === "updates"} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors", activeCategory === "updates" ? "border-slate-300 bg-slate-100 text-slate-700" : "border-border bg-white text-slate-600 hover:bg-slate-50")}>
+                        <AlertCircle className="h-4 w-4" />Updates
+                        {!!updatesCount && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{updatesCount}</span>}
+                      </button>
                     </div>
-                    <TabsContent value="primary" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
-                      <MailList items={mails} />
-                    </TabsContent>
-                    <TabsContent value="promotions" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
-                      <MailList items={mails.filter((item) => item.labels.includes("promotions"))} />
-                    </TabsContent>
-                    <TabsContent value="updates" className="m-0 min-h-0 min-w-0 flex-1 overflow-hidden">
-                      <MailList items={mails.filter((item) => item.labels.includes("updates"))} />
-                    </TabsContent>
-                  </Tabs>
+                    <div className="min-w-0 flex-1 overflow-hidden">
+                      {activeCategory === "primary" && <MailList items={mails} />}
+                      {activeCategory === "promotions" && <MailList items={mails.filter((item) => item.labels.includes("promotions"))} />}
+                      {activeCategory === "updates" && <MailList items={mails.filter((item) => item.labels.includes("updates"))} />}
+                    </div>
+                    </div>
+                  </ScrollArea>
                 </ResizablePanel>
                 <ResizableHandle className="w-px bg-border/70" />
                 <ResizablePanel defaultSize={defaultLayout[2]} minSize={38}>

@@ -4,7 +4,6 @@ import { format, formatDistanceToNow, isThisYear, isToday, isYesterday } from "d
 import { Paperclip, Star } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { ScrollArea } from "@neup/components/ui/scroll-area"
 import { useMail } from "@/hooks/use-mail"
 import { useEffect, useState } from "react"
 import type { Mail } from "@/lib/types"
@@ -46,8 +45,7 @@ export function MailList({ items }: MailListProps) {
   }, [items, mail.selected, setMail])
 
   return (
-    <ScrollArea data-mail-list className="h-full min-w-0 w-full max-w-full overflow-hidden">
-      <div className="flex w-full min-w-0 max-w-full flex-col overflow-hidden">
+    <div className="flex w-full min-w-0 max-w-full flex-col overflow-hidden">
         {items.map((item) => (
           <button
             key={item.id}
@@ -76,13 +74,13 @@ export function MailList({ items }: MailListProps) {
               <div className="flex min-w-0 items-start gap-3">
                 <div className="min-w-0 flex-1">
                   <div
-                    className="block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-normal text-slate-700"
+                    className="block w-full min-w-0 truncate text-sm font-normal text-slate-700"
                     title={getSenderLabel(item.name, item.email)}
                   >
                     {getSenderLabel(item.name, item.email)}
                   </div>
                   <div
-                    className="mt-1 block w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-slate-900"
+                    className="mt-1 block w-full min-w-0 truncate text-sm font-semibold text-slate-900"
                     title={item.subject}
                   >
                     {item.subject}
@@ -102,8 +100,7 @@ export function MailList({ items }: MailListProps) {
             <Star className="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-amber-400" />
           </button>
         ))}
-      </div>
-    </ScrollArea>
+    </div>
   )
 }
 

@@ -38,7 +38,7 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
                     .split(" ")
                     .map((chunk) => chunk[0])
                     .join("")
-                : "NK"}
+                : "?"}
             </AvatarFallback>
           </Avatar>
           {!isCollapsed && (
@@ -57,9 +57,9 @@ export function UserNav({ isCollapsed = false, account }: UserNavProps) {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{account?.name || "Neup Kishor"}</p>
+            <p className="text-sm font-medium leading-none">{account?.name || "No account selected"}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              {account?.email || "neupkishor@neupgroup.com"}
+              {account?.email || "Connect a mailbox in settings."}
             </p>
           </div>
         </DropdownMenuLabel>

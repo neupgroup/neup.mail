@@ -42,7 +42,6 @@ import { ScrollArea } from "@neup/components/ui/scroll-area"
 const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 
 interface MailProps {
-  accounts: Account[]
   activeAccount?: Account
   mails: MailType[]
   defaultLayout: number[] | undefined
@@ -51,7 +50,6 @@ interface MailProps {
 }
 
 export function Mail({
-  accounts,
   activeAccount,
   mails,
   defaultLayout = [22, 20, 58],
@@ -225,7 +223,7 @@ export function Mail({
                 },
                 {
                   title: "Drafts",
-                  label: "3",
+                  label: "",
                   icon: File,
                   variant: "ghost",
                 },
@@ -237,7 +235,7 @@ export function Mail({
                 },
                 {
                   title: "Spam",
-                  label: "7",
+                  label: "",
                   icon: ArchiveX,
                   variant: "ghost",
                 },
@@ -249,51 +247,6 @@ export function Mail({
                 },
               ]}
             />
-            <MailNav
-              isCollapsed={isCollapsed}
-              showHeader={false}
-              sectionTitle="Folders"
-              links={[
-                {
-                  title: "Work",
-                  label: "",
-                  icon: File,
-                  variant: "ghost",
-                },
-                {
-                  title: "Personal",
-                  label: "",
-                  icon: File,
-                  variant: "ghost",
-                },
-                {
-                  title: "Invoices",
-                  label: "",
-                  icon: File,
-                  variant: "ghost",
-                },
-                {
-                  title: "Newsletters",
-                  label: "",
-                  icon: File,
-                  variant: "ghost",
-                },
-              ]}
-            />
-            {!isCollapsed && (
-              <div className="mt-auto p-4">
-                <div className="rounded-lg border border-border bg-white p-4 text-sm shadow-sm">
-                  <div className="font-medium text-slate-700">Storage</div>
-                  <div className="mt-3 text-xs text-slate-500">2.45 GB of 10 GB used</div>
-                  <div className="mt-4 h-2 rounded-full bg-slate-200">
-                    <div className="h-2 w-[25%] rounded-full bg-primary" />
-                  </div>
-                  <a href="#" className="mt-5 block text-sm font-medium text-primary">
-                    Manage storage
-                  </a>
-                </div>
-              </div>
-            )}
           </ResizablePanel>
           <ResizableHandle className="w-px bg-border/70" />
           <ResizablePanel defaultSize={defaultLayout[1] + defaultLayout[2]} minSize={60}>

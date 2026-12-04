@@ -55,6 +55,7 @@ export async function logReceivedMail(input: LogReceiveInput) {
     senderMeta: { address: input.from },
     recipientMeta: { addresses: input.to },
     receivedAt: input.receivedAt ?? new Date(),
+    status: input.status,
   });
 }
 

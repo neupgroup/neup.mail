@@ -1,5 +1,5 @@
 import { cookies } from "next/headers"
-import { getAccounts, getMails } from "@/services/mail"
+import { getMails } from "@/services/mail"
 import { useAccount } from "@/services/account"
 import { Mail } from "@/components/mail"
 
@@ -12,16 +12,14 @@ export default async function MailPage() {
   const defaultLayout = layout ? JSON.parse(layout.value) : undefined
   const defaultCollapsed = collapsed ? JSON.parse(collapsed.value) : undefined
 
-  const [activeAccount, accounts, mails] = await Promise.all([
+  const [activeAccount, mails] = await Promise.all([
     useAccount(authAccount?.value),
-    getAccounts(),
     getMails(),
   ])
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-white">
       <Mail
-        accounts={accounts}
         activeAccount={activeAccount ? {
           name: activeAccount.displayName,
           email: activeAccount.neupid,

@@ -1,8 +1,8 @@
 'use server';
 
 import { z } from 'zod';
-import { prisma } from '@neup/core/database/prisma';
 import { sendMail } from '@/services/mail';
+import { updateMailReadStatus as updateStoredMailReadStatus } from '@/services/mail-status';
 
 const sendEmailSchema = z.object({
   to: z.string().email(),
@@ -33,18 +33,6 @@ export async function updateMessageReadStatus(input: z.infer<typeof messageStatu
   const parsed = messageStatusSchema.safeParse(input);
   if (!parsed.success) return { success: false };
 
-  const status = parsed.data.read ? "opened" : "unopened";
-  const emailMessage = await prisma.emailMessage.updateMany({
-    where: { id: parsed.data.id },
-    data: { status },
-  });
-
-  if (emailMessage.count > 0) return { success: true };
-
-  const legacyMail = await prisma.mailBody.updateMany({
-    where: { id: parsed.data.id },
-    data: { status: parsed.data.read ? "read" : "unread" },
-  });
-
-  return { success: legacyMail.count > 0 };
+  const result = await updateStoredMailReadStatus(parsed.data.id, parsed.data.read);
+  return { success: result !== null };
 }

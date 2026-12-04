@@ -1,6 +1,6 @@
 import { prisma } from '@neup/core/database/prisma';
 import { findIdentityForEmail } from "@/services/identity-matcher";
-import { saveEmailMessage } from "@/services/mailer/email-messages";
+import { normalizeEmailMessageStatus, saveEmailMessage } from "@/services/mailer/email-messages";
 import { renderInboundMailBody } from "@/lib/inbound-mail";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
@@ -151,6 +151,7 @@ async function savePendingMailerMessage(message: MailerMessage) {
     senderMeta: { address: message.from },
     recipientMeta: { addresses: message.to },
     receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
+    status: message.status,
   });
 }
 
@@ -209,7 +210,7 @@ async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
     text: body.text,
     body: body.html,
     date: message.receivedAt || new Date().toISOString(),
-    read: message.status.toLowerCase() === "read",
+    read: normalizeEmailMessageStatus(message.status) === "opened",
     labels: ["pending"],
     attachments: message.attachments ?? [],
     recipients: message.to ?? [],
@@ -272,7 +273,7 @@ export async function getMails(): Promise<Mail[]> {
       text: body.text,
       body: body.html,
       date: (mail.doneOn ?? new Date()).toISOString(),
-      read: mail.status.toLowerCase() === "read",
+      read: normalizeEmailMessageStatus(mail.status) === "opened",
       labels,
       attachments: mail.attachments,
       recipients: getRecipientsFromTags(mail.tags),
@@ -327,7 +328,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       text: body.text,
       body: body.html,
       date: (mail.doneOn ?? new Date()).toISOString(),
-      read: mail.status.toLowerCase() === "read",
+      read: normalizeEmailMessageStatus(mail.status) === "opened",
       labels: mail.tags.map(parseTagName).filter((tag): tag is string => Boolean(tag)),
       attachments: mail.attachments,
       recipients: getRecipientsFromTags(mail.tags),
@@ -379,7 +380,7 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
       body: body.html,
       rawBody: legacyMail.body,
       date: (legacyMail.doneOn ?? new Date()).toISOString(),
-      read: legacyMail.status.toLowerCase() === "read",
+      read: normalizeEmailMessageStatus(legacyMail.status) === "opened",
       labels,
       attachments: legacyMail.attachments,
       recipients: getRecipientsFromTags(legacyMail.tags),

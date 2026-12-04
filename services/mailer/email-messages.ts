@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { prisma, type Prisma } from "@neup/core/database/prisma";
+import { renderInboundMailBody } from "@/lib/inbound-mail";
 
 export type SaveEmailMessageInput = {
   emailId?: string | null;
@@ -10,20 +11,23 @@ export type SaveEmailMessageInput = {
   senderMeta: Prisma.InputJsonValue;
   recipientMeta: Prisma.InputJsonValue;
   receivedAt?: Date;
+  status?: string;
 };
 
 // saveEmailMessage stores one email and upserts retries by their stable content fingerprint.
 export async function saveEmailMessage(input: SaveEmailMessageInput) {
   const receivedAt = input.receivedAt ?? new Date();
-  const mailerIdentifier = createMessageFingerprint(input, receivedAt);
+  const body = (await renderInboundMailBody(input.body)).html;
+  const normalizedInput = { ...input, body };
+  const mailerIdentifier = createMessageFingerprint(normalizedInput, receivedAt);
   const data = {
     emailId: input.emailId ?? null,
     subject: input.subject || "No Subject",
-    body: input.body,
+    body,
     attachments: input.attachments ?? [],
     senderMeta: input.senderMeta,
     recipientMeta: input.recipientMeta,
-    status: "unopened" as const,
+    status: normalizeEmailMessageStatus(input.status),
     receivedAt,
   };
 
@@ -32,6 +36,15 @@ export async function saveEmailMessage(input: SaveEmailMessageInput) {
     create: { ...data, mailerIdentifier },
     update: data,
   });
+}
+
+// normalizeEmailMessageStatus maps upstream read states to the database enum.
+export function normalizeEmailMessageStatus(status: unknown): "opened" | "unopened" {
+  if (typeof status !== "string") return "unopened";
+
+  return ["read", "opened", "seen"].includes(status.trim().toLowerCase())
+    ? "opened"
+    : "unopened";
 }
 
 // createMessageFingerprint produces a stable key shared by live fetches and inbound delivery retries.

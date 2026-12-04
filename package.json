@@ -15,8 +15,8 @@
     "prebuild": "npm run setup -- --mode prebuild",
     "postbuild": "npm run setup -- --mode postbuild",
     "predev": "npm run setup -- --mode predev",
-    "dev": "next dev --turbopack --port 6245 --experimental-https --hostname dev.neupgroup.com",
-    "build": "next build",
+    "dev": "next dev --turbopack --experimental-https --hostname dev.neupgroup.com --port 6245",
+    "build": "npx prisma generate && npx next build",
     "start": "next start --port 6245",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"

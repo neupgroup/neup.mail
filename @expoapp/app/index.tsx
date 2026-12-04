@@ -1,75 +1,74 @@
 import { useMemo, useRef, useState } from "react";
-import { Animated, FlatList, Pressable, RefreshControl, Text, View } from "react-native";
+import { Animated, FlatList, Image, Pressable, RefreshControl, Text, View } from "react-native";
 import { Link, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Avatar, colors, formatMessageDate, initials } from "@/src/ui";
-import { MailHeader } from "@/src/mail-header";
 import { useMail } from "@/src/mail-context";
+import { Button } from "@neup/components/ui/button";
+import { HeaderFloating, HeaderStatic } from "@neup/components/ui/header";
 
 const folders = ["Inbox", "Starred", "Sent", "Drafts", "Archive"] as const;
 type Folder = (typeof folders)[number];
+
+// Renders the selected title and inbox actions for a header state.
+function InboxHeaderContents({ title }: { title: string }) {
+  return (
+    <View style={{ minHeight: 68, paddingHorizontal: 20, paddingVertical: 10, backgroundColor: "#fff", flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
+        <Image source={require("../@base/images/icon.png")} style={{ width: 38, height: 38, borderRadius: 10 }} resizeMode="contain" />
+        <Text style={{ color: colors.ink, fontSize: 19, fontWeight: "700" }}>{title}</Text>
+      </View>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
+        <Pressable accessibilityLabel="Search messages" onPress={() => router.push("/search")} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.canvas, alignItems: "center", justifyContent: "center" }}>
+          <Ionicons name="search" size={19} color={colors.ink} />
+        </Pressable>
+        <Pressable accessibilityLabel="Open profile" onPress={() => router.push("/profile")} style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: colors.softAccent, alignItems: "center", justifyContent: "center" }}>
+          <Text style={{ color: colors.accent, fontWeight: "800", fontSize: 13 }}>K</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
 
 // Renders inbox navigation, search, and the selected message list.
 export default function InboxScreen() {
   const { messages, refresh, loading, error, toggleStar } = useMail();
   const [folder, setFolder] = useState<Folder>("Inbox");
-  const [foldersVisible, setFoldersVisible] = useState(true);
-  const folderRowHeight = useRef(new Animated.Value(42)).current;
-  const lastScrollOffset = useRef(0);
+  const [staticHeaderHeight, setStaticHeaderHeight] = useState(0);
+  const scrollY = useRef(new Animated.Value(0)).current;
   const filteredMessages = useMemo(() => messages.filter((message) => {
     const matchesFolder = folder === "Starred" ? message.starred : folder === "Sent" ? message.folder === "sent" : folder === "Drafts" ? message.folder === "drafts" : folder === "Archive" ? message.folder === "archive" : message.folder === "inbox";
     return matchesFolder;
   }), [folder, messages]);
 
-  // Animates the folder shortcuts away while reading and restores them on upward scroll.
-  function updateFolderVisibility(offset: number) {
-    const previousOffset = lastScrollOffset.current;
-    lastScrollOffset.current = offset;
-    if (offset <= 0) return;
-
-    const scrollingDown = offset > previousOffset + 3;
-    if (scrollingDown && foldersVisible) {
-      setFoldersVisible(false);
-      Animated.timing(folderRowHeight, { toValue: 0, duration: 220, useNativeDriver: false }).start();
-    }
-  }
-
-  // Restores folder shortcuts when the list reaches the top after the user scrolls back.
-  function revealFoldersAtTop() {
-    if (lastScrollOffset.current > 0) return;
-    lastScrollOffset.current = 0;
-    setFoldersVisible(true);
-    Animated.timing(folderRowHeight, { toValue: 42, duration: 220, useNativeDriver: false }).start();
-  }
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }} edges={["top"]}>
-      <MailHeader onSearch={() => router.push("/search")} onProfile={() => router.push("/profile")} />
+      <HeaderFloating scrollY={scrollY} headerHeight={staticHeaderHeight} style={{ paddingHorizontal: 0 }}>
+        <InboxHeaderContents title="Neup Mail" />
+      </HeaderFloating>
       <FlatList
         data={filteredMessages}
         keyExtractor={(item) => item.id}
-        onScroll={(event) => updateFolderVisibility(event.nativeEvent.contentOffset.y)}
-        onScrollToTop={revealFoldersAtTop}
         scrollEventThrottle={16}
+        onScroll={(event) => scrollY.setValue(event.nativeEvent.contentOffset.y)}
         alwaysBounceVertical
         refreshControl={<RefreshControl refreshing={loading} onRefresh={() => { void refresh().catch(() => undefined); }} tintColor={colors.accent} />}
         style={{ flex: 1, backgroundColor: "#fff" }}
         contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 110, flexGrow: 1 }}
         ListHeaderComponent={<>
-      <View style={{ paddingBottom: 14, backgroundColor: "#fff", zIndex: 0 }}>
-        <View style={{ paddingHorizontal: 22, paddingTop: 14 }}>
-        <Animated.View style={{ height: folderRowHeight, opacity: folderRowHeight.interpolate({ inputRange: [0, 42], outputRange: [0, 1] }), overflow: "hidden" }}>
-        <View style={{ flexDirection: "row", gap: 9, paddingBottom: 4 }}>
-          {folders.map((item) => <Pressable key={item} onPress={() => setFolder(item)} style={{ paddingHorizontal: 15, paddingVertical: 9, borderRadius: 20, backgroundColor: item === folder ? colors.ink : "#fff" }}><Text style={{ color: item === folder ? "#fff" : colors.muted, fontSize: 13, fontWeight: "700" }}>{item}</Text></Pressable>)}
-        </View>
-        </Animated.View>
-        </View>
-      </View>
-      <View style={{ paddingTop: 23, backgroundColor: "#fff" }}>
-        {error ? <View accessibilityRole="alert" style={{ marginBottom: 10, padding: 14, borderRadius: 16, backgroundColor: "#fff", flexDirection: "row", alignItems: "center", gap: 11 }}><Ionicons name="cloud-offline-outline" size={20} color="#c94f43" /><Text style={{ flex: 1, color: colors.ink, fontSize: 12, lineHeight: 18 }}>{error}</Text></View> : null}
-      </View>
-      </>}
+          <HeaderStatic onHeightChange={setStaticHeaderHeight} style={{ marginHorizontal: -18, paddingTop: 20, paddingHorizontal: 0, paddingBottom: 14 }}>
+            <InboxHeaderContents title="Hello Kishor" />
+          </HeaderStatic>
+          <View style={{ paddingBottom: 6, paddingTop: 6, backgroundColor: "#fff" }}>
+            <View style={{ flexDirection: "row", gap: 9 }}>
+              {folders.map((item) => <Button key={item} onPress={() => setFolder(item)} variant={item === folder ? "solid" : "outlined"} size="sm" style={{ borderRadius: 20, borderColor: item === folder ? colors.ink : colors.line, backgroundColor: item === folder ? colors.ink : "#fff" }}><Text style={{ color: item === folder ? "#fff" : colors.muted, fontSize: 13, fontWeight: "700" }}>{item}</Text></Button>)}
+            </View>
+          </View>
+          <View style={{ paddingTop: 9, backgroundColor: "#fff" }}>
+            {error ? <View accessibilityRole="alert" style={{ marginBottom: 10, padding: 14, borderRadius: 16, backgroundColor: "#fff", flexDirection: "row", alignItems: "center", gap: 11 }}><Ionicons name="cloud-offline-outline" size={20} color="#c94f43" /><Text style={{ flex: 1, color: colors.ink, fontSize: 12, lineHeight: 18 }}>{error}</Text></View> : null}
+          </View>
+        </>}
         ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: colors.line, marginLeft: 64 }} />}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/message/${item.id}`)} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 15, gap: 12 }}>

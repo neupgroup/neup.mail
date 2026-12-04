@@ -46,6 +46,7 @@ export default function MessageScreen() {
             <RenderHtml
               contentWidth={width - 74}
               source={{ html: message.htmlBody }}
+              ignoredDomTags={["meta"]}
               baseStyle={{ color: "#424b5c", fontSize: 15, lineHeight: 25 }}
             />
           </View>

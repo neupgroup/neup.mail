@@ -8,6 +8,9 @@ export type Mail = {
   read: boolean
   labels: string[]
   body: string
+  attachments: unknown[]
+  recipients: string[]
+  senderImage?: string | null
 }
 
 export type Account = {

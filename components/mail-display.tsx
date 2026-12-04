@@ -18,7 +18,7 @@ import {
   Tag,
   Trash2,
 } from "lucide-react"
-import { format } from "date-fns"
+import { format, formatDistanceToNow } from "date-fns"
 import React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -169,14 +169,16 @@ export function MailDisplay({ mail }: MailDisplayProps) {
         <div className="flex items-start">
           <div className="flex min-w-0 items-start gap-4 text-sm">
             <Avatar className="h-10 w-10">
-              <AvatarImage alt={mail.name} />
+              {mail.senderImage && <AvatarImage src={mail.senderImage} alt={mail.name} />}
               <AvatarFallback className="bg-violet-500 font-semibold text-white">
                 {getInitials(mail.name)}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="font-semibold text-slate-950">{mail.name}</div>
+                {mail.name && mail.name.toLowerCase() !== mail.email.toLowerCase() && (
+                  <div className="max-w-64 truncate font-semibold text-slate-950" title={mail.name}>{mail.name}</div>
+                )}
                 <div className="truncate text-sm text-slate-500">{mail.email}</div>
               </div>
               <div className="mt-1 text-sm text-slate-500">
@@ -185,35 +187,31 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             </div>
           </div>
           {mail.date && (
-            <div className="ml-auto shrink-0 pl-4 text-sm text-slate-500">
-              {format(new Date(mail.date), "p")} ({format(new Date(mail.date), "PP")})
-            </div>
+            <time
+              className="ml-auto shrink-0 pl-4 text-sm text-slate-500"
+              dateTime={mail.date}
+              title={format(new Date(mail.date), "PPpp")}
+            >
+              {formatDistanceToNow(new Date(mail.date), { addSuffix: true })}
+            </time>
           )}
         </div>
         <EmailBody body={mail.body} />
-        <div className="border-t border-border/80 py-7">
-          <div className="flex items-center gap-2 text-sm">
-            <span className="font-semibold text-slate-900">1 Attachments</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-slate-500">Scanned by neup.email</span>
-            <ShieldCheck className="h-4 w-4 text-slate-400" />
-          </div>
-          <div className="mt-5 flex max-w-md items-center gap-4 rounded-lg border border-border bg-white p-4 shadow-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-red-50 text-red-600">
-              <FileText className="h-5 w-5" />
+        {mail.attachments.length > 0 && (
+          <div className="border-t border-border/80 py-7">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="font-semibold text-slate-900">{mail.attachments.length} {mail.attachments.length === 1 ? "Attachment" : "Attachments"}</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-slate-500">Scanned by neup.email</span>
+              <ShieldCheck className="h-4 w-4 text-slate-400" />
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold text-slate-950">
-                {mail.subject.replace(/[^a-z0-9]+/gi, "_")}.pdf
-              </div>
-              <div className="mt-1 text-xs text-slate-500">1.2 MB</div>
+            <div className="mt-5 grid max-w-2xl gap-3 sm:grid-cols-2">
+              {mail.attachments.map((attachment, index) => (
+                <AttachmentCard key={getAttachmentName(attachment, index)} attachment={attachment} index={index} />
+              ))}
             </div>
-            <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9">
-              <Download className="h-4 w-4" />
-              <span className="sr-only">Download attachment</span>
-            </Button>
           </div>
-        </div>
+        )}
         <div className="pb-7">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -222,10 +220,12 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                   <Reply className="mr-2 h-4 w-4" />
                   Reply
                 </Button>
-                <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
-                  <ReplyAll className="mr-2 h-4 w-4" />
-                  Reply all
-                </Button>
+                {mail.recipients.length > 1 && (
+                  <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
+                    <ReplyAll className="mr-2 h-4 w-4" />
+                    Reply all
+                  </Button>
+                )}
                 <Button htmlType="button" type="outlined" variant="primary" className="rounded-full">
                   <Forward className="mr-2 h-4 w-4" />
                   Forward
@@ -276,4 +276,30 @@ function getInitials(name: string) {
     .join("")
     .slice(0, 2)
     .toUpperCase()
+}
+
+// AttachmentCard shows metadata for an attachment when available.
+function AttachmentCard({ attachment, index }: { attachment: unknown; index: number }) {
+  const name = getAttachmentName(attachment, index)
+  const size = attachment && typeof attachment === "object" && "size" in attachment && typeof attachment.size === "number"
+    ? `${(attachment.size / 1024).toFixed(1)} KB`
+    : null
+  return (
+    <div className="flex min-w-0 items-center gap-4 rounded-lg border border-border bg-white p-4">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+        <FileText className="h-5 w-5" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-sm font-semibold text-slate-950" title={name}>{name}</div>
+        {size && <div className="mt-1 text-xs text-slate-500">{size}</div>}
+      </div>
+    </div>
+  )
+}
+
+// getAttachmentName reads a filename from attachment metadata with a stable fallback.
+function getAttachmentName(attachment: unknown, index: number): string {
+  if (attachment && typeof attachment === "object" && "filename" in attachment && typeof attachment.filename === "string") return attachment.filename
+  if (attachment && typeof attachment === "object" && "name" in attachment && typeof attachment.name === "string") return attachment.name
+  return `Attachment ${index + 1}`
 }

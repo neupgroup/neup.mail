@@ -17,7 +17,8 @@ function isHtmlEmailBody(body: string): boolean {
 
 // sanitizeEmailHtml extracts safe message markup for a sandboxed document.
 function sanitizeEmailHtml(body: string): string {
-  const parsed = new DOMParser().parseFromString(body, "text/html")
+  const decodedBody = decodeQuotedPrintableHtml(body)
+  const parsed = new DOMParser().parseFromString(decodedBody, "text/html")
 
   parsed.querySelectorAll(blockedElements).forEach((element) => element.remove())
   parsed.querySelectorAll("*").forEach((element) => {
@@ -39,7 +40,16 @@ function sanitizeEmailHtml(body: string): string {
       }
 
       if (name === "src" && !/^data:image\//i.test(value)) {
-        element.removeAttribute(attribute.name)
+        try {
+          const imageUrl = new URL(value)
+          if (imageUrl.protocol !== "https:") {
+            element.removeAttribute(attribute.name)
+          } else {
+            element.setAttribute(attribute.name, `/api/email-image?url=${encodeURIComponent(imageUrl.href)}`)
+          }
+        } catch {
+          element.removeAttribute(attribute.name)
+        }
         return
       }
 
@@ -56,6 +66,19 @@ function sanitizeEmailHtml(body: string): string {
     .join("")
 
   return `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${safeEmailCsp}">${styles}<style>html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{margin:8px}</style><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${parsed.body.innerHTML}</body></html>`
+}
+
+// decodeQuotedPrintableHtml decodes quoted-printable markup and UTF-8 byte sequences.
+function decodeQuotedPrintableHtml(input: string): string {
+  const joinedLines = input.replace(/=\r?\n/g, "")
+  return joinedLines.replace(/(?:=[\da-f]{2})+/gi, (encodedBytes) => {
+    const percentEncoded = encodedBytes.replace(/=/g, "%")
+    try {
+      return decodeURIComponent(percentEncoded)
+    } catch {
+      return encodedBytes.replace(/=([\da-f]{2})/gi, (_, byte: string) => String.fromCharCode(Number.parseInt(byte, 16)))
+    }
+  })
 }
 
 // EmailBody renders plain text directly and HTML inside an isolated, script-disabled frame.

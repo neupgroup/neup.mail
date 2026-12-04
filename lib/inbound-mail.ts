@@ -4,6 +4,19 @@ export type RenderedMailBody = { html: string; text: string };
 
 // renderInboundMailBody parses raw MIME into content suitable for mailbox display.
 export async function renderInboundMailBody(input: string): Promise<RenderedMailBody> {
+  input = normalizeEscapedHtmlSource(input);
+
+  if (/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(input) && /=[\da-f]{2}/i.test(input)) {
+    const parsed = await simpleParser(wrapQuotedPrintableHtml(input));
+    const html = typeof parsed.html === "string" ? parsed.html : input;
+    const text = decodeWebEncodedText(parsed.text || stripHtml(html));
+    return { html, text };
+  }
+
+  if (/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(input)) {
+    return { html: input, text: stripHtml(input) };
+  }
+
   const fragment = parseMimeFragment(input);
   if (fragment) {
     const parsed = await simpleParser(fragment);
@@ -23,6 +36,25 @@ export async function renderInboundMailBody(input: string): Promise<RenderedMail
     ? decodeHtmlEntities(parsed.html)
     : textToHtml(formatForwardedBlocks(text));
   return { html, text };
+}
+
+// normalizeEscapedHtmlSource removes mail-client escaping and wrapped-line markers.
+function normalizeEscapedHtmlSource(input: string): string {
+  return input
+    .replace(/=\\\r?\n/g, "")
+    .replace(/\\\r?\n/g, "")
+    .replace(/\\(?=[<>])/g, "");
+}
+
+// wrapQuotedPrintableHtml lets mailparser decode standalone quoted-printable HTML.
+function wrapQuotedPrintableHtml(input: string): string {
+  return [
+    "MIME-Version: 1.0",
+    "Content-Type: text/html; charset=UTF-8",
+    "Content-Transfer-Encoding: quoted-printable",
+    "",
+    input,
+  ].join("\r\n");
 }
 
 // parseMimeFragment adds a multipart wrapper when stored content contains MIME parts only.

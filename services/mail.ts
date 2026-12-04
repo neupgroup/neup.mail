@@ -22,6 +22,9 @@ type Mail = {
   read: boolean;
   labels: string[];
   body: string;
+  attachments: unknown[];
+  recipients: string[];
+  senderImage?: string | null;
 };
 
 export type MailDetail = Mail & { rawBody: string };
@@ -34,6 +37,7 @@ type MailerMessage = {
   body: string;
   receivedAt: string;
   status: string;
+  attachments?: unknown[];
 };
 
 type MailerEmailResponse = {
@@ -206,6 +210,9 @@ async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
     date: message.receivedAt || new Date().toISOString(),
     read: message.status.toLowerCase() === "read",
     labels: ["pending"],
+    attachments: message.attachments ?? [],
+    recipients: message.to ?? [],
+    senderImage: null,
   };
 }
 
@@ -265,6 +272,9 @@ export async function getMails(): Promise<Mail[]> {
       date: (mail.doneOn ?? new Date()).toISOString(),
       read: mail.status.toLowerCase() === "read",
       labels,
+      attachments: mail.attachments,
+      recipients: getRecipientsFromTags(mail.tags),
+      senderImage: null,
     };
   }));
 
@@ -282,6 +292,9 @@ export async function getMails(): Promise<Mail[]> {
       date: email.receivedAt.toISOString(),
       read: email.status === "opened",
       labels: [],
+      attachments: email.attachments,
+      recipients: readMetadataAddresses(email.recipientMeta),
+      senderImage: readMetadataImage(email.senderMeta),
     };
   }));
 
@@ -311,6 +324,9 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
       date: (legacyMail.doneOn ?? new Date()).toISOString(),
       read: legacyMail.status.toLowerCase() === "read",
       labels,
+      attachments: legacyMail.attachments,
+      recipients: getRecipientsFromTags(legacyMail.tags),
+      senderImage: null,
     };
   }
 
@@ -328,6 +344,9 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     date: savedEmail.receivedAt.toISOString(),
     read: savedEmail.status === "opened",
     labels: [],
+    attachments: savedEmail.attachments,
+    recipients: readMetadataAddresses(savedEmail.recipientMeta),
+    senderImage: readMetadataImage(savedEmail.senderMeta),
   };
 }
 
@@ -342,6 +361,33 @@ function readMetadataAddress(metadata: unknown) {
   }
 
   return { name: "Unknown Sender", email: "unknown@example.com" };
+}
+
+// readMetadataAddresses extracts recipient addresses from stored recipient metadata.
+function readMetadataAddresses(metadata: unknown): string[] {
+  if (!metadata || typeof metadata !== "object" || !("addresses" in metadata)) return [];
+  const addresses = (metadata as { addresses?: unknown }).addresses;
+  return Array.isArray(addresses) ? addresses.filter((address): address is string => typeof address === "string") : [];
+}
+
+// readMetadataImage extracts a sender avatar URL when the mail source provides one.
+function readMetadataImage(metadata: unknown): string | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const record = metadata as Record<string, unknown>;
+  for (const key of ["image", "avatar", "photo", "imageUrl", "avatarUrl"]) {
+    const value = record[key];
+    if (typeof value === "string" && /^https:\/\//i.test(value)) return value;
+  }
+  return null;
+}
+
+// getRecipientsFromTags reads recipient values from legacy mailbox tags.
+function getRecipientsFromTags(tags: unknown[]): string[] {
+  const recipientTag = tags.find((tag) => tag && typeof tag === "object" && "name" in tag && (tag as { name?: unknown }).name === "to");
+  if (!recipientTag || typeof recipientTag !== "object" || !("value" in recipientTag)) return [];
+  const value = (recipientTag as { value?: unknown }).value;
+  if (typeof value === "string") return [value];
+  return Array.isArray(value) ? value.filter((address): address is string => typeof address === "string") : [];
 }
 
 export async function searchMails(query: string): Promise<Mail[]> {

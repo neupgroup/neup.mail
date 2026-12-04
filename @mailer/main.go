@@ -168,9 +168,9 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", srv.health)
 	mux.HandleFunc("GET /v1/messages", srv.auth(srv.listMessages))
-	mux.HandleFunc("POST /v1/send", srv.auth(srv.sendMessage))
-	mux.HandleFunc("GET /bridge/api.v1/emails", srv.auth(srv.listPendingEmails))
-	mux.HandleFunc("GET /bridge/api.v1/emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("POST /emails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /emails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /emails/{identifier}", srv.auth(srv.getPendingEmail))
 
 	httpServer := &http.Server{
 		Addr:         cfg.addr,
@@ -678,6 +678,10 @@ func (s *server) sendMessage(w http.ResponseWriter, r *http.Request) {
 	var input sendRequest
 	if err := json.NewDecoder(r.Body).Decode(&input); err != nil {
 		writeJSON(w, http.StatusBadRequest, apiError{Error: "invalid JSON body"})
+		return
+	}
+	if len(input.To) != 1 || strings.TrimSpace(input.To[0]) == "" {
+		writeJSON(w, http.StatusBadRequest, apiError{Error: "to must contain exactly one email address"})
 		return
 	}
 	request := sender.Request{To: input.To, CC: input.CC, BCC: input.BCC, Subject: input.Subject, Text: input.Text, HTML: input.HTML}

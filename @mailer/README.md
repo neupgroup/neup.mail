@@ -89,29 +89,27 @@ Fetches messages from the configured IMAP mailbox and returns them as JSON.
 ### Pending Emails
 
 ```http
-GET /bridge/api.v1/emails
-GET /bridge/api.v1/emails?from=2026-12-01T00:00:00Z&to=2026-12-03T23:59:59Z%3D<identifier>
-GET /bridge/api.v1/emails?from=2026-12-01T00:00:00Z
-GET /bridge/api.v1/emails?to=2026-12-03T23:59:59Z%3D<identifier>
-GET /bridge/api.v1/emails/<identifier>
+GET /emails
+GET /emails?from=2026-12-01T00:00:00Z&to=2026-12-03T23:59:59Z%3D<identifier>
+GET /emails?from=2026-12-01T00:00:00Z
+GET /emails?to=2026-12-03T23:59:59Z%3D<identifier>
+GET /emails/<identifier>
 ```
 
-These endpoints list or read only pending files in `MAILER_EMAIL_QUEUE_DIR`. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/bridge/api.v1/emails` and includes those pending messages in the inbox.
+These endpoints list or read only pending files in `MAILER_EMAIL_QUEUE_DIR`. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/emails` and includes those pending messages in the inbox.
 
 Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.
 
 ### Send Message
 
 ```http
-POST /v1/send
+POST /emails
 Content-Type: application/json
 ```
 
 ```json
 {
-  "to": ["person@example.com"],
-  "cc": [],
-  "bcc": [],
+  "to": "person@example.com",
   "subject": "Hello",
   "text": "Plain text body",
   "html": "<p>Optional HTML body</p>"

@@ -17,6 +17,15 @@ Fields:
 > neupid: string;
 > status: string;
 
+Table: identities, Model: Identity
+Fields:
+> id: uuid, default: gen_random_uuid();
+> email: varchar;
+> name: varchar;
+> Organization: jsonb, default: {};
+> image: varchar, nullable;
+> details: jsonb, default: {};
+
 Table: domains, Model: Domain
 Fields:
 > id: uuid, default: gen_random_uuid();

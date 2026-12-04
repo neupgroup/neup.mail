@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Inbox, RefreshCw, Settings2 } from "lucide-react";
+import { ContactRound, Inbox, RefreshCw, Settings2 } from "lucide-react";
 
 const manageLinks = [
   { href: "/manage", label: "Overview", icon: Settings2 },
   { href: "/manage/fetch", label: "Fetch", icon: RefreshCw },
   { href: "/manage/emails", label: "Emails", icon: Inbox },
+  { href: "/manage/identities", label: "Identities", icon: ContactRound },
 ];
 
 // ManageLayout provides shared navigation for mail management pages.

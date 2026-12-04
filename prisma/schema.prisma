@@ -38,6 +38,17 @@ model Account {
   @@map("accounts")
 }
 
+model Identity {
+  id           String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String  @db.VarChar
+  name         String  @db.VarChar
+  organization Json    @default("{}") @db.JsonB @map("Organization")
+  image        String? @db.VarChar
+  details      Json    @default("{}") @db.JsonB
+
+  @@map("identities")
+}
+
 model Domain {
   id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   domainName     String         @map("domain_name")

@@ -139,6 +139,15 @@ exports.Prisma.AccountScalarFieldEnum = {
   status: 'status'
 };
 
+exports.Prisma.IdentityScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  organization: 'organization',
+  image: 'image',
+  details: 'details'
+};
+
 exports.Prisma.DomainScalarFieldEnum = {
   id: 'id',
   domainName: 'domainName',
@@ -228,6 +237,7 @@ exports.EmailMessageStatus = exports.$Enums.EmailMessageStatus = {
 exports.Prisma.ModelName = {
   ConnectedAccount: 'ConnectedAccount',
   Account: 'Account',
+  Identity: 'Identity',
   Domain: 'Domain',
   EmailAddress: 'EmailAddress',
   EmailMessage: 'EmailMessage',

@@ -2,6 +2,7 @@ import { isIP } from "node:net";
 import { lookup } from "node:dns/promises";
 
 const maxImageBytes = 8 * 1024 * 1024;
+const fetchTimeoutMs = 15000;
 const allowedImageTypes = new Set(["image/avif", "image/gif", "image/jpeg", "image/png", "image/webp"]);
 
 // GET proxies a validated public HTTPS image for private email display.
@@ -16,23 +17,30 @@ export async function GET(request: Request) {
     return new Response("Invalid image URL", { status: 400 });
   }
 
-  for (let redirectCount = 0; redirectCount <= 3; redirectCount += 1) {
+  for (let redirectCount = 0; redirectCount <= 5; redirectCount += 1) {
     if (!(await isPublicHttpsUrl(imageUrl))) return new Response("Image URL is not allowed", { status: 400 });
 
     let response: Response;
     try {
       response = await fetch(imageUrl, {
         redirect: "manual",
-        signal: AbortSignal.timeout(8000),
-        headers: { Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif" },
+        signal: AbortSignal.timeout(fetchTimeoutMs),
+        headers: {
+          Accept: "image/avif,image/webp,image/png,image/jpeg,image/gif,*/*;q=0.8",
+          "User-Agent": "Mozilla/5.0 (compatible; EmailImageProxy/1.0)",
+        },
       });
-    } catch {
-      return new Response("Image could not be fetched", { status: 502 });
+    } catch (error) {
+      console.warn("Email image upstream request failed", {
+        hostname: imageUrl.hostname,
+        error: error instanceof Error ? error.message : "unknown error",
+      });
+      return new Response("Image upstream request failed", { status: 502 });
     }
 
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get("location");
-      if (!location || redirectCount === 3) return new Response("Invalid image redirect", { status: 502 });
+      if (!location || redirectCount === 5) return new Response("Invalid image redirect", { status: 502 });
       try {
         imageUrl = new URL(location, imageUrl);
       } catch {
@@ -41,13 +49,24 @@ export async function GET(request: Request) {
       continue;
     }
 
-    if (!response.ok) return new Response("Image could not be fetched", { status: 502 });
+    if (!response.ok) {
+      console.warn("Email image upstream returned an error", {
+        hostname: imageUrl.hostname,
+        status: response.status,
+      });
+      return new Response(`Image upstream returned ${response.status}`, { status: 502 });
+    }
     const contentType = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() ?? "";
     if (!allowedImageTypes.has(contentType)) return new Response("Unsupported image type", { status: 415 });
     const contentLength = Number(response.headers.get("content-length") ?? 0);
     if (contentLength > maxImageBytes) return new Response("Image is too large", { status: 413 });
 
-    const bytes = await response.arrayBuffer();
+    let bytes: ArrayBuffer;
+    try {
+      bytes = await response.arrayBuffer();
+    } catch {
+      return new Response("Image response could not be read", { status: 502 });
+    }
     if (bytes.byteLength > maxImageBytes) return new Response("Image is too large", { status: 413 });
     return new Response(bytes, {
       headers: {
@@ -60,7 +79,7 @@ export async function GET(request: Request) {
     });
   }
 
-  return new Response("Too many redirects", { status: 502 });
+  return new Response("Too many image redirects", { status: 502 });
 }
 
 // isPublicHttpsUrl rejects non-HTTPS, local, and private network destinations.
@@ -95,5 +114,7 @@ function isPublicIp(address: string): boolean {
   }
 
   const normalized = address.toLowerCase();
-  return /^[23][\da-f]{0,3}:/i.test(normalized);
+  // Permit only globally routable IPv6 unicast space. This excludes loopback,
+  // link-local, unique-local, multicast, IPv4-mapped and unspecified addresses.
+  return /^2[0-9a-f]{3}:/i.test(normalized) || /^3[0-9a-f]{3}:/i.test(normalized);
 }

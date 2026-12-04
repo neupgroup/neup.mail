@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ContactRound, Mail } from "lucide-react";
+import { ArrowLeft, ContactRound, Mail, Plus } from "lucide-react";
 
 import { prisma } from "@neup/core/database/prisma";
 
@@ -14,9 +14,12 @@ export default async function ManageIdentitiesPage() {
         <div>
           <p className="text-sm font-semibold text-primary">DIRECTORY</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Identities</h1>
-          <p className="mt-3 text-base text-slate-500">People and organizations associated with your mail.</p>
+          <p className="mt-3 text-base text-slate-500">Match sender email addresses to the people and organizations they belong to.</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500"><span className="font-semibold text-slate-950">{identities.length}</span> identities</div>
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500"><span className="font-semibold text-slate-950">{identities.length}</span> identities</div>
+          <Link href="/manage/identities/new" className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"><Plus className="h-4 w-4" />New identity</Link>
+        </div>
       </div>
 
       <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -29,7 +32,8 @@ export default async function ManageIdentitiesPage() {
         ) : (
           <ul className="divide-y divide-slate-100">
             {identities.map((identity) => (
-              <li key={identity.id} className="flex items-center gap-4 px-5 py-5 sm:px-6">
+              <li key={identity.id}>
+                <Link href={`/manage/identities/${identity.id}`} className="flex items-center gap-4 px-5 py-5 transition hover:bg-slate-50 sm:px-6">
                 {identity.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={identity.image} alt="" className="h-12 w-12 rounded-full object-cover" />
@@ -40,6 +44,7 @@ export default async function ManageIdentitiesPage() {
                   <h2 className="truncate font-semibold text-slate-950">{identity.name}</h2>
                   <p className="mt-1 flex items-center gap-1.5 truncate text-sm text-slate-500"><Mail className="h-3.5 w-3.5 shrink-0" />{identity.email}</p>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>

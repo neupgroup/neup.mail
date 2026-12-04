@@ -1,4 +1,5 @@
 import { prisma } from '@neup/core/database/prisma';
+import { findIdentityForEmail } from "@/services/identity-matcher";
 import { saveEmailMessage } from "@/services/mailer/email-messages";
 import { renderInboundMailBody } from "@/lib/inbound-mail";
 
@@ -248,12 +249,13 @@ export async function getAccounts(): Promise<Account[]> {
 export async function getMails(): Promise<Mail[]> {
   await fetchMailsFromMailer();
 
-  const [mailBodies, emailMessages] = await Promise.all([
+  const [mailBodies, emailMessages, identities] = await Promise.all([
     prisma.mailBody.findMany({
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
     }),
     prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
+    prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
   ]);
 
   const legacyMails = await Promise.all(mailBodies.map(async (mail) => {
@@ -298,22 +300,23 @@ export async function getMails(): Promise<Mail[]> {
     };
   }));
 
-  return [...legacyMails, ...savedEmails].sort(
+  return [...legacyMails, ...savedEmails].map((mail) => applyIdentity(mail, identities)).sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
 }
 
 // getMailById returns one stored message with its MIME-rendered body and raw source.
 export async function getMailById(id: string): Promise<MailDetail | null> {
-  const [legacyMail, savedEmail] = await Promise.all([
+  const [legacyMail, savedEmail, identities] = await Promise.all([
     prisma.mailBody.findUnique({ where: { id }, include: { mailbox: true } }),
     prisma.emailMessage.findUnique({ where: { id } }),
+    prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
   ]);
 
   if (legacyMail) {
     const body = await renderInboundMailBody(legacyMail.body);
     const labels = legacyMail.tags.map(parseTagName).filter((tag): tag is string => Boolean(tag));
-    return {
+    return applyIdentity({
       id: legacyMail.id,
       name: legacyMail.mailbox.email,
       email: legacyMail.mailbox.email,
@@ -327,13 +330,13 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
       attachments: legacyMail.attachments,
       recipients: getRecipientsFromTags(legacyMail.tags),
       senderImage: null,
-    };
+    }, identities);
   }
 
   if (!savedEmail) return null;
   const sender = readMetadataAddress(savedEmail.senderMeta);
   const body = await renderInboundMailBody(savedEmail.body);
-  return {
+  return applyIdentity({
     id: savedEmail.id,
     name: sender.name,
     email: sender.email,
@@ -347,7 +350,14 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     attachments: savedEmail.attachments,
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
     senderImage: readMetadataImage(savedEmail.senderMeta),
-  };
+  }, identities);
+}
+
+// applyIdentity replaces the sender label and image when a stored pattern matches.
+function applyIdentity<T extends { name: string; email: string; senderImage?: string | null }>(mail: T, identities: { email: string; name: string; image: string | null }[]): T {
+  const identity = findIdentityForEmail(mail.email, identities);
+  if (!identity) return mail;
+  return { ...mail, name: identity.name, senderImage: identity.image ?? mail.senderImage };
 }
 
 // readMetadataAddress extracts display and address values from a JSON sender object.

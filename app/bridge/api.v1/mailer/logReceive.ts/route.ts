@@ -27,7 +27,9 @@ import type { Prisma } from "@neup/core/database/prisma";
 const logReceiveSchema = z.object({
   mailboxEmail: z.string().trim().email("mailboxEmail must be a valid email address."),
   from: z.string().trim().min(1, "from is required."),
+  envelopeFrom: z.string().optional(),
   to: z.array(z.string().trim().email()).default([]),
+  headers: z.record(z.string(), z.array(z.string())).optional(),
   subject: z.string().trim().default("No Subject"),
   body: z.string().default(""),
   attachments: z.array(z.unknown()).default([]),

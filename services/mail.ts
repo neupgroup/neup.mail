@@ -1,6 +1,10 @@
 import { prisma } from '@neup/core/database/prisma';
+import { cookies } from "next/headers";
+import { getOrCreateActiveAccount } from "@/services/account-settings";
 import { findIdentityForEmail } from "@/services/identity-matcher";
 import { normalizeEmailMessageStatus, saveEmailMessage } from "@/services/mailer/email-messages";
+import { logCanceledMail, logSentMail } from "@/services/mailer/log";
+import { sendSmtpMail } from "@/services/mailer/smtp";
 import { renderInboundMailBody } from "@/lib/inbound-mail";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
@@ -25,6 +29,7 @@ type Mail = {
   body: string;
   attachments: unknown[];
   recipients: string[];
+  meta?: unknown;
   senderImage?: string | null;
 };
 
@@ -33,7 +38,9 @@ export type MailDetail = Mail & { rawBody: string };
 type MailerMessage = {
   id: string;
   from: string;
+  envelopeFrom?: string;
   to: string[];
+  headers?: Record<string, string[]>;
   subject: string;
   body: string;
   receivedAt: string;
@@ -151,12 +158,19 @@ export async function fetchPendingMailsFromMailer(): Promise<{
 // savePendingMailerMessage persists one mailer message with an idempotency key.
 async function savePendingMailerMessage(message: MailerMessage) {
   const sentAt = new Date(message.receivedAt);
+  const returnPath = findHeader(message.headers, "return-path");
   return saveEmailMessage({
     subject: message.subject || "No Subject",
     body: message.body || "",
     attachments: [],
     senderMeta: { address: message.from },
     recipientMeta: { addresses: message.to },
+    meta: {
+      source: "smtp",
+      headers: message.headers ?? {},
+      smtpEnvelope: { from: message.envelopeFrom ?? "", to: message.to },
+      ...(returnPath ? { returnPath } : {}),
+    },
     receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
     status: message.status,
     mailerIdentifier: message.id,
@@ -221,6 +235,7 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
 async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
   const from = parseMailerFrom(message.from);
   const body = await renderInboundMailBody(message.body || "");
+  const returnPath = findHeader(message.headers, "return-path");
 
   return {
     id: message.id,
@@ -234,8 +249,20 @@ async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
     labels: ["pending"],
     attachments: message.attachments ?? [],
     recipients: message.to ?? [],
+    meta: {
+      source: "smtp",
+      headers: message.headers ?? {},
+      smtpEnvelope: { from: message.envelopeFrom ?? "", to: message.to ?? [] },
+      ...(returnPath ? { returnPath } : {}),
+    },
     senderImage: null,
   };
+}
+
+// findHeader returns the first matching message header regardless of its casing.
+function findHeader(headers: Record<string, string[]> | undefined, name: string): string | undefined {
+  const entry = Object.entries(headers ?? {}).find(([headerName]) => headerName.toLowerCase() === name);
+  return entry?.[1][0];
 }
 
 function parseMailerFrom(from: string) {
@@ -317,6 +344,7 @@ export async function getMails(): Promise<Mail[]> {
       labels: [],
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
+      meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
   }));
@@ -371,6 +399,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       labels: [],
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
+      meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
   }));
@@ -424,6 +453,7 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     labels: [],
     attachments: savedEmail.attachments,
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
+    meta: savedEmail.meta,
     senderImage: readMetadataImage(savedEmail.senderMeta),
   }, identities);
 }
@@ -513,26 +543,60 @@ function parseTagName(tag: unknown): string | null {
 }
 
 export async function sendMail(input: SendMailInput): Promise<void> {
-  if (!mailerBaseUrl) {
-    throw new Error("MAILER_BASE_URL environment variable is not set.");
-  }
+  const body = input.body;
+  let mailboxEmail = "";
 
-  const response = await fetch(`${mailerBaseUrl}${mailerEmailsPath}`, {
-    method: "POST",
-    headers: {
-      ...mailerHeaders(),
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  try {
+    mailboxEmail = await getLoggedInSenderAddress();
+    const sent = await sendSmtpMail({
+      from: mailboxEmail,
       to: input.to,
       subject: input.subject,
-      text: input.body,
-      html: input.body.replace(/\n/g, "<br>"),
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(error || "Mailer failed to send email.");
+      text: body,
+      html: body.replace(/\n/g, "<br>"),
+    });
+    try {
+      await logSentMail({
+        mailboxEmail: sent.from,
+        from: sent.from,
+        to: [input.to],
+        subject: input.subject,
+        body,
+        sentAt: new Date(),
+        status: "sent",
+      });
+    } catch (error) {
+      console.error("Email sent but could not be recorded:", error);
+    }
+  } catch (error) {
+    if (mailboxEmail) {
+      try {
+        await logCanceledMail({
+          mailboxEmail,
+          subject: input.subject,
+          body,
+          reason: error instanceof Error ? error.message : "SMTP delivery failed",
+          canceledAt: new Date(),
+          status: "cancelled",
+        });
+      } catch (logError) {
+        console.error("Failed SMTP delivery could not be recorded:", logError);
+      }
+    }
+    throw error;
   }
+}
+
+// getLoggedInSenderAddress maps the authenticated Neupid to its Neup Mail address.
+async function getLoggedInSenderAddress(): Promise<string> {
+  const authToken = (await cookies()).get("auth")?.value;
+  const account = await getOrCreateActiveAccount(authToken);
+  if (!account) throw new Error("Sign in before sending email.");
+
+  const localPart = account.neupid.trim().replace(/^@/, "").toLowerCase();
+  if (!/^[a-z0-9](?:[a-z0-9._+-]*[a-z0-9])?$/.test(localPart)) {
+    throw new Error("Your Neupid cannot be used as an email address.");
+  }
+
+  return `${localPart}@neupmail.com`;
 }

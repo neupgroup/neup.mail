@@ -94,6 +94,7 @@ model EmailMessage {
   attachments      Json[]             @default([])
   senderMeta       Json               @default("{}") @map("sender_meta")
   recipientMeta    Json               @default("{}") @map("receipent_meta")
+  meta             Json               @default("{}") @db.JsonB
   status           EmailMessageStatus @default(unopened)
   mailerIdentifier String             @unique @map("mailer_identifier")
   receivedAt       DateTime           @default(now()) @map("received_at")

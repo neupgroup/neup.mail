@@ -5,7 +5,9 @@ import { z } from "zod";
 const receiveMailSchema = z.object({
   mailboxEmail: z.string().trim().email(),
   from: z.string().trim().min(1),
+  envelopeFrom: z.string().optional(),
   to: z.array(z.string().trim().email()).min(1),
+  headers: z.record(z.string(), z.array(z.string())).optional(),
   subject: z.string().trim().default("No Subject"),
   body: z.string().default(""),
   receivedAt: z.coerce.date().optional(),

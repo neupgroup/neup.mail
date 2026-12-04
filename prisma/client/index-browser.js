@@ -178,6 +178,7 @@ exports.Prisma.EmailMessageScalarFieldEnum = {
   attachments: 'attachments',
   senderMeta: 'senderMeta',
   recipientMeta: 'recipientMeta',
+  meta: 'meta',
   status: 'status',
   mailerIdentifier: 'mailerIdentifier',
   receivedAt: 'receivedAt'

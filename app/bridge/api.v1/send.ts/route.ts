@@ -28,7 +28,11 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Mailer failed to send email.";
-    const status = message.includes("MAILER_BASE_URL") ? 503 : 502;
+    const status = message.includes("SMTP_ENDPOINT") || message.includes("SMTP_HOST") || message.includes("SMTP_USERNAME") || message.includes("SMTP_PASSWORD")
+      ? 503
+      : message.includes("Sign in before sending")
+        ? 401
+        : 502;
 
     return Response.json({ error: message }, { status });
   }

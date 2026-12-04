@@ -12,13 +12,15 @@ export type LogReceiveInput = {
   to: string[];
   subject: string;
   body: string;
+  envelopeFrom?: string;
+  headers?: Record<string, string[]>;
   attachments?: MailerLogAttachment[];
   tags?: MailerLogTag[];
   receivedAt?: Date | null;
   status?: string;
 };
 
-// Payload persisted for an email sent through the Go mailer.
+// Payload persisted for an email sent through the Next.js SMTP service.
 // Stored as mailbody.direction="sent" and mailbody.folder="sent".
 export type LogSendInput = {
   mailboxEmail: string;
@@ -34,7 +36,7 @@ export type LogSendInput = {
   status?: string;
 };
 
-// Payload persisted when the Go mailer cancels or fails a send attempt.
+// Payload persisted when the Next.js SMTP service fails a send attempt.
 // Stored as mailbody.direction="cancelled" and mailbody.folder="cancelled".
 export type LogCancelInput = {
   mailboxEmail: string;
@@ -48,15 +50,28 @@ export type LogCancelInput = {
 };
 
 export async function logReceivedMail(input: LogReceiveInput) {
+  const returnPath = findHeader(input.headers, "return-path");
   return saveEmailMessage({
     subject: input.subject,
     body: input.body,
     attachments: input.attachments,
     senderMeta: { address: input.from },
     recipientMeta: { addresses: input.to },
+    meta: {
+      source: "smtp",
+      headers: input.headers ?? {},
+      smtpEnvelope: { from: input.envelopeFrom ?? "", to: input.to },
+      ...(returnPath ? { returnPath } : {}),
+    },
     receivedAt: input.receivedAt ?? new Date(),
     status: input.status,
   });
+}
+
+// findHeader reads one message header without depending on capitalization.
+function findHeader(headers: Record<string, string[]> | undefined, name: string): string | undefined {
+  const entry = Object.entries(headers ?? {}).find(([headerName]) => headerName.toLowerCase() === name);
+  return entry?.[1][0];
 }
 
 export async function logSentMail(input: LogSendInput) {

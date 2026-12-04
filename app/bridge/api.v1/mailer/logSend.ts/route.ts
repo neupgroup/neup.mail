@@ -4,7 +4,7 @@ import { logSentMail } from "@/services/mailer/log";
 import type { Prisma } from "@neup/core/database/prisma";
 
 // POST /bridge/api.v1/mailer/logSend.ts
-// Called by the Go mailer after an externally submitted email is accepted for sending.
+// Records a sent message after the Next.js SMTP service accepts it.
 //
 // Request JSON:
 // {

@@ -48,9 +48,11 @@ export async function POST(request: Request) {
     return Response.json({ status: "success", result: { queued: true, recipients } }, { status: 202 });
   } catch (error) {
     console.error("Provider API could not send mail:", error);
+    const description = error instanceof Error ? error.message : "Email could not be queued for sending.";
+    const status = description.includes("Sign in before sending") ? 401 : 502;
     return Response.json(
-      { status: "failure", error: { code: "sendfailed", description: "Email could not be queued for sending." } },
-      { status: 502 },
+      { status: "failure", error: { code: "sendfailed", description } },
+      { status },
     );
   }
 }

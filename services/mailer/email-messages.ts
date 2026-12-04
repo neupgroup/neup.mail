@@ -10,6 +10,7 @@ export type SaveEmailMessageInput = {
   attachments?: Prisma.InputJsonValue[];
   senderMeta: Prisma.InputJsonValue;
   recipientMeta: Prisma.InputJsonValue;
+  meta?: Prisma.InputJsonValue;
   receivedAt?: Date;
   status?: string;
   mailerIdentifier?: string;
@@ -28,6 +29,7 @@ export async function saveEmailMessage(input: SaveEmailMessageInput) {
     attachments: input.attachments ?? [],
     senderMeta: input.senderMeta,
     recipientMeta: input.recipientMeta,
+    meta: input.meta ?? {},
     status: normalizeEmailMessageStatus(input.status),
     receivedAt,
   };
@@ -57,6 +59,7 @@ function createMessageFingerprint(input: SaveEmailMessageInput, receivedAt: Date
     attachments: input.attachments ?? [],
     senderMeta: input.senderMeta,
     recipientMeta: input.recipientMeta,
+    meta: input.meta ?? {},
   });
 
   return createHash("sha256").update(source).digest("hex");

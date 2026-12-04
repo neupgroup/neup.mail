@@ -6,6 +6,19 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import RenderHtml from "@native-html/render";
 import { Avatar, colors, formatFullDate, initials } from "@/src/ui";
 import { useMail } from "@/src/mail-context";
+import type { MailMessage } from "@/src/mail-types";
+
+// Reads the first matching RFC message header without depending on field casing.
+function getHeaderValue(message: MailMessage, name: string) {
+  const entry = Object.entries(message.meta?.headers ?? {}).find(([headerName]) => headerName.toLowerCase() === name.toLowerCase());
+  return entry?.[1][0];
+}
+
+// Gets the sending domain from the SMTP envelope or the message Return-Path.
+function getMailedBy(message: MailMessage) {
+  const address = message.meta?.smtpEnvelope?.from || message.meta?.returnPath || getHeaderValue(message, "Return-Path");
+  return address?.match(/@([^>\s,]+)/)?.[1]?.toLowerCase();
+}
 
 // Displays a message and actions for starring, archiving, and replying.
 export default function MessageScreen() {
@@ -31,6 +44,8 @@ export default function MessageScreen() {
     ]);
   };
   if (!message) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas, alignItems: "center", justifyContent: "center" }}><Text>Message not found.</Text><Pressable onPress={() => router.back()}><Text style={{ color: colors.accent, marginTop: 12 }}>Go back</Text></Pressable></SafeAreaView>;
+  const mailedBy = getMailedBy(message);
+  const via = getHeaderValue(message, "X-Mailer") ?? getHeaderValue(message, "User-Agent");
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }} edges={["top"]}>
@@ -41,6 +56,10 @@ export default function MessageScreen() {
       <ScrollView style={{ flex: 1, backgroundColor: "#fff", borderTopLeftRadius: 26, borderTopRightRadius: 26 }} contentContainerStyle={{ padding: 24, paddingTop: 30 }}>
         <Text style={{ fontSize: 25, lineHeight: 32, letterSpacing: -0.5, fontWeight: "800", color: colors.ink, marginBottom: 22 }}>{message.subject}</Text>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 22 }}><Pressable accessibilityLabel={`View account for ${message.email}`} onPress={() => router.push({ pathname: "/account", params: { mail: message.email } })}><Avatar label={initials(message.sender)} color={message.avatarColor} size={46} /></Pressable><View style={{ flex: 1 }}><Text style={{ color: colors.ink, fontWeight: "800", fontSize: 14 }}>{message.sender}</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{message.email}</Text></View><Text style={{ color: colors.muted, fontSize: 11 }}>{formatFullDate(message.date)}</Text></View>
+        {(mailedBy || via) ? <View style={{ marginTop: -12, marginBottom: 18, marginLeft: 58, gap: 3 }}>
+          {mailedBy ? <Text style={{ color: colors.muted, fontSize: 11 }}>Mailed by {mailedBy}</Text> : null}
+          {via ? <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>Via {via}</Text> : null}
+        </View> : null}
         {message.htmlBody ? (
           <View style={{ borderWidth: 1, borderColor: "rgba(66, 75, 92, 0.12)", borderRadius: 12, padding: 12 }}>
             <RenderHtml

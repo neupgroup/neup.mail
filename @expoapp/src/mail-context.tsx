@@ -19,6 +19,7 @@ type ApiMail = {
   date: string;
   read: boolean;
   labels: string[];
+  meta?: MailMessage["meta"];
 };
 
 // Converts the provider API message shape into the fields used by the mobile screens.
@@ -37,6 +38,7 @@ function mapApiMail(mail: ApiMail, index: number): MailMessage {
     folder: "inbox",
     label: mail.labels[0],
     avatarColor: avatarColors[index % avatarColors.length],
+    meta: mail.meta,
   };
 }
 

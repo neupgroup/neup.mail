@@ -8482,6 +8482,7 @@ export namespace Prisma {
     attachments: number
     senderMeta: number
     recipientMeta: number
+    meta: number
     status: number
     mailerIdentifier: number
     receivedAt: number
@@ -8517,6 +8518,7 @@ export namespace Prisma {
     attachments?: true
     senderMeta?: true
     recipientMeta?: true
+    meta?: true
     status?: true
     mailerIdentifier?: true
     receivedAt?: true
@@ -8603,6 +8605,7 @@ export namespace Prisma {
     attachments: JsonValue[]
     senderMeta: JsonValue
     recipientMeta: JsonValue
+    meta: JsonValue
     status: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt: Date
@@ -8633,6 +8636,7 @@ export namespace Prisma {
     attachments?: boolean
     senderMeta?: boolean
     recipientMeta?: boolean
+    meta?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8647,6 +8651,7 @@ export namespace Prisma {
     attachments?: boolean
     senderMeta?: boolean
     recipientMeta?: boolean
+    meta?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8661,6 +8666,7 @@ export namespace Prisma {
     attachments?: boolean
     senderMeta?: boolean
     recipientMeta?: boolean
+    meta?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8675,12 +8681,13 @@ export namespace Prisma {
     attachments?: boolean
     senderMeta?: boolean
     recipientMeta?: boolean
+    meta?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
   }
 
-  export type EmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailId" | "subject" | "body" | "attachments" | "senderMeta" | "recipientMeta" | "status" | "mailerIdentifier" | "receivedAt", ExtArgs["result"]["emailMessage"]>
+  export type EmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailId" | "subject" | "body" | "attachments" | "senderMeta" | "recipientMeta" | "meta" | "status" | "mailerIdentifier" | "receivedAt", ExtArgs["result"]["emailMessage"]>
   export type EmailMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
   }
@@ -8704,6 +8711,7 @@ export namespace Prisma {
       attachments: Prisma.JsonValue[]
       senderMeta: Prisma.JsonValue
       recipientMeta: Prisma.JsonValue
+      meta: Prisma.JsonValue
       status: $Enums.EmailMessageStatus
       mailerIdentifier: string
       receivedAt: Date
@@ -9138,6 +9146,7 @@ export namespace Prisma {
     readonly attachments: FieldRef<"EmailMessage", 'Json[]'>
     readonly senderMeta: FieldRef<"EmailMessage", 'Json'>
     readonly recipientMeta: FieldRef<"EmailMessage", 'Json'>
+    readonly meta: FieldRef<"EmailMessage", 'Json'>
     readonly status: FieldRef<"EmailMessage", 'EmailMessageStatus'>
     readonly mailerIdentifier: FieldRef<"EmailMessage", 'String'>
     readonly receivedAt: FieldRef<"EmailMessage", 'DateTime'>
@@ -12976,6 +12985,7 @@ export namespace Prisma {
     attachments: 'attachments',
     senderMeta: 'senderMeta',
     recipientMeta: 'recipientMeta',
+    meta: 'meta',
     status: 'status',
     mailerIdentifier: 'mailerIdentifier',
     receivedAt: 'receivedAt'
@@ -13505,6 +13515,7 @@ export namespace Prisma {
     attachments?: JsonNullableListFilter<"EmailMessage">
     senderMeta?: JsonFilter<"EmailMessage">
     recipientMeta?: JsonFilter<"EmailMessage">
+    meta?: JsonFilter<"EmailMessage">
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFilter<"EmailMessage"> | string
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
@@ -13519,6 +13530,7 @@ export namespace Prisma {
     attachments?: SortOrder
     senderMeta?: SortOrder
     recipientMeta?: SortOrder
+    meta?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -13537,6 +13549,7 @@ export namespace Prisma {
     attachments?: JsonNullableListFilter<"EmailMessage">
     senderMeta?: JsonFilter<"EmailMessage">
     recipientMeta?: JsonFilter<"EmailMessage">
+    meta?: JsonFilter<"EmailMessage">
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
     emailAddress?: XOR<EmailAddressNullableScalarRelationFilter, EmailAddressWhereInput> | null
@@ -13550,6 +13563,7 @@ export namespace Prisma {
     attachments?: SortOrder
     senderMeta?: SortOrder
     recipientMeta?: SortOrder
+    meta?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -13569,6 +13583,7 @@ export namespace Prisma {
     attachments?: JsonNullableListFilter<"EmailMessage">
     senderMeta?: JsonWithAggregatesFilter<"EmailMessage">
     recipientMeta?: JsonWithAggregatesFilter<"EmailMessage">
+    meta?: JsonWithAggregatesFilter<"EmailMessage">
     status?: EnumEmailMessageStatusWithAggregatesFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringWithAggregatesFilter<"EmailMessage"> | string
     receivedAt?: DateTimeWithAggregatesFilter<"EmailMessage"> | Date | string
@@ -14149,6 +14164,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14163,6 +14179,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14175,6 +14192,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14189,6 +14207,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14202,6 +14221,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14214,6 +14234,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14227,6 +14248,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14892,6 +14914,7 @@ export namespace Prisma {
     attachments?: SortOrder
     senderMeta?: SortOrder
     recipientMeta?: SortOrder
+    meta?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -16014,6 +16037,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16026,6 +16050,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16118,6 +16143,7 @@ export namespace Prisma {
     attachments?: JsonNullableListFilter<"EmailMessage">
     senderMeta?: JsonFilter<"EmailMessage">
     recipientMeta?: JsonFilter<"EmailMessage">
+    meta?: JsonFilter<"EmailMessage">
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFilter<"EmailMessage"> | string
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
@@ -16576,6 +16602,7 @@ export namespace Prisma {
     attachments?: EmailMessageCreateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16588,6 +16615,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16600,6 +16628,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16612,6 +16641,7 @@ export namespace Prisma {
     attachments?: EmailMessageUpdateattachmentsInput | InputJsonValue[]
     senderMeta?: JsonNullValueInput | InputJsonValue
     recipientMeta?: JsonNullValueInput | InputJsonValue
+    meta?: JsonNullValueInput | InputJsonValue
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string

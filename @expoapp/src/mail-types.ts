@@ -14,6 +14,11 @@ export type MailMessage = {
   folder: MailFolder;
   label?: string;
   avatarColor: string;
+  meta?: {
+    returnPath?: string;
+    smtpEnvelope?: { from?: string; to?: string[] };
+    headers?: Record<string, string[]>;
+  };
 };
 
 export type SendMessageInput = { to: string; subject: string; body: string };

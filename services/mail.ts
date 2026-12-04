@@ -1,6 +1,6 @@
 import { prisma } from '@neup/core/database/prisma';
 
-const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com").replace(/\/+$/, "");
+const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
 const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
 const mailerApiToken = process.env.MAILER_API_TOKEN;
 
@@ -56,8 +56,21 @@ function mailerHeaders(): HeadersInit {
 }
 
 async function fetchMailsFromMailer(): Promise<Mail[]> {
+  const result = await fetchPendingMailsFromMailer();
+  return result.mails;
+}
+
+// fetchPendingMailsFromMailer returns pending emails and connection details for management views.
+export async function fetchPendingMailsFromMailer(): Promise<{
+  mails: Mail[];
+  fetchedAt: string;
+  ok: boolean;
+  statusCode: number | null;
+  error: string | null;
+}> {
+  const fetchedAt = new Date().toISOString();
   if (!mailerBaseUrl) {
-    return [];
+    return { mails: [], fetchedAt, ok: false, statusCode: null, error: "Mailer URL is not configured." };
   }
 
   try {
@@ -67,20 +80,41 @@ async function fetchMailsFromMailer(): Promise<Mail[]> {
     });
 
     if (!response.ok) {
-      console.error("Mailer failed to fetch messages:", response.status, await response.text());
-      return [];
+      return {
+        mails: [],
+        fetchedAt,
+        ok: false,
+        statusCode: response.status,
+        error: "Mailer is temporarily unavailable.",
+      };
     }
 
     const payload = (await response.json()) as MailerEmailResponse;
     if (!payload.status || !Array.isArray(payload.result)) {
-      console.error("Mailer returned an invalid pending email response.");
-      return [];
+      return {
+        mails: [],
+        fetchedAt,
+        ok: false,
+        statusCode: response.status,
+        error: "Mailer response could not be read.",
+      };
     }
 
-    return payload.result.map(mapMailerMessage);
-  } catch (error) {
-    console.error("Failed to fetch messages from mailer:", error);
-    return [];
+    return {
+      mails: payload.result.map(mapMailerMessage),
+      fetchedAt,
+      ok: true,
+      statusCode: response.status,
+      error: null,
+    };
+  } catch {
+    return {
+      mails: [],
+      fetchedAt,
+      ok: false,
+      statusCode: null,
+      error: "Mailer is temporarily unavailable.",
+    };
   }
 }
 
@@ -104,7 +138,6 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
     }
 
     if (!response.ok) {
-      console.error("Mailer failed to fetch email:", response.status, await response.text());
       return null;
     }
 
@@ -113,8 +146,7 @@ export async function fetchMailerEmail(identifier: string): Promise<MailerMessag
       result?: MailerMessage;
     };
     return payload.status && payload.result ? payload.result : null;
-  } catch (error) {
-    console.error("Failed to fetch email from mailer:", error);
+  } catch {
     return null;
   }
 }

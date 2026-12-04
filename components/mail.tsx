@@ -115,6 +115,12 @@ export function Mail({
             </form>
             <div className="ml-auto flex items-center gap-2 text-slate-600">
               <Button asChild type="ghost" variant="tertiary" size="icon" className="h-10 w-10 rounded-full">
+                <Link href="/manage" aria-label="Manage mail">
+                  <SlidersHorizontal className="h-5 w-5" />
+                  <span className="sr-only">Manage mail</span>
+                </Link>
+              </Button>
+              <Button asChild type="ghost" variant="tertiary" size="icon" className="h-10 w-10 rounded-full">
                 <Link href="/settings">
                   <Settings className="h-5 w-5" />
                   <span className="sr-only">Settings</span>

@@ -171,6 +171,12 @@ func main() {
 	mux.HandleFunc("POST /emails", srv.auth(srv.sendMessage))
 	mux.HandleFunc("GET /emails", srv.auth(srv.listPendingEmails))
 	mux.HandleFunc("GET /emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("POST /bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("POST /mail/bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
 
 	httpServer := &http.Server{
 		Addr:         cfg.addr,

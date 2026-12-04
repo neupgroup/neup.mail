@@ -96,6 +96,8 @@ GET /emails?to=2026-12-03T23:59:59Z%3D<identifier>
 GET /emails/<identifier>
 ```
 
+When deployed behind the Neup.Mail base path, the same list and send handlers are also available at `/mail/bridge/api.v1/mailer/emails` and `/bridge/api.v1/mailer/emails`, with the identifier appended for one email. This supports proxies that preserve or strip `/mail` before forwarding.
+
 These endpoints list or read only pending files in `MAILER_EMAIL_QUEUE_DIR`. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/emails` and includes those pending messages in the inbox.
 
 Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.

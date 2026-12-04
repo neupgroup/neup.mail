@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -63,7 +64,9 @@ type sendRequest struct {
 }
 
 type apiError struct {
-	Error string `json:"error"`
+	Code        string `json:"code,omitempty"`
+	Description string `json:"description,omitempty"`
+	Error       string `json:"error,omitempty"`
 }
 
 type securityValidateRequest struct {
@@ -128,6 +131,28 @@ type queuedEmail struct {
 	Status       string    `json:"status"`
 }
 
+type pendingEmail struct {
+	ID           string    `json:"id"`
+	MailboxEmail string    `json:"mailboxEmail"`
+	From         string    `json:"from"`
+	To           []string  `json:"to"`
+	Subject      string    `json:"subject"`
+	Body         string    `json:"body"`
+	ReceivedAt   time.Time `json:"receivedAt"`
+	Status       string    `json:"status"`
+}
+
+type apiEnvelope struct {
+	Status bool      `json:"status"`
+	Error  *apiError `json:"error,omitempty"`
+	Result any       `json:"result,omitempty"`
+}
+
+type emailCursor struct {
+	Timestamp time.Time
+	ID        string
+}
+
 type receiveDeliveryResult struct {
 	Status      string
 	Description string
@@ -144,6 +169,8 @@ func main() {
 	mux.HandleFunc("GET /health", srv.health)
 	mux.HandleFunc("GET /v1/messages", srv.auth(srv.listMessages))
 	mux.HandleFunc("POST /v1/send", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /bridge/api.v1/emails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /bridge/api.v1/emails/{identifier}", srv.auth(srv.getPendingEmail))
 
 	httpServer := &http.Server{
 		Addr:         cfg.addr,
@@ -458,6 +485,7 @@ func (s *server) saveQueuedEmail(email queuedEmail) error {
 }
 
 var unsafeFilenameChars = regexp.MustCompile(`[^a-zA-Z0-9.@+-]+`)
+var validEmailIdentifier = regexp.MustCompile(`^[a-zA-Z0-9.@_+-]+$`)
 
 // safeEmailFilename produces a filesystem-safe address component.
 func safeEmailFilename(address string) string {
@@ -695,6 +723,160 @@ func (s *server) listMessages(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, messages)
 }
 
+// listPendingEmails returns pending email files, optionally filtered by timestamp cursors.
+func (s *server) listPendingEmails(w http.ResponseWriter, r *http.Request) {
+	from, err := parseEmailCursor(r.URL.Query().Get("from"))
+	if err != nil {
+		writeAPIError(w, http.StatusBadRequest, "invalidfrom", err.Error())
+		return
+	}
+	to, err := parseEmailCursor(r.URL.Query().Get("to"))
+	if err != nil {
+		writeAPIError(w, http.StatusBadRequest, "invalidto", err.Error())
+		return
+	}
+	emails, err := s.readPendingEmails()
+	if err != nil {
+		log.Printf("read pending emails failed: %v", err)
+		writeAPIError(w, http.StatusInternalServerError, "readfailed", "Could not read pending email files.")
+		return
+	}
+	filtered := make([]pendingEmail, 0, len(emails))
+	now := time.Now()
+	for _, email := range emails {
+		if from != nil && compareEmailCursor(email.ReceivedAt, email.ID, *from) < 0 {
+			continue
+		}
+		if from != nil && to == nil && email.ReceivedAt.After(now) {
+			continue
+		}
+		if to != nil && compareEmailCursor(email.ReceivedAt, email.ID, *to) > 0 {
+			continue
+		}
+		filtered = append(filtered, email)
+	}
+	writeJSON(w, http.StatusOK, apiEnvelope{Status: true, Result: filtered})
+}
+
+// getPendingEmail returns one pending email file by its filename identifier.
+func (s *server) getPendingEmail(w http.ResponseWriter, r *http.Request) {
+	identifier := r.PathValue("identifier")
+	if !isEmailIdentifier(identifier) {
+		writeAPIError(w, http.StatusBadRequest, "invalididentifier", "Email identifier is invalid.")
+		return
+	}
+	path := filepath.Join(s.cfg.emailQueueDir, identifier+".txt")
+	payload, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		writeAPIError(w, http.StatusNotFound, "notfound", "Pending email was not found.")
+		return
+	}
+	if err != nil {
+		log.Printf("read pending email %s failed: %v", identifier, err)
+		writeAPIError(w, http.StatusInternalServerError, "readfailed", "Could not read pending email.")
+		return
+	}
+	var email queuedEmail
+	if err := json.Unmarshal(payload, &email); err != nil {
+		writeAPIError(w, http.StatusInternalServerError, "invalidfile", "Pending email file could not be decoded.")
+		return
+	}
+	writeJSON(w, http.StatusOK, apiEnvelope{Status: true, Result: pendingEmailFromQueue(identifier, email)})
+}
+
+// readPendingEmails loads and sorts all valid queued email files newest first.
+func (s *server) readPendingEmails() ([]pendingEmail, error) {
+	entries, err := os.ReadDir(s.cfg.emailQueueDir)
+	if err != nil {
+		return nil, err
+	}
+	emails := make([]pendingEmail, 0, len(entries))
+	for _, entry := range entries {
+		if entry.IsDir() || filepath.Ext(entry.Name()) != ".txt" {
+			continue
+		}
+		identifier := strings.TrimSuffix(entry.Name(), ".txt")
+		if !isEmailIdentifier(identifier) {
+			continue
+		}
+		payload, err := os.ReadFile(filepath.Join(s.cfg.emailQueueDir, entry.Name()))
+		if err != nil {
+			return nil, err
+		}
+		var queued queuedEmail
+		if err := json.Unmarshal(payload, &queued); err != nil {
+			log.Printf("skip invalid pending email file %s: %v", entry.Name(), err)
+			continue
+		}
+		emails = append(emails, pendingEmailFromQueue(identifier, queued))
+	}
+	sort.Slice(emails, func(i, j int) bool {
+		if emails[i].ReceivedAt.Equal(emails[j].ReceivedAt) {
+			return emails[i].ID > emails[j].ID
+		}
+		return emails[i].ReceivedAt.After(emails[j].ReceivedAt)
+	})
+	return emails, nil
+}
+
+// pendingEmailFromQueue maps the durable queue payload to the public API model.
+func pendingEmailFromQueue(identifier string, queued queuedEmail) pendingEmail {
+	return pendingEmail{
+		ID: identifier, MailboxEmail: queued.MailboxEmail, From: queued.From,
+		To: queued.To, Subject: queued.Subject, Body: queued.Body,
+		ReceivedAt: queued.ReceivedAt, Status: queued.Status,
+	}
+}
+
+// parseEmailCursor parses an RFC3339 timestamp optionally followed by =identifier.
+func parseEmailCursor(value string) (*emailCursor, error) {
+	if value == "" {
+		return nil, nil
+	}
+	timestamp, identifier, hasIdentifier := strings.Cut(value, "=")
+	parsed, err := time.Parse(time.RFC3339Nano, timestamp)
+	if err != nil {
+		unix, unixErr := strconv.ParseInt(timestamp, 10, 64)
+		if unixErr != nil {
+			return nil, errors.New("timestamp must be RFC3339 or Unix time")
+		}
+		if len(timestamp) >= 13 {
+			parsed = time.UnixMilli(unix)
+		} else {
+			parsed = time.Unix(unix, 0)
+		}
+	}
+	if hasIdentifier && !isEmailIdentifier(identifier) {
+		return nil, errors.New("cursor identifier is invalid")
+	}
+	return &emailCursor{Timestamp: parsed, ID: identifier}, nil
+}
+
+// compareEmailCursor compares a message timestamp and identifier to a cursor.
+func compareEmailCursor(timestamp time.Time, identifier string, cursor emailCursor) int {
+	if timestamp.Before(cursor.Timestamp) {
+		return -1
+	}
+	if timestamp.After(cursor.Timestamp) {
+		return 1
+	}
+	if cursor.ID == "" {
+		return 0
+	}
+	if identifier < cursor.ID {
+		return -1
+	}
+	if identifier > cursor.ID {
+		return 1
+	}
+	return 0
+}
+
+// isEmailIdentifier rejects path separators and unsupported file identifier characters.
+func isEmailIdentifier(identifier string) bool {
+	return identifier != "" && filepath.Base(identifier) == identifier && validEmailIdentifier.MatchString(identifier)
+}
+
 // messageBody chooses the message body used when writing bridge logs.
 func messageBody(input sendRequest) string {
 	return sender.Body(sender.Request{Text: input.Text, HTML: input.HTML})
@@ -755,4 +937,12 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 	if err := json.NewEncoder(w).Encode(value); err != nil {
 		log.Printf("write response failed: %v", err)
 	}
+}
+
+// writeAPIError writes the mailer's standard error envelope.
+func writeAPIError(w http.ResponseWriter, status int, code, description string) {
+	writeJSON(w, status, apiEnvelope{
+		Status: false,
+		Error:  &apiError{Code: code, Description: description},
+	})
 }

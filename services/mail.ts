@@ -1,6 +1,6 @@
 import { prisma } from '@neup/core/database/prisma';
 
-const mailerBaseUrl = process.env.MAILER_BASE_URL;
+const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mailer").replace(/\/+$/, "");
 const mailerApiToken = process.env.MAILER_API_TOKEN;
 
 type Account = {
@@ -26,10 +26,14 @@ type MailerMessage = {
   from: string;
   to: string[];
   subject: string;
-  text: string;
-  date: string;
-  read: boolean;
-  labels: string[];
+  body: string;
+  receivedAt: string;
+  status: string;
+};
+
+type MailerEmailResponse = {
+  status: boolean;
+  result?: MailerMessage[];
 };
 
 type SendMailInput = {
@@ -56,7 +60,7 @@ async function fetchMailsFromMailer(): Promise<Mail[]> {
   }
 
   try {
-    const response = await fetch(`${mailerBaseUrl}/v1/messages`, {
+    const response = await fetch(`${mailerBaseUrl}/bridge/api.v1/emails`, {
       headers: mailerHeaders(),
       cache: "no-store",
     });
@@ -66,8 +70,13 @@ async function fetchMailsFromMailer(): Promise<Mail[]> {
       return [];
     }
 
-    const messages = (await response.json()) as MailerMessage[];
-    return messages.map(mapMailerMessage);
+    const payload = (await response.json()) as MailerEmailResponse;
+    if (!payload.status || !Array.isArray(payload.result)) {
+      console.error("Mailer returned an invalid pending email response.");
+      return [];
+    }
+
+    return payload.result.map(mapMailerMessage);
   } catch (error) {
     console.error("Failed to fetch messages from mailer:", error);
     return [];
@@ -82,11 +91,11 @@ function mapMailerMessage(message: MailerMessage): Mail {
     name: from.name,
     email: from.email,
     subject: message.subject || "No Subject",
-    text: message.text || "",
-    body: message.text || "",
-    date: message.date || new Date().toISOString(),
-    read: message.read,
-    labels: message.labels || [],
+    text: message.body || "",
+    body: message.body || "",
+    date: message.receivedAt || new Date().toISOString(),
+    read: message.status.toLowerCase() === "read",
+    labels: ["pending"],
   };
 }
 
@@ -120,16 +129,15 @@ export async function getAccounts(): Promise<Account[]> {
 }
 
 export async function getMails(): Promise<Mail[]> {
-  const mails = await prisma.mailBody.findMany({
-    include: {
-      mailbox: true,
-    },
-    orderBy: {
-      doneOn: "desc",
-    },
-  });
+  const [mails, pendingMails] = await Promise.all([
+    prisma.mailBody.findMany({
+      include: { mailbox: true },
+      orderBy: { doneOn: "desc" },
+    }),
+    fetchMailsFromMailer(),
+  ]);
 
-  return mails.map((mail) => {
+  const persistedMails = mails.map((mail) => {
     const labels = mail.tags
       .map((tag) => parseTagName(tag))
       .filter((tag): tag is string => Boolean(tag));
@@ -146,6 +154,10 @@ export async function getMails(): Promise<Mail[]> {
       labels,
     };
   });
+
+  return [...persistedMails, ...pendingMails].sort(
+    (first, second) => Date.parse(second.date) - Date.parse(first.date),
+  );
 }
 
 export async function searchMails(query: string): Promise<Mail[]> {

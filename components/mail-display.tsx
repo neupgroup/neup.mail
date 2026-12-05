@@ -269,7 +269,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           summary={summary?.mailId === mail.id ? summary.text : null}
           spam={summary?.mailId === mail.id ? summary.spam : null}
           error={summaryError}
-          isLoading={isSummarizing}
+          isLoading={isSummarizing || (summary?.mailId !== mail.id && !summaryError)}
         />
         <EmailBody body={mail.body} />
         {mail.attachments.length > 0 && (
@@ -364,8 +364,18 @@ function EmailSummaryCard({
         ? { section: 'border-red-200 bg-red-50/80', icon: 'text-red-600', text: 'text-red-900' }
         : { section: 'border-violet-200 bg-violet-50/70', icon: 'text-violet-600', text: 'text-slate-700' }
   return (
-    <section aria-label="Email summary" className={`my-7 rounded-2xl border p-5 ${colorClasses.section}`}>
-      {summary ? (
+    <section aria-label="Email summary" aria-busy={isLoading} className={`my-7 rounded-2xl border p-5 ${isLoading ? 'border-slate-800 bg-slate-950' : colorClasses.section}`}>
+      {isLoading ? (
+        <div role="status" aria-label="Loading email summary" className="animate-pulse space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="h-4 w-4 rounded bg-slate-700" />
+            <div className="h-3 w-24 rounded bg-slate-700" />
+          </div>
+          <div className="h-3 w-full rounded bg-slate-800" />
+          <div className="h-3 w-11/12 rounded bg-slate-800" />
+          <div className="h-3 w-2/3 rounded bg-slate-800" />
+        </div>
+      ) : summary ? (
         <p className={`w-full text-sm leading-6 ${colorClasses.text}`}>
           <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
             <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
@@ -378,10 +388,9 @@ function EmailSummaryCard({
           <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
             <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
           </span>
-          {isLoading ? 'Generating a summary…' : 'No summary is available for this email.'}
+          No summary is available for this email.
         </p>
       )}
-      {isLoading && summary && <p aria-live="polite" className="mt-3 flex items-center gap-2 text-xs text-violet-700"><Sparkles className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />Checking spam and truthfulness…</p>}
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </section>
   )

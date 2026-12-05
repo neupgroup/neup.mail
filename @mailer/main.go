@@ -467,7 +467,7 @@ func parentDomain(domain string) string {
 // isDNSEmpty identifies DNS responses that mean no TXT policy exists.
 func isDNSEmpty(err error) bool {
 	var dnsErr *net.DNSError
-	return errors.As(err, &dnsErr) && (dnsErr.IsNotFound || dnsErr.IsNoSuchHost)
+	return errors.As(err, &dnsErr) && dnsErr.IsNotFound
 }
 
 // readSMTPData reads dot-terminated SMTP DATA and unescapes doubled leading dots.

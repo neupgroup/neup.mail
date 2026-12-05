@@ -42,7 +42,7 @@ import {
 import { Button } from "@neup/components/ui/button"
 import { Textarea } from "@neup/components/ui/textarea"
 import { useToast } from "@neup/core/hooks/useToast"
-import { evaluateEmailTruthfulness, sendEmail, summarizeEmail } from "@/app/actions"
+import { evaluateEmailSpamLikelihood, evaluateEmailTruthfulness, explainEmailSpam, sendEmail, summarizeEmail } from "@/app/actions"
 import {
   Form,
   FormControl,
@@ -99,10 +99,31 @@ export function MailDisplay({ mail }: MailDisplayProps) {
           if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: currentSummary, truthfulScore: selectedMail.truthfulScore ?? null, spamScore: selectedMail.spamScore ?? null })
         }
 
-        if (selectedMail.truthfulScore == null || selectedMail.spamScore == null) {
-          const evaluation = await evaluateEmailTruthfulness(reviewInput)
-          if (!evaluation.success) throw new Error(evaluation.error)
-          if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: currentSummary, truthfulScore: evaluation.truthfulScore, spamScore: evaluation.spamScore })
+        let truthfulScore = selectedMail.truthfulScore ?? null
+        let spamScore = selectedMail.spamScore ?? null
+        const scoreUpdates: Promise<void>[] = []
+        if (selectedMail.truthfulScore == null) {
+          scoreUpdates.push(evaluateEmailTruthfulness(reviewInput).then((evaluation) => {
+            if (!evaluation.success) throw new Error(evaluation.error)
+            truthfulScore = evaluation.truthfulScore
+            if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: currentSummary!, truthfulScore: evaluation.truthfulScore } : current)
+          }))
+        }
+        if (selectedMail.spamScore == null) {
+          scoreUpdates.push(evaluateEmailSpamLikelihood(reviewInput).then((evaluation) => {
+            if (!evaluation.success) throw new Error(evaluation.error)
+            spamScore = evaluation.spamScore
+            if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: currentSummary!, spamScore: evaluation.spamScore } : current)
+          }))
+        }
+        await Promise.all(scoreUpdates)
+
+        const isScam = (spamScore !== null && spamScore > 60) || (truthfulScore !== null && truthfulScore < 60)
+        if (isScam) {
+          const explanationResult = await explainEmailSpam(reviewInput)
+          if (!explanationResult.success) throw new Error(explanationResult.error)
+          currentSummary = explanationResult.summary
+          if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: explanationResult.summary } : current)
         }
       } catch (error) {
         if (isCurrentMail) setSummaryError(error instanceof Error ? error.message : "The email review could not be completed.")
@@ -262,8 +283,6 @@ export function MailDisplay({ mail }: MailDisplayProps) {
         </div>
         <EmailSummaryCard
           summary={summary?.mailId === mail.id ? summary.text : null}
-          truthfulScore={summary?.mailId === mail.id ? summary.truthfulScore : null}
-          spamScore={summary?.mailId === mail.id ? summary.spamScore : null}
           error={summaryError}
           isLoading={isSummarizing}
         />
@@ -343,37 +362,27 @@ export function MailDisplay({ mail }: MailDisplayProps) {
 // EmailSummaryCard displays the generated summary immediately before the message body.
 function EmailSummaryCard({
   summary,
-  truthfulScore,
-  spamScore,
   error,
   isLoading,
 }: {
   summary: string | null
-  truthfulScore: number | null
-  spamScore: number | null
   error: string | null
   isLoading: boolean
 }) {
   return (
     <section aria-label="Email summary" className="my-7 rounded-2xl border border-violet-200 bg-violet-50/70 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-semibold text-slate-900">
-          <Sparkles className="h-4 w-4 text-violet-600" />
-          Email summary
-        </div>
-      </div>
       {summary ? (
-        <>
-          <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-slate-700">{summary}</p>
-          {truthfulScore !== null && (
-            <p className="mt-3 text-xs font-medium text-slate-500">Estimated truthfulness: {truthfulScore}/100</p>
-          )}
-          {spamScore !== null && (
-            <p className="mt-1 text-xs font-medium text-slate-500">Spam likelihood: {spamScore}/100</p>
-          )}
-        </>
+        <p className="w-full text-sm leading-6 text-slate-700">
+          <span className="float-left mr-2 mt-1 h-4 w-4" aria-hidden="true">
+            <Sparkles className="h-4 w-4 text-violet-600" />
+          </span>
+          <span className="whitespace-pre-wrap">{summary}</span>
+        </p>
       ) : (
-        <p aria-live="polite" className="mt-2 text-sm leading-6 text-slate-600">
+        <p aria-live="polite" className="text-sm leading-6 text-slate-600">
+          <span className="float-left mr-2 mt-1 h-4 w-4" aria-hidden="true">
+            <Sparkles className="h-4 w-4 text-violet-600" />
+          </span>
           {isLoading ? 'Generating a summary…' : 'No summary is available for this email.'}
         </p>
       )}

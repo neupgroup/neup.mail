@@ -6,6 +6,7 @@ import { normalizeEmailMessageStatus, saveEmailMessage } from "@/services/mailer
 import { logCanceledMail, logSentMail } from "@/services/mailer/log";
 import { sendSmtpMail } from "@/services/mailer/smtp";
 import { renderInboundMailBody } from "@/lib/inbound-mail";
+import { getSpamLikeliness, type SpamAssessment } from "@/lib/spam-likeliness";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
 const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
@@ -30,8 +31,7 @@ type Mail = {
   attachments: unknown[];
   recipients: string[];
   summary?: string | null;
-  truthfulScore?: number | null;
-  spamScore?: number | null;
+  spam?: SpamAssessment | null;
   direction?: "incoming" | "outgoing";
   meta?: unknown;
   senderImage?: string | null;
@@ -356,8 +356,7 @@ export async function getMails(): Promise<Mail[]> {
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
-      truthfulScore: email.truthfulScore,
-      spamScore: email.spamScore,
+      spam: getSpamLikeliness(email.spamScore) ? { likeliness: getSpamLikeliness(email.spamScore)! } : null,
       direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
@@ -416,8 +415,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
-      truthfulScore: email.truthfulScore,
-      spamScore: email.spamScore,
+      spam: getSpamLikeliness(email.spamScore) ? { likeliness: getSpamLikeliness(email.spamScore)! } : null,
       direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
@@ -510,8 +508,7 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     attachments: savedEmail.attachments,
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
     summary: savedEmail.summary,
-    truthfulScore: savedEmail.truthfulScore,
-    spamScore: savedEmail.spamScore,
+    spam: getSpamLikeliness(savedEmail.spamScore) ? { likeliness: getSpamLikeliness(savedEmail.spamScore)! } : null,
     direction: savedEmail.direction,
     meta: savedEmail.meta,
     senderImage: readMetadataImage(savedEmail.senderMeta),

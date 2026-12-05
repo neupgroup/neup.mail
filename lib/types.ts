@@ -11,8 +11,7 @@ export type Mail = {
   attachments: unknown[]
   recipients: string[]
   summary?: string | null
-  truthfulScore?: number | null
-  spamScore?: number | null
+  spam?: { likeliness: 'low' | 'mid' | 'high' } | null
   direction?: "incoming" | "outgoing"
   senderImage?: string | null
 }

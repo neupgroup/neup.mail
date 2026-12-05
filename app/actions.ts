@@ -9,6 +9,7 @@ import { checkAccountExistence } from '@/services/account';
 import { findIdentityForEmail } from '@/services/identity-matcher';
 import { sendMail } from '@/services/mail';
 import { updateMailReadStatus as updateStoredMailReadStatus } from '@/services/mail-status';
+import { getSpamLikeliness } from '@/lib/spam-likeliness';
 
 const sendEmailSchema = z.object({
   to: z.string().email(),
@@ -305,7 +306,7 @@ async function loadEmailReviewContext(input: EmailReviewInput, providedAuthToken
 }
 
 // evaluateEmailTruthfulness asks Logica only for a truthfulness score and saves that score.
-export async function evaluateEmailTruthfulness(input: EmailReviewInput, authToken?: string) {
+async function evaluateEmailTruthfulness(input: EmailReviewInput, authToken?: string) {
   const context = await loadEmailReviewContext(input, authToken);
   if (!context.success) return context;
   if (context.email?.truthfulScore !== null && context.email?.truthfulScore !== undefined) {
@@ -351,7 +352,7 @@ export async function evaluateEmailTruthfulness(input: EmailReviewInput, authTok
 }
 
 // evaluateEmailSpamLikelihood asks Logica only for spam likelihood and saves that score.
-export async function evaluateEmailSpamLikelihood(input: EmailReviewInput, authToken?: string) {
+async function evaluateEmailSpamLikelihood(input: EmailReviewInput, authToken?: string) {
   const context = await loadEmailReviewContext(input, authToken);
   if (!context.success) return context;
   if (context.email?.spamScore !== null && context.email?.spamScore !== undefined) {
@@ -406,19 +407,19 @@ export async function reviewEmail(input: EmailReviewInput, authToken: string) {
   if (!spamResult.success) return spamResult;
 
   let summary = summaryResult.summary;
-  const isSpam = spamResult.spamScore < 60 || truthfulnessResult.truthfulScore < 60;
+  const isSpam = spamResult.spamScore > 60 || truthfulnessResult.truthfulScore < 60;
   if (isSpam) {
     const explanationResult = await explainEmailSpam(input, authToken);
     if (!explanationResult.success) return explanationResult;
     summary = explanationResult.summary;
   }
 
+  const spamLikeliness = getSpamLikeliness(spamResult.spamScore);
+
   return {
     success: true as const,
     summary,
-    truthfulScore: truthfulnessResult.truthfulScore,
-    spamScore: spamResult.spamScore,
-    spamExplanationGenerated: isSpam,
+    spam: spamLikeliness ? { likeliness: spamLikeliness } : null,
   };
 }
 

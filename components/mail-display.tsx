@@ -62,7 +62,7 @@ const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 
 export function MailDisplay({ mail }: MailDisplayProps) {
   const { toast } = useToast()
-  const [summary, setSummary] = useState<{ mailId: string; text: string; truthfulScore: number | null; spamScore: number | null } | null>(null)
+  const [summary, setSummary] = useState<{ mailId: string; text: string; spam: { likeliness: 'low' | 'mid' | 'high' } | null } | null>(null)
   const [summaryError, setSummaryError] = useState<string | null>(null)
   const [isSummarizing, setIsSummarizing] = useState(false)
 
@@ -78,8 +78,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
     setSummary(selectedMail.summary ? {
       mailId: selectedMail.id,
       text: selectedMail.summary,
-      truthfulScore: selectedMail.truthfulScore ?? null,
-      spamScore: selectedMail.spamScore ?? null,
+      spam: selectedMail.spam ?? null,
     } : null)
     setIsSummarizing(true)
     const reviewInput = {
@@ -94,11 +93,10 @@ export function MailDisplay({ mail }: MailDisplayProps) {
       try {
         const getPath = `${basePath}/bridge/api.v1/mails/${encodeURIComponent(selectedMail.id)}/summary`
         const savedResponse = await fetch(getPath)
-        const savedPayload = await savedResponse.json() as { result?: { summary: string | null; truthfulScore: number | null; spamScore: number | null; spamExplanationGenerated: boolean }; error?: { description?: string } }
+        const savedPayload = await savedResponse.json() as { result?: { summary: string | null; spam: { likeliness: 'low' | 'mid' | 'high' } | null; reviewComplete: boolean }; error?: { description?: string } }
         if (!savedResponse.ok || !savedPayload.result) throw new Error(savedPayload.error?.description ?? 'Email review could not be loaded.')
         let review = savedPayload.result
-        const isSpam = (review.spamScore !== null && review.spamScore < 60) || (review.truthfulScore !== null && review.truthfulScore < 60)
-        const needsReview = !review.summary || review.truthfulScore === null || review.spamScore === null || (isSpam && !review.spamExplanationGenerated)
+        const needsReview = !review.summary || !review.reviewComplete
         if (needsReview) {
           if (isCurrentMail) setIsSummarizing(true)
           const response = await fetch(getPath, {
@@ -106,11 +104,11 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(reviewInput),
           })
-          const payload = await response.json() as { result?: typeof review; error?: { description?: string } }
+          const payload = await response.json() as { result?: { summary: string; spam: { likeliness: 'low' | 'mid' | 'high' } | null; reviewComplete: boolean }; error?: { description?: string } }
           if (!response.ok || !payload.result) throw new Error(payload.error?.description ?? 'Email review could not be generated.')
           review = payload.result
         }
-        if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: review.summary ?? 'No summary is available for this email.', truthfulScore: review.truthfulScore, spamScore: review.spamScore })
+        if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: review.summary ?? 'No summary is available for this email.', spam: review.spam })
       } catch (error) {
         if (isCurrentMail) setSummaryError(error instanceof Error ? error.message : "The email review could not be completed.")
       } finally {
@@ -269,6 +267,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
         </div>
         <EmailSummaryCard
           summary={summary?.mailId === mail.id ? summary.text : null}
+          spam={summary?.mailId === mail.id ? summary.spam : null}
           error={summaryError}
           isLoading={isSummarizing}
         />
@@ -348,26 +347,36 @@ export function MailDisplay({ mail }: MailDisplayProps) {
 // EmailSummaryCard displays the generated summary immediately before the message body.
 function EmailSummaryCard({
   summary,
+  spam,
   error,
   isLoading,
 }: {
   summary: string | null
+  spam: { likeliness: 'low' | 'mid' | 'high' } | null
   error: string | null
   isLoading: boolean
 }) {
+  const colorClasses = spam?.likeliness === 'low'
+    ? { section: 'border-amber-200 bg-amber-50/80', icon: 'text-amber-600', text: 'text-amber-900' }
+    : spam?.likeliness === 'mid'
+      ? { section: 'border-orange-200 bg-orange-50/80', icon: 'text-orange-600', text: 'text-orange-900' }
+      : spam?.likeliness === 'high'
+        ? { section: 'border-red-200 bg-red-50/80', icon: 'text-red-600', text: 'text-red-900' }
+        : { section: 'border-violet-200 bg-violet-50/70', icon: 'text-violet-600', text: 'text-slate-700' }
   return (
-    <section aria-label="Email summary" className="my-7 rounded-2xl border border-violet-200 bg-violet-50/70 p-5">
+    <section aria-label="Email summary" className={`my-7 rounded-2xl border p-5 ${colorClasses.section}`}>
       {summary ? (
-        <p className="w-full text-sm leading-6 text-slate-700">
+        <p className={`w-full text-sm leading-6 ${colorClasses.text}`}>
           <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
-            <Sparkles className="h-4 w-4 text-violet-600" />
+            <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
           </span>
           <span className="whitespace-pre-wrap">{summary}</span>
+          {spam && <span className={`ml-2 inline-flex rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold capitalize ${colorClasses.icon}`}>{spam.likeliness} spam likelihood</span>}
         </p>
       ) : (
         <p aria-live="polite" className="text-sm leading-6 text-slate-600">
           <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
-            <Sparkles className="h-4 w-4 text-violet-600" />
+            <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
           </span>
           {isLoading ? 'Generating a summary…' : 'No summary is available for this email.'}
         </p>

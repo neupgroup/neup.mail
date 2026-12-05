@@ -60,6 +60,13 @@ export default function MessageScreen() {
   if (!message) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas, alignItems: "center", justifyContent: "center" }}><Text>Message not found.</Text><Pressable onPress={() => router.back()}><Text style={{ color: colors.accent, marginTop: 12 }}>Go back</Text></Pressable></SafeAreaView>;
   const mailedBy = getMailedBy(message);
   const via = getHeaderValue(message, "X-Mailer") ?? getHeaderValue(message, "User-Agent");
+  const summaryTone = message.spam?.likeliness === "low"
+    ? { backgroundColor: "#fffbeb", borderColor: "#fcd34d", foregroundColor: "#a16207" }
+    : message.spam?.likeliness === "mid"
+      ? { backgroundColor: "#fff7ed", borderColor: "#fdba74", foregroundColor: "#c2410c" }
+      : message.spam?.likeliness === "high"
+        ? { backgroundColor: "#fef2f2", borderColor: "#fca5a5", foregroundColor: "#b91c1c" }
+        : { backgroundColor: colors.canvas, borderColor: colors.line, foregroundColor: colors.accent };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }} edges={["top"]}>
@@ -75,13 +82,14 @@ export default function MessageScreen() {
           {via ? <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>Via {via}</Text> : null}
         </View> : null}
         {message.summary || summaryLoading || summaryError ? (
-          <View accessibilityLabel="Email summary" style={{ marginBottom: 20, padding: 15, borderRadius: 14, backgroundColor: colors.canvas, borderWidth: 1, borderColor: colors.line }}>
+          <View accessibilityLabel="Email summary" style={{ marginBottom: 20, padding: 15, borderRadius: 14, backgroundColor: summaryTone.backgroundColor, borderWidth: 1, borderColor: summaryTone.borderColor }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 7, marginBottom: 7 }}>
-              <Ionicons name="sparkles-outline" size={16} color={colors.accent} />
+              <Ionicons name={message.spam ? "warning-outline" : "sparkles-outline"} size={16} color={summaryTone.foregroundColor} />
               <Text style={{ color: colors.ink, fontSize: 13, fontWeight: "800" }}>Summary</Text>
               {summaryLoading ? <ActivityIndicator size="small" color={colors.accent} /> : null}
             </View>
-            {message.summary ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{message.summary}</Text> : summaryLoading ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>Generating a summary…</Text> : summaryError ? <View><Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{summaryError}</Text>{summaryError.toLowerCase().includes("sign in") ? <Pressable onPress={() => router.push("/auth")} style={{ marginTop: 10 }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Sign in</Text></Pressable> : null}</View> : null}
+            {message.spam ? <Text style={{ color: summaryTone.foregroundColor, fontSize: 11, fontWeight: "700", marginBottom: 5, textTransform: "capitalize" }}>{message.spam.likeliness} spam likelihood</Text> : null}
+            {message.summary ? <Text style={{ color: colors.ink, fontSize: 13, lineHeight: 20 }}>{message.summary}</Text> : summaryLoading ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>Generating a summary…</Text> : summaryError ? <View><Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{summaryError}</Text>{summaryError.toLowerCase().includes("sign in") ? <Pressable onPress={() => router.push("/auth")} style={{ marginTop: 10 }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Sign in</Text></Pressable> : null}</View> : null}
           </View>
         ) : null}
         {message.htmlBody ? (

@@ -63,11 +63,11 @@ export function Mail({
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
   const inboxMails = React.useMemo(
-    () => mails.filter((item) => item.direction !== "outgoing" && (item.spamScore == null || item.spamScore <= 60) && (item.truthfulScore == null || item.truthfulScore >= 60)),
+    () => mails.filter((item) => item.direction !== "outgoing" && item.spam == null),
     [mails],
   )
   const scamMails = React.useMemo(
-    () => mails.filter((item) => item.direction !== "outgoing" && (item.spamScore != null && item.spamScore > 60 || item.truthfulScore != null && item.truthfulScore < 60)),
+    () => mails.filter((item) => item.direction !== "outgoing" && item.spam != null),
     [mails],
   )
   const sentMails = React.useMemo(() => mails.filter((item) => item.direction === "outgoing"), [mails])

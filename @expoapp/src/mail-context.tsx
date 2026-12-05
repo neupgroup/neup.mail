@@ -18,8 +18,7 @@ type ApiMail = {
   subject: string;
   text: string;
   summary?: string | null;
-  truthfulScore?: number | null;
-  spamScore?: number | null;
+  spam?: MailMessage["spam"];
   body?: string;
   date: string;
   read: boolean;
@@ -37,8 +36,7 @@ function mapApiMail(mail: ApiMail, index: number): MailMessage {
     preview: mail.text.replace(/\s+/g, " ").trim().slice(0, 140),
     body: mail.text,
     summary: mail.summary,
-    truthfulScore: mail.truthfulScore,
-    spamScore: mail.spamScore,
+    spam: mail.spam,
     htmlBody: mail.body,
     date: mail.date,
     read: mail.read,
@@ -142,14 +140,13 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
     const headers = { "Content-Type": "application/json", "x-auth-account": token };
     const savedResponse = await fetch(summaryUrl, { headers });
     const savedPayload = await savedResponse.json() as {
-      result?: { summary: string | null; truthfulScore: number | null; spamScore: number | null; spamExplanationGenerated: boolean };
+      result?: { summary: string | null; spam: MailMessage["spam"]; reviewComplete: boolean };
       error?: { description?: string };
     };
     if (!savedResponse.ok || !savedPayload.result) throw new Error(savedPayload.error?.description ?? "Email review could not be loaded.");
 
     let review = savedPayload.result;
-    const isSpam = (review.spamScore !== null && review.spamScore < 60) || (review.truthfulScore !== null && review.truthfulScore < 60);
-    const needsReview = !review.summary || review.truthfulScore === null || review.spamScore === null || (isSpam && !review.spamExplanationGenerated);
+    const needsReview = !review.summary || !review.reviewComplete;
     if (needsReview) {
       const response = await fetch(summaryUrl, {
         method: "POST",
@@ -162,7 +159,7 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
         }),
       });
       const payload = await response.json() as {
-        result?: { summary: string; truthfulScore: number; spamScore: number; spamExplanationGenerated: boolean };
+        result?: { summary: string; spam: MailMessage["spam"]; reviewComplete: boolean };
         error?: { description?: string };
       };
       if (!response.ok || !payload.result) throw new Error(payload.error?.description ?? "Email review could not be generated.");
@@ -174,8 +171,7 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
     const updatedMessages = currentMessages.map((item) => item.id === id ? {
       ...item,
       summary: review.summary,
-      truthfulScore: review.truthfulScore,
-      spamScore: review.spamScore,
+      spam: review.spam,
     } : item);
     await persistMessages(updatedMessages);
     return review.summary;

@@ -8,8 +8,7 @@ export type MailMessage = {
   preview: string;
   body: string;
   summary?: string | null;
-  truthfulScore?: number | null;
-  spamScore?: number | null;
+  spam?: { likeliness: "low" | "mid" | "high" } | null;
   htmlBody?: string;
   date: string;
   read: boolean;

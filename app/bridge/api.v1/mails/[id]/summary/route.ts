@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { reviewEmail } from "@/app/actions";
 import { getMailById } from "@/services/mail";
+import { getSpamLikeliness } from "@/lib/spam-likeliness";
+import { prisma } from "@neup/core/database/prisma";
 import { z } from "zod";
 
 const reviewRequestSchema = z.object({
@@ -19,15 +21,19 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     if (!mail) {
       return Response.json({ status: "failure", error: { code: "mailnotfound", description: "Email was not found." } }, { status: 404 });
     }
-    const meta = mail.meta && typeof mail.meta === "object" ? mail.meta as Record<string, unknown> : {};
+    const reviewData = await prisma.emailMessage.findFirst({
+      where: { OR: [{ id }, { mailerIdentifier: id }] },
+      select: { truthfulScore: true, spamScore: true, meta: true },
+    });
+    const meta = reviewData?.meta && typeof reviewData.meta === "object" ? reviewData.meta as Record<string, unknown> : {};
     const moreDetails = meta.moreDetails && typeof meta.moreDetails === "object" ? meta.moreDetails as Record<string, unknown> : {};
+    const spamLikeliness = getSpamLikeliness(reviewData?.spamScore);
     return Response.json({
       status: "success",
       result: {
         summary: mail.summary ?? null,
-        truthfulScore: mail.truthfulScore ?? null,
-        spamScore: mail.spamScore ?? null,
-        spamExplanationGenerated: moreDetails.spamExplanationGenerated === true,
+        spam: spamLikeliness ? { likeliness: spamLikeliness } : null,
+        reviewComplete: reviewData?.truthfulScore != null && reviewData.spamScore != null && (!spamLikeliness || moreDetails.spamExplanationGenerated === true),
       },
     });
   } catch (error) {
@@ -66,8 +72,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   }
   return Response.json({ status: "success", result: {
     summary: result.summary,
-    truthfulScore: result.truthfulScore,
-    spamScore: result.spamScore,
-    spamExplanationGenerated: result.spamExplanationGenerated,
+    spam: result.spam,
+    reviewComplete: true,
   } });
 }

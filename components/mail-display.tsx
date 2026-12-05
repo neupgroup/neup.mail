@@ -20,6 +20,7 @@ import {
 } from "lucide-react"
 import { format, formatDistanceToNow } from "date-fns"
 import React from "react"
+import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -179,10 +180,16 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                 {mail.name && mail.name.toLowerCase() !== mail.email.toLowerCase() && (
                   <div className="max-w-64 truncate font-semibold text-slate-950" title={mail.name}>{mail.name}</div>
                 )}
-                <div className="truncate text-sm text-slate-500">{mail.email}</div>
+                <Link href={`/contacts/${encodeURIComponent(mail.email)}`} className="truncate text-sm text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-primary hover:decoration-primary">{mail.email}</Link>
               </div>
-              <div className="mt-1 text-sm text-slate-500">
-                to me
+              <div className="group relative mt-1 w-fit text-sm text-slate-500">
+                <span className="cursor-default">to me</span>
+                {mail.recipients.length > 0 && (
+                  <>
+                    <span aria-hidden="true" className="whitespace-pre"> </span>
+                    <span aria-hidden="true" className="inline-block max-w-0 overflow-hidden whitespace-nowrap align-bottom opacity-0 transition-[max-width,opacity] duration-700 ease-out delay-[10000ms] group-hover:max-w-[32rem] group-hover:opacity-100 group-hover:delay-0">({mail.recipients.join(", ")})</span>
+                  </>
+                )}
               </div>
             </div>
           </div>

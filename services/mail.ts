@@ -409,6 +409,42 @@ export async function getInboxMails(): Promise<Mail[]> {
     .sort((first, second) => Date.parse(second.date) - Date.parse(first.date));
 }
 
+// getSenderProfile summarizes messages received from one email address.
+export async function getSenderProfile(address: string) {
+  const normalizedAddress = address.trim().toLowerCase();
+  const messages = (await getInboxMails())
+    .filter((mail) => mail.email.toLowerCase() === normalizedAddress)
+    .sort((first, second) => Date.parse(second.date) - Date.parse(first.date));
+
+  const topicCounts = new Map<string, number>();
+  for (const message of messages) {
+    for (const topic of extractSubjectTopics(message.subject)) {
+      topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
+    }
+  }
+
+  const firstMessage = messages[0];
+  return {
+    address: normalizedAddress,
+    name: firstMessage?.name ?? normalizedAddress,
+    senderImage: firstMessage?.senderImage ?? null,
+    receivedCount: messages.length,
+    latestDate: firstMessage?.date ?? null,
+    topics: [...topicCounts.entries()]
+      .sort((first, second) => second[1] - first[1])
+      .slice(0, 5)
+      .map(([topic, count]) => ({ topic, count })),
+    recentMessages: messages.slice(0, 10).map(({ id, subject, date }) => ({ id, subject, date })),
+  };
+}
+
+// extractSubjectTopics returns useful repeated words from a message subject.
+function extractSubjectTopics(subject: string) {
+  const ignoredWords = new Set(["about", "after", "again", "from", "have", "hello", "regarding", "reply", "re", "the", "this", "with", "your"]);
+  return [...new Set(subject.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])]
+    .filter((word) => !ignoredWords.has(word));
+}
+
 // getMailById returns one stored message with its MIME-rendered body and raw source.
 export async function getMailById(id: string): Promise<MailDetail | null> {
   const [legacyMail, savedEmail, identities] = await Promise.all([

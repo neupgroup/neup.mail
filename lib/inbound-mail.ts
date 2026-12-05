@@ -17,6 +17,17 @@ export async function renderInboundMailBody(input: string): Promise<RenderedMail
     return { html: input, text: stripHtml(input) };
   }
 
+  if (containsHtmlMarkup(input)) {
+    if (/=[\da-f]{2}/i.test(input)) {
+      const parsed = await simpleParser(wrapQuotedPrintableHtml(input));
+      const html = typeof parsed.html === "string" ? parsed.html : input;
+      const text = decodeWebEncodedText(parsed.text || stripHtml(html));
+      return { html, text };
+    }
+
+    return { html: input, text: stripHtml(input) };
+  }
+
   const fragment = parseMimeFragment(input);
   if (fragment) {
     const parsed = await simpleParser(fragment);
@@ -36,6 +47,11 @@ export async function renderInboundMailBody(input: string): Promise<RenderedMail
     ? decodeHtmlEntities(parsed.html)
     : textToHtml(formatForwardedBlocks(text));
   return { html, text };
+}
+
+// containsHtmlMarkup identifies HTML elements even when the message has no document wrapper.
+function containsHtmlMarkup(input: string): boolean {
+  return /<!doctype\s+html\b|<!--|<\/?(?:a|abbr|article|b|blockquote|br|caption|code|div|em|h[1-6]|hr|i|img|li|ol|p|pre|section|small|span|strong|sub|sup|table|tbody|td|th|thead|tr|u|ul)(?:\s[^<>]*?)?\s*\/?>/i.test(input);
 }
 
 // normalizeEscapedHtmlSource removes mail-client escaping and wrapped-line markers.

@@ -42,7 +42,7 @@ import {
 import { Button } from "@neup/components/ui/button"
 import { Textarea } from "@neup/components/ui/textarea"
 import { useToast } from "@neup/core/hooks/useToast"
-import { evaluateEmailSpamLikelihood, evaluateEmailTruthfulness, explainEmailSpam, sendEmail, summarizeEmail } from "@/app/actions"
+import { sendEmail } from "@/app/actions"
 import {
   Form,
   FormControl,
@@ -58,6 +58,7 @@ interface MailDisplayProps {
 const formSchema = z.object({
   body: z.string().min(1, { message: "Email body cannot be empty." }),
 })
+const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 
 export function MailDisplay({ mail }: MailDisplayProps) {
   const { toast } = useToast()
@@ -91,40 +92,25 @@ export function MailDisplay({ mail }: MailDisplayProps) {
     }
     async function reviewEmail() {
       try {
-        let currentSummary = selectedMail.summary ?? null
-        if (!currentSummary) {
-          const summaryResult = await summarizeEmail(reviewInput)
-          if (!summaryResult.success) throw new Error(summaryResult.error)
-          currentSummary = summaryResult.summary
-          if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: currentSummary, truthfulScore: selectedMail.truthfulScore ?? null, spamScore: selectedMail.spamScore ?? null })
+        const getPath = `${basePath}/bridge/api.v1/mails/${encodeURIComponent(selectedMail.id)}/summary`
+        const savedResponse = await fetch(getPath)
+        const savedPayload = await savedResponse.json() as { result?: { summary: string | null; truthfulScore: number | null; spamScore: number | null; spamExplanationGenerated: boolean }; error?: { description?: string } }
+        if (!savedResponse.ok || !savedPayload.result) throw new Error(savedPayload.error?.description ?? 'Email review could not be loaded.')
+        let review = savedPayload.result
+        const isSpam = (review.spamScore !== null && review.spamScore < 60) || (review.truthfulScore !== null && review.truthfulScore < 60)
+        const needsReview = !review.summary || review.truthfulScore === null || review.spamScore === null || (isSpam && !review.spamExplanationGenerated)
+        if (needsReview) {
+          if (isCurrentMail) setIsSummarizing(true)
+          const response = await fetch(getPath, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reviewInput),
+          })
+          const payload = await response.json() as { result?: typeof review; error?: { description?: string } }
+          if (!response.ok || !payload.result) throw new Error(payload.error?.description ?? 'Email review could not be generated.')
+          review = payload.result
         }
-
-        let truthfulScore = selectedMail.truthfulScore ?? null
-        let spamScore = selectedMail.spamScore ?? null
-        const scoreUpdates: Promise<void>[] = []
-        if (selectedMail.truthfulScore == null) {
-          scoreUpdates.push(evaluateEmailTruthfulness(reviewInput).then((evaluation) => {
-            if (!evaluation.success) throw new Error(evaluation.error)
-            truthfulScore = evaluation.truthfulScore
-            if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: currentSummary!, truthfulScore: evaluation.truthfulScore } : current)
-          }))
-        }
-        if (selectedMail.spamScore == null) {
-          scoreUpdates.push(evaluateEmailSpamLikelihood(reviewInput).then((evaluation) => {
-            if (!evaluation.success) throw new Error(evaluation.error)
-            spamScore = evaluation.spamScore
-            if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: currentSummary!, spamScore: evaluation.spamScore } : current)
-          }))
-        }
-        await Promise.all(scoreUpdates)
-
-        const isScam = (spamScore !== null && spamScore > 60) || (truthfulScore !== null && truthfulScore < 60)
-        if (isScam) {
-          const explanationResult = await explainEmailSpam(reviewInput)
-          if (!explanationResult.success) throw new Error(explanationResult.error)
-          currentSummary = explanationResult.summary
-          if (isCurrentMail) setSummary((current) => current?.mailId === selectedMail.id ? { ...current, text: explanationResult.summary } : current)
-        }
+        if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: review.summary ?? 'No summary is available for this email.', truthfulScore: review.truthfulScore, spamScore: review.spamScore })
       } catch (error) {
         if (isCurrentMail) setSummaryError(error instanceof Error ? error.message : "The email review could not be completed.")
       } finally {
@@ -373,19 +359,20 @@ function EmailSummaryCard({
     <section aria-label="Email summary" className="my-7 rounded-2xl border border-violet-200 bg-violet-50/70 p-5">
       {summary ? (
         <p className="w-full text-sm leading-6 text-slate-700">
-          <span className="float-left mr-2 mt-1 h-4 w-4" aria-hidden="true">
+          <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
             <Sparkles className="h-4 w-4 text-violet-600" />
           </span>
           <span className="whitespace-pre-wrap">{summary}</span>
         </p>
       ) : (
         <p aria-live="polite" className="text-sm leading-6 text-slate-600">
-          <span className="float-left mr-2 mt-1 h-4 w-4" aria-hidden="true">
+          <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
             <Sparkles className="h-4 w-4 text-violet-600" />
           </span>
           {isLoading ? 'Generating a summary…' : 'No summary is available for this email.'}
         </p>
       )}
+      {isLoading && summary && <p aria-live="polite" className="mt-3 flex items-center gap-2 text-xs text-violet-700"><Sparkles className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />Checking spam and truthfulness…</p>}
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </section>
   )

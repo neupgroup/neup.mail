@@ -1,6 +1,6 @@
-import { useEffect } from "react";
-import { Alert, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import RenderHtml from "@native-html/render";
@@ -24,9 +24,23 @@ function getMailedBy(message: MailMessage) {
 export default function MessageScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { width } = useWindowDimensions();
-  const { messages, markRead, toggleStar, archive, deleteMessage } = useMail();
+  const { messages, markRead, toggleStar, archive, deleteMessage, summarize } = useMail();
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryError, setSummaryError] = useState<string | null>(null);
   const message = messages.find((item) => item.id === id);
   useEffect(() => { if (message && !message.read) markRead(message.id); }, [markRead, message]);
+  useFocusEffect(useCallback(() => {
+    if (!message || message.summary) return;
+    let active = true;
+    setSummaryLoading(true);
+    setSummaryError(null);
+    void summarize(message.id).catch((error) => {
+      if (active) setSummaryError(error instanceof Error ? error.message : "Email summary could not be generated.");
+    }).finally(() => {
+      if (active) setSummaryLoading(false);
+    });
+    return () => { active = false; };
+  }, [message?.id, message?.summary]));
   // confirmDeleteMessage removes the selected message from the database after user confirmation.
   const confirmDeleteMessage = () => {
     if (!message) return;
@@ -60,6 +74,16 @@ export default function MessageScreen() {
           {mailedBy ? <Text style={{ color: colors.muted, fontSize: 11 }}>Mailed by {mailedBy}</Text> : null}
           {via ? <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>Via {via}</Text> : null}
         </View> : null}
+        {message.summary || summaryLoading || summaryError ? (
+          <View accessibilityLabel="Email summary" style={{ marginBottom: 20, padding: 15, borderRadius: 14, backgroundColor: colors.canvas, borderWidth: 1, borderColor: colors.line }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 7, marginBottom: 7 }}>
+              <Ionicons name="sparkles-outline" size={16} color={colors.accent} />
+              <Text style={{ color: colors.ink, fontSize: 13, fontWeight: "800" }}>Summary</Text>
+              {summaryLoading ? <ActivityIndicator size="small" color={colors.accent} /> : null}
+            </View>
+            {message.summary ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{message.summary}</Text> : summaryLoading ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>Generating a summary…</Text> : summaryError ? <View><Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{summaryError}</Text>{summaryError.toLowerCase().includes("sign in") ? <Pressable onPress={() => router.push("/auth")} style={{ marginTop: 10 }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Sign in</Text></Pressable> : null}</View> : null}
+          </View>
+        ) : null}
         {message.htmlBody ? (
           <View style={{ borderWidth: 1, borderColor: "rgba(66, 75, 92, 0.12)", borderRadius: 12, padding: 12 }}>
             <RenderHtml

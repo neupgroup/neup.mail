@@ -1,4 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as SecureStore from "expo-secure-store";
+import { Platform } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { MailMessage, SendMessageInput } from "./mail-types";
 
@@ -6,7 +8,7 @@ const storageKey = "neup-mail.messages.v1";
 const apiBaseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL?.trim() || "https://neupgroup.com/mail").replace(/\/$/, "");
 const avatarColors = ["#e8d9fa", "#d6e9df", "#f4dfd5", "#f8e8bf", "#d8e4fb"];
 const fetchErrorMessage = "Unable to fetch emails, We're working on solving this. Please try again later.";
-type MailContextValue = { messages: MailMessage[]; loading: boolean; error: string | null; refresh: () => Promise<void>; markRead: (id: string) => void; toggleStar: (id: string) => void; archive: (id: string) => void; deleteMessage: (id: string) => Promise<void>; send: (input: SendMessageInput) => Promise<void> };
+type MailContextValue = { messages: MailMessage[]; loading: boolean; error: string | null; refresh: () => Promise<void>; summarize: (id: string) => Promise<string>; markRead: (id: string) => void; toggleStar: (id: string) => void; archive: (id: string) => void; deleteMessage: (id: string) => Promise<void>; send: (input: SendMessageInput) => Promise<void> };
 const MailContext = createContext<MailContextValue | null>(null);
 
 type ApiMail = {
@@ -15,6 +17,9 @@ type ApiMail = {
   email: string;
   subject: string;
   text: string;
+  summary?: string | null;
+  truthfulScore?: number | null;
+  spamScore?: number | null;
   body?: string;
   date: string;
   read: boolean;
@@ -31,6 +36,9 @@ function mapApiMail(mail: ApiMail, index: number): MailMessage {
     subject: mail.subject,
     preview: mail.text.replace(/\s+/g, " ").trim().slice(0, 140),
     body: mail.text,
+    summary: mail.summary,
+    truthfulScore: mail.truthfulScore,
+    spamScore: mail.spamScore,
     htmlBody: mail.body,
     date: mail.date,
     read: mail.read,
@@ -122,7 +130,58 @@ export function MailProvider({ children }: { children: React.ReactNode }) {
     await refresh();
   }, [refresh]);
 
-  const value = useMemo(() => ({ messages, loading, error, refresh, markRead, toggleStar, archive, deleteMessage, send }), [messages, loading, error, refresh, markRead, toggleStar, archive, deleteMessage, send]);
+  // summarize requests a stored or newly generated summary using the authenticated account token.
+  const summarize = useCallback(async (id: string) => {
+    const message = messages.find((item) => item.id === id);
+    if (!message) throw new Error("Email could not be found.");
+    const token = Platform.OS === "web"
+      ? (typeof window === "undefined" ? null : window.sessionStorage.getItem("auth_account"))
+      : await SecureStore.getItemAsync("auth_account");
+    if (!token) throw new Error("Sign in to view this email summary.");
+    const summaryUrl = `${apiBaseUrl}/bridge/api.v1/mails/${encodeURIComponent(id)}/summary`;
+    const headers = { "Content-Type": "application/json", "x-auth-account": token };
+    const savedResponse = await fetch(summaryUrl, { headers });
+    const savedPayload = await savedResponse.json() as {
+      result?: { summary: string | null; truthfulScore: number | null; spamScore: number | null; spamExplanationGenerated: boolean };
+      error?: { description?: string };
+    };
+    if (!savedResponse.ok || !savedPayload.result) throw new Error(savedPayload.error?.description ?? "Email review could not be loaded.");
+
+    let review = savedPayload.result;
+    const isSpam = (review.spamScore !== null && review.spamScore < 60) || (review.truthfulScore !== null && review.truthfulScore < 60);
+    const needsReview = !review.summary || review.truthfulScore === null || review.spamScore === null || (isSpam && !review.spamExplanationGenerated);
+    if (needsReview) {
+      const response = await fetch(summaryUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+        subject: message.subject,
+        body: message.htmlBody || message.body,
+        senderAddress: message.email,
+        sentAt: message.date,
+        }),
+      });
+      const payload = await response.json() as {
+        result?: { summary: string; truthfulScore: number; spamScore: number; spamExplanationGenerated: boolean };
+        error?: { description?: string };
+      };
+      if (!response.ok || !payload.result) throw new Error(payload.error?.description ?? "Email review could not be generated.");
+      review = payload.result;
+    }
+    if (!review.summary) throw new Error("Email summary could not be generated.");
+    const latestMessages = await AsyncStorage.getItem(storageKey);
+    const currentMessages = latestMessages ? JSON.parse(latestMessages) as MailMessage[] : messages;
+    const updatedMessages = currentMessages.map((item) => item.id === id ? {
+      ...item,
+      summary: review.summary,
+      truthfulScore: review.truthfulScore,
+      spamScore: review.spamScore,
+    } : item);
+    await persistMessages(updatedMessages);
+    return review.summary;
+  }, [messages, persistMessages]);
+
+  const value = useMemo(() => ({ messages, loading, error, refresh, summarize, markRead, toggleStar, archive, deleteMessage, send }), [messages, loading, error, refresh, summarize, markRead, toggleStar, archive, deleteMessage, send]);
   return <MailContext.Provider value={value}>{children}</MailContext.Provider>;
 }
 

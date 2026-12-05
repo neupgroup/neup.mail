@@ -137,6 +137,17 @@ function getEmailReviewContent(input: EmailReviewInput, email: Awaited<ReturnTyp
 export async function summarizeEmail(input: EmailReviewInput) {
   const authToken = await authorizeEmailReview();
   if (!authToken) return { success: false as const, error: 'You must be signed in to summarize this email.' };
+  return summarizeEmailForToken(input, authToken);
+}
+
+// summarizeEmailForToken shares summary generation with authenticated API clients.
+export async function summarizeEmailForToken(input: EmailReviewInput, authToken: string) {
+  try {
+    const auth = await logica.account.auth.verify(authToken);
+    if (!auth.valid || !auth.payload.aid) return { success: false as const, error: 'You must be signed in to summarize this email.' };
+  } catch {
+    return { success: false as const, error: 'You must be signed in to summarize this email.' };
+  }
   const parsed = emailReviewInputSchema.safeParse(input);
   if (!parsed.success) return { success: false as const, error: 'Email content could not be read.' };
 
@@ -180,9 +191,17 @@ export async function summarizeEmail(input: EmailReviewInput) {
 }
 
 // explainEmailSpam replaces the summary with a spam explanation and records completion in moreDetails.
-export async function explainEmailSpam(input: EmailReviewInput) {
-  const authToken = await authorizeEmailReview();
+export async function explainEmailSpam(input: EmailReviewInput, providedAuthToken?: string) {
+  const authToken = providedAuthToken ?? await authorizeEmailReview();
   if (!authToken) return { success: false as const, error: 'You must be signed in to explain this email.' };
+  if (providedAuthToken) {
+    try {
+      const auth = await logica.account.auth.verify(authToken);
+      if (!auth.valid || !auth.payload.aid) return { success: false as const, error: 'You must be signed in to explain this email.' };
+    } catch {
+      return { success: false as const, error: 'You must be signed in to explain this email.' };
+    }
+  }
   const parsed = emailReviewInputSchema.safeParse(input);
   if (!parsed.success) return { success: false as const, error: 'Email content could not be read.' };
 
@@ -226,9 +245,17 @@ export async function explainEmailSpam(input: EmailReviewInput) {
 }
 
 // loadEmailReviewContext gathers saved sender, recipient, identity, and score history for AI review.
-async function loadEmailReviewContext(input: EmailReviewInput) {
-  const authToken = await authorizeEmailReview();
+async function loadEmailReviewContext(input: EmailReviewInput, providedAuthToken?: string) {
+  const authToken = providedAuthToken ?? await authorizeEmailReview();
   if (!authToken) return { success: false as const, error: 'You must be signed in to evaluate this email.' };
+  if (providedAuthToken) {
+    try {
+      const auth = await logica.account.auth.verify(authToken);
+      if (!auth.valid || !auth.payload.aid) return { success: false as const, error: 'You must be signed in to evaluate this email.' };
+    } catch {
+      return { success: false as const, error: 'You must be signed in to evaluate this email.' };
+    }
+  }
   const parsed = emailReviewInputSchema.safeParse(input);
   if (!parsed.success) return { success: false as const, error: 'Email content could not be read.' };
 
@@ -278,8 +305,8 @@ async function loadEmailReviewContext(input: EmailReviewInput) {
 }
 
 // evaluateEmailTruthfulness asks Logica only for a truthfulness score and saves that score.
-export async function evaluateEmailTruthfulness(input: EmailReviewInput) {
-  const context = await loadEmailReviewContext(input);
+export async function evaluateEmailTruthfulness(input: EmailReviewInput, authToken?: string) {
+  const context = await loadEmailReviewContext(input, authToken);
   if (!context.success) return context;
   if (context.email?.truthfulScore !== null && context.email?.truthfulScore !== undefined) {
     return { success: true as const, truthfulScore: context.email.truthfulScore };
@@ -324,8 +351,8 @@ export async function evaluateEmailTruthfulness(input: EmailReviewInput) {
 }
 
 // evaluateEmailSpamLikelihood asks Logica only for spam likelihood and saves that score.
-export async function evaluateEmailSpamLikelihood(input: EmailReviewInput) {
-  const context = await loadEmailReviewContext(input);
+export async function evaluateEmailSpamLikelihood(input: EmailReviewInput, authToken?: string) {
+  const context = await loadEmailReviewContext(input, authToken);
   if (!context.success) return context;
   if (context.email?.spamScore !== null && context.email?.spamScore !== undefined) {
     return { success: true as const, spamScore: context.email.spamScore };
@@ -364,6 +391,35 @@ export async function evaluateEmailSpamLikelihood(input: EmailReviewInput) {
     console.error('Email spam evaluation failed:', error);
     return { success: false as const, error: 'The email spam evaluation could not be generated.' };
   }
+}
+
+// reviewEmail runs the existing summary, score, and conditional spam explanation services for one request.
+export async function reviewEmail(input: EmailReviewInput, authToken: string) {
+  const summaryResult = await summarizeEmailForToken(input, authToken);
+  if (!summaryResult.success) return summaryResult;
+
+  const [truthfulnessResult, spamResult] = await Promise.all([
+    evaluateEmailTruthfulness(input, authToken),
+    evaluateEmailSpamLikelihood(input, authToken),
+  ]);
+  if (!truthfulnessResult.success) return truthfulnessResult;
+  if (!spamResult.success) return spamResult;
+
+  let summary = summaryResult.summary;
+  const isSpam = spamResult.spamScore < 60 || truthfulnessResult.truthfulScore < 60;
+  if (isSpam) {
+    const explanationResult = await explainEmailSpam(input, authToken);
+    if (!explanationResult.success) return explanationResult;
+    summary = explanationResult.summary;
+  }
+
+  return {
+    success: true as const,
+    summary,
+    truthfulScore: truthfulnessResult.truthfulScore,
+    spamScore: spamResult.spamScore,
+    spamExplanationGenerated: isSpam,
+  };
 }
 
 // readMetadataField safely reads one property from email JSON metadata.

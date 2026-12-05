@@ -7,6 +7,9 @@ export type MailMessage = {
   subject: string;
   preview: string;
   body: string;
+  summary?: string | null;
+  truthfulScore?: number | null;
+  spamScore?: number | null;
   htmlBody?: string;
   date: string;
   read: boolean;

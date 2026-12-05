@@ -1,7 +1,7 @@
 type IdentityPattern = { email: string; name: string; image: string | null };
 
 // findIdentityForEmail prefers an exact address before testing regex patterns.
-export function findIdentityForEmail(email: string, identities: IdentityPattern[]) {
+export function findIdentityForEmail<T extends IdentityPattern>(email: string, identities: T[]): T | null {
   const normalizedEmail = email.trim().toLowerCase();
   const exactMatch = identities.find((identity) => !isRegexPattern(identity.email) && identity.email.toLowerCase() === normalizedEmail);
   if (exactMatch) return exactMatch;

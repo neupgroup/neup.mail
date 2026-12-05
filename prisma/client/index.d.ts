@@ -75,11 +75,23 @@ export namespace $Enums {
 
 export type EmailMessageStatus = (typeof EmailMessageStatus)[keyof typeof EmailMessageStatus]
 
+
+export const EmailMessageDirection: {
+  incoming: 'incoming',
+  outgoing: 'outgoing'
+};
+
+export type EmailMessageDirection = (typeof EmailMessageDirection)[keyof typeof EmailMessageDirection]
+
 }
 
 export type EmailMessageStatus = $Enums.EmailMessageStatus
 
 export const EmailMessageStatus: typeof $Enums.EmailMessageStatus
+
+export type EmailMessageDirection = $Enums.EmailMessageDirection
+
+export const EmailMessageDirection: typeof $Enums.EmailMessageDirection
 
 /**
  * ##  Prisma Client ʲˢ
@@ -8458,10 +8470,12 @@ export namespace Prisma {
 
   export type EmailMessageAvgAggregateOutputType = {
     truthfulScore: number | null
+    spamScore: number | null
   }
 
   export type EmailMessageSumAggregateOutputType = {
     truthfulScore: number | null
+    spamScore: number | null
   }
 
   export type EmailMessageMinAggregateOutputType = {
@@ -8471,6 +8485,8 @@ export namespace Prisma {
     body: string | null
     summary: string | null
     truthfulScore: number | null
+    spamScore: number | null
+    direction: $Enums.EmailMessageDirection | null
     status: $Enums.EmailMessageStatus | null
     mailerIdentifier: string | null
     receivedAt: Date | null
@@ -8483,6 +8499,8 @@ export namespace Prisma {
     body: string | null
     summary: string | null
     truthfulScore: number | null
+    spamScore: number | null
+    direction: $Enums.EmailMessageDirection | null
     status: $Enums.EmailMessageStatus | null
     mailerIdentifier: string | null
     receivedAt: Date | null
@@ -8499,6 +8517,8 @@ export namespace Prisma {
     meta: number
     summary: number
     truthfulScore: number
+    spamScore: number
+    direction: number
     status: number
     mailerIdentifier: number
     receivedAt: number
@@ -8508,10 +8528,12 @@ export namespace Prisma {
 
   export type EmailMessageAvgAggregateInputType = {
     truthfulScore?: true
+    spamScore?: true
   }
 
   export type EmailMessageSumAggregateInputType = {
     truthfulScore?: true
+    spamScore?: true
   }
 
   export type EmailMessageMinAggregateInputType = {
@@ -8521,6 +8543,8 @@ export namespace Prisma {
     body?: true
     summary?: true
     truthfulScore?: true
+    spamScore?: true
+    direction?: true
     status?: true
     mailerIdentifier?: true
     receivedAt?: true
@@ -8533,6 +8557,8 @@ export namespace Prisma {
     body?: true
     summary?: true
     truthfulScore?: true
+    spamScore?: true
+    direction?: true
     status?: true
     mailerIdentifier?: true
     receivedAt?: true
@@ -8549,6 +8575,8 @@ export namespace Prisma {
     meta?: true
     summary?: true
     truthfulScore?: true
+    spamScore?: true
+    direction?: true
     status?: true
     mailerIdentifier?: true
     receivedAt?: true
@@ -8652,6 +8680,8 @@ export namespace Prisma {
     meta: JsonValue
     summary: string | null
     truthfulScore: number | null
+    spamScore: number | null
+    direction: $Enums.EmailMessageDirection
     status: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt: Date
@@ -8687,6 +8717,8 @@ export namespace Prisma {
     meta?: boolean
     summary?: boolean
     truthfulScore?: boolean
+    spamScore?: boolean
+    direction?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8704,6 +8736,8 @@ export namespace Prisma {
     meta?: boolean
     summary?: boolean
     truthfulScore?: boolean
+    spamScore?: boolean
+    direction?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8721,6 +8755,8 @@ export namespace Prisma {
     meta?: boolean
     summary?: boolean
     truthfulScore?: boolean
+    spamScore?: boolean
+    direction?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
@@ -8738,12 +8774,14 @@ export namespace Prisma {
     meta?: boolean
     summary?: boolean
     truthfulScore?: boolean
+    spamScore?: boolean
+    direction?: boolean
     status?: boolean
     mailerIdentifier?: boolean
     receivedAt?: boolean
   }
 
-  export type EmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailId" | "subject" | "body" | "attachments" | "senderMeta" | "recipientMeta" | "meta" | "summary" | "truthfulScore" | "status" | "mailerIdentifier" | "receivedAt", ExtArgs["result"]["emailMessage"]>
+  export type EmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailId" | "subject" | "body" | "attachments" | "senderMeta" | "recipientMeta" | "meta" | "summary" | "truthfulScore" | "spamScore" | "direction" | "status" | "mailerIdentifier" | "receivedAt", ExtArgs["result"]["emailMessage"]>
   export type EmailMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     emailAddress?: boolean | EmailMessage$emailAddressArgs<ExtArgs>
   }
@@ -8770,6 +8808,8 @@ export namespace Prisma {
       meta: Prisma.JsonValue
       summary: string | null
       truthfulScore: number | null
+      spamScore: number | null
+      direction: $Enums.EmailMessageDirection
       status: $Enums.EmailMessageStatus
       mailerIdentifier: string
       receivedAt: Date
@@ -9207,6 +9247,8 @@ export namespace Prisma {
     readonly meta: FieldRef<"EmailMessage", 'Json'>
     readonly summary: FieldRef<"EmailMessage", 'String'>
     readonly truthfulScore: FieldRef<"EmailMessage", 'Int'>
+    readonly spamScore: FieldRef<"EmailMessage", 'Int'>
+    readonly direction: FieldRef<"EmailMessage", 'EmailMessageDirection'>
     readonly status: FieldRef<"EmailMessage", 'EmailMessageStatus'>
     readonly mailerIdentifier: FieldRef<"EmailMessage", 'String'>
     readonly receivedAt: FieldRef<"EmailMessage", 'DateTime'>
@@ -13048,6 +13090,8 @@ export namespace Prisma {
     meta: 'meta',
     summary: 'summary',
     truthfulScore: 'truthfulScore',
+    spamScore: 'spamScore',
+    direction: 'direction',
     status: 'status',
     mailerIdentifier: 'mailerIdentifier',
     receivedAt: 'receivedAt'
@@ -13200,6 +13244,20 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmailMessageDirection'
+   */
+  export type EnumEmailMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageDirection'>
+    
+
+
+  /**
+   * Reference to a field of type 'EmailMessageDirection[]'
+   */
+  export type ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageDirection[]'>
     
 
 
@@ -13594,6 +13652,8 @@ export namespace Prisma {
     meta?: JsonFilter<"EmailMessage">
     summary?: StringNullableFilter<"EmailMessage"> | string | null
     truthfulScore?: IntNullableFilter<"EmailMessage"> | number | null
+    spamScore?: IntNullableFilter<"EmailMessage"> | number | null
+    direction?: EnumEmailMessageDirectionFilter<"EmailMessage"> | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFilter<"EmailMessage"> | string
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
@@ -13611,6 +13671,8 @@ export namespace Prisma {
     meta?: SortOrder
     summary?: SortOrderInput | SortOrder
     truthfulScore?: SortOrderInput | SortOrder
+    spamScore?: SortOrderInput | SortOrder
+    direction?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -13632,6 +13694,8 @@ export namespace Prisma {
     meta?: JsonFilter<"EmailMessage">
     summary?: StringNullableFilter<"EmailMessage"> | string | null
     truthfulScore?: IntNullableFilter<"EmailMessage"> | number | null
+    spamScore?: IntNullableFilter<"EmailMessage"> | number | null
+    direction?: EnumEmailMessageDirectionFilter<"EmailMessage"> | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
     emailAddress?: XOR<EmailAddressNullableScalarRelationFilter, EmailAddressWhereInput> | null
@@ -13648,6 +13712,8 @@ export namespace Prisma {
     meta?: SortOrder
     summary?: SortOrderInput | SortOrder
     truthfulScore?: SortOrderInput | SortOrder
+    spamScore?: SortOrderInput | SortOrder
+    direction?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -13672,6 +13738,8 @@ export namespace Prisma {
     meta?: JsonWithAggregatesFilter<"EmailMessage">
     summary?: StringNullableWithAggregatesFilter<"EmailMessage"> | string | null
     truthfulScore?: IntNullableWithAggregatesFilter<"EmailMessage"> | number | null
+    spamScore?: IntNullableWithAggregatesFilter<"EmailMessage"> | number | null
+    direction?: EnumEmailMessageDirectionWithAggregatesFilter<"EmailMessage"> | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusWithAggregatesFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringWithAggregatesFilter<"EmailMessage"> | string
     receivedAt?: DateTimeWithAggregatesFilter<"EmailMessage"> | Date | string
@@ -14255,6 +14323,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14272,6 +14342,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14287,6 +14359,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14304,6 +14378,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14320,6 +14396,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -14335,6 +14413,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14351,6 +14431,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14996,6 +15078,13 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type EnumEmailMessageDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageDirection | EnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageDirectionFilter<$PrismaModel> | $Enums.EmailMessageDirection
+  }
+
   export type EnumEmailMessageStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
     in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
@@ -15030,6 +15119,8 @@ export namespace Prisma {
     meta?: SortOrder
     summary?: SortOrder
     truthfulScore?: SortOrder
+    spamScore?: SortOrder
+    direction?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -15037,6 +15128,7 @@ export namespace Prisma {
 
   export type EmailMessageAvgOrderByAggregateInput = {
     truthfulScore?: SortOrder
+    spamScore?: SortOrder
   }
 
   export type EmailMessageMaxOrderByAggregateInput = {
@@ -15046,6 +15138,8 @@ export namespace Prisma {
     body?: SortOrder
     summary?: SortOrder
     truthfulScore?: SortOrder
+    spamScore?: SortOrder
+    direction?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -15058,6 +15152,8 @@ export namespace Prisma {
     body?: SortOrder
     summary?: SortOrder
     truthfulScore?: SortOrder
+    spamScore?: SortOrder
+    direction?: SortOrder
     status?: SortOrder
     mailerIdentifier?: SortOrder
     receivedAt?: SortOrder
@@ -15065,6 +15161,7 @@ export namespace Prisma {
 
   export type EmailMessageSumOrderByAggregateInput = {
     truthfulScore?: SortOrder
+    spamScore?: SortOrder
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -15081,6 +15178,16 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type EnumEmailMessageDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageDirection | EnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageDirectionWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageDirectionFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageDirectionFilter<$PrismaModel>
   }
 
   export type EnumEmailMessageStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -15504,6 +15611,10 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type EnumEmailMessageDirectionFieldUpdateOperationsInput = {
+    set?: $Enums.EmailMessageDirection
+  }
+
   export type EnumEmailMessageStatusFieldUpdateOperationsInput = {
     set?: $Enums.EmailMessageStatus
   }
@@ -15848,6 +15959,13 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumEmailMessageDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageDirection | EnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageDirectionFilter<$PrismaModel> | $Enums.EmailMessageDirection
+  }
+
   export type NestedEnumEmailMessageStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.EmailMessageStatus | EnumEmailMessageStatusFieldRefInput<$PrismaModel>
     in?: $Enums.EmailMessageStatus[] | ListEnumEmailMessageStatusFieldRefInput<$PrismaModel>
@@ -15891,6 +16009,16 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumEmailMessageDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageDirection | EnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageDirection[] | ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageDirectionWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageDirectionFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageDirectionFilter<$PrismaModel>
   }
 
   export type NestedEnumEmailMessageStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -16218,6 +16346,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16233,6 +16363,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16328,6 +16460,8 @@ export namespace Prisma {
     meta?: JsonFilter<"EmailMessage">
     summary?: StringNullableFilter<"EmailMessage"> | string | null
     truthfulScore?: IntNullableFilter<"EmailMessage"> | number | null
+    spamScore?: IntNullableFilter<"EmailMessage"> | number | null
+    direction?: EnumEmailMessageDirectionFilter<"EmailMessage"> | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFilter<"EmailMessage"> | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFilter<"EmailMessage"> | string
     receivedAt?: DateTimeFilter<"EmailMessage"> | Date | string
@@ -16789,6 +16923,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: string | null
     truthfulScore?: number | null
+    spamScore?: number | null
+    direction?: $Enums.EmailMessageDirection
     status?: $Enums.EmailMessageStatus
     mailerIdentifier: string
     receivedAt?: Date | string
@@ -16804,6 +16940,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16819,6 +16957,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16834,6 +16974,8 @@ export namespace Prisma {
     meta?: JsonNullValueInput | InputJsonValue
     summary?: NullableStringFieldUpdateOperationsInput | string | null
     truthfulScore?: NullableIntFieldUpdateOperationsInput | number | null
+    spamScore?: NullableIntFieldUpdateOperationsInput | number | null
+    direction?: EnumEmailMessageDirectionFieldUpdateOperationsInput | $Enums.EmailMessageDirection
     status?: EnumEmailMessageStatusFieldUpdateOperationsInput | $Enums.EmailMessageStatus
     mailerIdentifier?: StringFieldUpdateOperationsInput | string
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string

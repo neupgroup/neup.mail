@@ -22,9 +22,11 @@ interface NavProps {
   }[]
   showHeader?: boolean
   sectionTitle?: string
+  activeFolder?: string
+  onSelectFolder?: (folder: string) => void
 }
 
-export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }: NavProps) {
+export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle, activeFolder, onSelectFolder }: NavProps) {
   return (
     <div
       data-collapsed={isCollapsed}
@@ -60,6 +62,10 @@ export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }:
               <TooltipTrigger asChild>
                 <Link
                   href="#"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onSelectFolder?.(link.title)
+                  }}
                   className={cn(
                     buttonVariants({
                       type: link.variant === "default" ? "solid" : "ghost",
@@ -67,7 +73,7 @@ export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }:
                       size: "icon",
                     }),
                     "h-9 w-9 rounded-lg p-0 text-slate-600",
-                    link.variant === "default" &&
+                    activeFolder === link.title &&
                       "bg-primary text-white shadow-sm hover:bg-primary/90 hover:text-white"
                   )}
                 >
@@ -88,13 +94,17 @@ export function MailNav({ links, isCollapsed, showHeader = true, sectionTitle }:
             <Link
               key={index}
               href="#"
+              onClick={(event) => {
+                event.preventDefault()
+                onSelectFolder?.(link.title)
+              }}
               className={cn(
                 buttonVariants({
                   type: link.variant === "default" ? "solid" : "ghost",
                   variant: link.variant === "default" ? "primary" : "tertiary",
                   size: "sm",
                 }),
-                link.variant === "default" &&
+                activeFolder === link.title &&
                   "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary",
                 "h-11 justify-start rounded-lg px-3 text-[15px] font-medium text-slate-700"
               )}

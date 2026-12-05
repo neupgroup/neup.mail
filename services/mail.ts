@@ -29,11 +29,20 @@ type Mail = {
   body: string;
   attachments: unknown[];
   recipients: string[];
+  summary?: string | null;
+  truthfulScore?: number | null;
+  spamScore?: number | null;
+  direction?: "incoming" | "outgoing";
   meta?: unknown;
   senderImage?: string | null;
 };
 
 export type MailDetail = Mail & { rawBody: string };
+
+// getLegacyMailDirection maps historical mailbody folder values to current directions.
+function getLegacyMailDirection(mail: { direction: string; folder: string }): "incoming" | "outgoing" {
+  return mail.folder === "sent" || mail.direction === "sent" || mail.direction === "outgoing" ? "outgoing" : "incoming";
+}
 
 type MailerMessage = {
   id: string;
@@ -174,6 +183,7 @@ async function savePendingMailerMessage(message: MailerMessage) {
     receivedAt: Number.isNaN(sentAt.getTime()) ? new Date() : sentAt,
     status: message.status,
     mailerIdentifier: message.id,
+    direction: "incoming",
   });
 }
 
@@ -324,6 +334,7 @@ export async function getMails(): Promise<Mail[]> {
       labels,
       attachments: mail.attachments,
       recipients: getRecipientsFromTags(mail.tags),
+      direction: getLegacyMailDirection(mail),
       senderImage: null,
     };
   }));
@@ -346,6 +357,8 @@ export async function getMails(): Promise<Mail[]> {
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
       truthfulScore: email.truthfulScore,
+      spamScore: email.spamScore,
+      direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
@@ -364,7 +377,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
     }),
-    prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
+    prisma.emailMessage.findMany({ where: { direction: "incoming", OR: [{ spamScore: null }, { spamScore: { gte: 60 } }] }, orderBy: { receivedAt: "desc" } }),
     prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
   ]);
 
@@ -382,6 +395,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       labels: mail.tags.map(parseTagName).filter((tag): tag is string => Boolean(tag)),
       attachments: mail.attachments,
       recipients: getRecipientsFromTags(mail.tags),
+      direction: getLegacyMailDirection(mail),
       senderImage: null,
     };
   }));
@@ -403,6 +417,8 @@ export async function getInboxMails(): Promise<Mail[]> {
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
       truthfulScore: email.truthfulScore,
+      spamScore: email.spamScore,
+      direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
@@ -495,6 +511,8 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
     summary: savedEmail.summary,
     truthfulScore: savedEmail.truthfulScore,
+    spamScore: savedEmail.spamScore,
+    direction: savedEmail.direction,
     meta: savedEmail.meta,
     senderImage: readMetadataImage(savedEmail.senderMeta),
   }, identities);

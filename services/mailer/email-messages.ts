@@ -14,6 +14,7 @@ export type SaveEmailMessageInput = {
   receivedAt?: Date;
   status?: string;
   mailerIdentifier?: string;
+  direction?: "incoming" | "outgoing";
 };
 
 // saveEmailMessage stores one email and upserts retries by their stable content fingerprint.
@@ -32,6 +33,7 @@ export async function saveEmailMessage(input: SaveEmailMessageInput) {
     meta: input.meta ?? {},
     status: normalizeEmailMessageStatus(input.status),
     receivedAt,
+    direction: input.direction ?? "incoming",
   };
 
   return prisma.emailMessage.upsert({

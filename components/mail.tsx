@@ -58,12 +58,23 @@ export function Mail({
 }: MailProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
   const [activeCategory, setActiveCategory] = React.useState("primary")
+  const [activeFolder, setActiveFolder] = React.useState("Inbox")
   const [mail, setMail] = useMail()
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
-  const unreadCount = React.useMemo(() => mails.filter((item) => !item.read).length, [mails])
-  const updatesCount = React.useMemo(() => mails.filter((m) => m.labels.includes("updates")).length, [mails])
-  const promotionsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("promotions")).length, [mails])
+  const inboxMails = React.useMemo(
+    () => mails.filter((item) => item.direction !== "outgoing" && (item.spamScore == null || item.spamScore >= 60)),
+    [mails],
+  )
+  const scamMails = React.useMemo(
+    () => mails.filter((item) => item.direction !== "outgoing" && item.spamScore != null && item.spamScore < 60),
+    [mails],
+  )
+  const sentMails = React.useMemo(() => mails.filter((item) => item.direction === "outgoing"), [mails])
+  const folderMails = activeFolder === "Sent" ? sentMails : activeFolder === "Scam" ? scamMails : activeFolder === "All Mail" ? mails : inboxMails
+  const unreadCount = React.useMemo(() => inboxMails.filter((item) => !item.read).length, [inboxMails])
+  const updatesCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("updates")).length, [inboxMails])
+  const promotionsCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("promotions")).length, [inboxMails])
 
   // Keep the selected message state synchronized with the current mail route.
   React.useEffect(() => {
@@ -189,6 +200,11 @@ export function Mail({
             <MailNav
               isCollapsed={isCollapsed}
               showHeader={false}
+              activeFolder={activeFolder}
+              onSelectFolder={(folder) => {
+                setActiveFolder(folder)
+                setActiveCategory("primary")
+              }}
               links={[
                 {
                   title: "Inbox",
@@ -227,7 +243,7 @@ export function Mail({
                   variant: "ghost",
                 },
                 {
-                  title: "Spam",
+                  title: "Scam",
                   label: "",
                   icon: ArchiveX,
                   variant: "ghost",
@@ -248,7 +264,7 @@ export function Mail({
                 <ResizablePanel defaultSize={defaultLayout[1]} minSize={18} maxSize={32} className="min-w-0 overflow-hidden">
                   <ScrollArea data-mail-list className="h-full min-w-0 w-full max-w-full overflow-hidden">
                     <div className="flex min-h-full min-w-0 flex-col overflow-hidden">
-                    <div className="flex h-[72px] shrink-0 items-center gap-2 bg-white px-4" role="group" aria-label="Mail categories">
+                    {activeFolder === "Inbox" && <div className="flex h-[72px] shrink-0 items-center gap-2 bg-white px-4" role="group" aria-label="Mail categories">
                       <button type="button" onClick={() => selectCategory("primary")} aria-pressed={activeCategory === "primary"} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors", activeCategory === "primary" ? "border-primary/20 bg-primary/10 text-primary" : "border-border bg-white text-slate-600 hover:bg-slate-50")}>
                         <Inbox className="h-4 w-4" />Primary
                       </button>
@@ -260,11 +276,11 @@ export function Mail({
                         <AlertCircle className="h-4 w-4" />Updates
                         {!!updatesCount && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{updatesCount}</span>}
                       </button>
-                    </div>
+                    </div>}
                     <div className="min-w-0 flex-1 overflow-hidden">
-                      {activeCategory === "primary" && <MailList items={mails} />}
-                      {activeCategory === "promotions" && <MailList items={mails.filter((item) => item.labels.includes("promotions"))} />}
-                      {activeCategory === "updates" && <MailList items={mails.filter((item) => item.labels.includes("updates"))} />}
+                      {activeCategory === "primary" && <MailList items={folderMails} />}
+                      {activeFolder === "Inbox" && activeCategory === "promotions" && <MailList items={inboxMails.filter((item) => item.labels.includes("promotions"))} />}
+                      {activeFolder === "Inbox" && activeCategory === "updates" && <MailList items={inboxMails.filter((item) => item.labels.includes("updates"))} />}
                     </div>
                     </div>
                   </ScrollArea>

@@ -181,6 +181,8 @@ exports.Prisma.EmailMessageScalarFieldEnum = {
   meta: 'meta',
   summary: 'summary',
   truthfulScore: 'truthfulScore',
+  spamScore: 'spamScore',
+  direction: 'direction',
   status: 'status',
   mailerIdentifier: 'mailerIdentifier',
   receivedAt: 'receivedAt'
@@ -240,6 +242,11 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
+exports.EmailMessageDirection = exports.$Enums.EmailMessageDirection = {
+  incoming: 'incoming',
+  outgoing: 'outgoing'
+};
+
 exports.EmailMessageStatus = exports.$Enums.EmailMessageStatus = {
   opened: 'opened',
   unopened: 'unopened'

@@ -12,6 +12,8 @@ export type Mail = {
   recipients: string[]
   summary?: string | null
   truthfulScore?: number | null
+  spamScore?: number | null
+  direction?: "incoming" | "outgoing"
   senderImage?: string | null
 }
 

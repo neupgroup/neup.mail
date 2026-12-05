@@ -65,6 +65,7 @@ export async function logReceivedMail(input: LogReceiveInput) {
     },
     receivedAt: input.receivedAt ?? new Date(),
     status: input.status,
+    direction: "incoming",
   });
 }
 
@@ -75,26 +76,21 @@ function findHeader(headers: Record<string, string[]> | undefined, name: string)
 }
 
 export async function logSentMail(input: LogSendInput) {
-  const mailbox = await getOrCreateMailbox(input.mailboxEmail);
-
-  return prisma.mailBody.create({
-    data: {
-      owner: mailbox.id,
-      subject: input.subject || "No Subject",
-      body: input.body,
-      attachments: input.attachments ?? [],
-      direction: "sent",
-      folder: "sent",
-      tags: [
-        ...baseTags("sent", input.tags),
-        { name: "from", value: input.from },
-        { name: "to", value: input.to },
-        { name: "cc", value: input.cc ?? [] },
-        { name: "bcc", value: input.bcc ?? [] },
-      ],
-      doneOn: input.sentAt ?? new Date(),
-      status: input.status ?? "sent",
+  return saveEmailMessage({
+    subject: input.subject || "No Subject",
+    body: input.body,
+    attachments: input.attachments,
+    senderMeta: { address: input.from },
+    recipientMeta: {
+      addresses: [...input.to, ...(input.cc ?? []), ...(input.bcc ?? [])],
+      to: input.to,
+      cc: input.cc ?? [],
+      bcc: input.bcc ?? [],
     },
+    meta: { source: "smtp", tags: input.tags ?? [] },
+    receivedAt: input.sentAt ?? new Date(),
+    status: "opened",
+    direction: "outgoing",
   });
 }
 

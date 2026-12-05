@@ -27,6 +27,11 @@ enum EmailMessageStatus {
   unopened
 }
 
+enum EmailMessageDirection {
+  incoming
+  outgoing
+}
+
 model Account {
   id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   displayName    String         @map("display_name")
@@ -39,14 +44,14 @@ model Account {
 }
 
 model Identity {
-  id                   String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email                String               @db.VarChar
-  name                 String               @db.VarChar
-  organizationId       String?              @map("Organization") @db.Uuid
+  id                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                String                @db.VarChar
+  name                 String                @db.VarChar
+  organizationId       String?               @map("Organization") @db.Uuid
   organization         OrganizationIdentity? @relation(fields: [organizationId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  organizationMetadata Json                 @default("{}") @db.JsonB @map("organization_metadata")
-  image                String?              @db.VarChar
-  details              Json                 @default("{}") @db.JsonB
+  organizationMetadata Json                  @default("{}") @map("organization_metadata") @db.JsonB
+  image                String?               @db.VarChar
+  details              Json                  @default("{}") @db.JsonB
 
   @@map("identities")
 }
@@ -86,20 +91,22 @@ model EmailAddress {
 }
 
 model EmailMessage {
-  id               String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  emailId          String?            @map("email_id") @db.Uuid
-  emailAddress     EmailAddress?      @relation(fields: [emailId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  id               String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  emailId          String?               @map("email_id") @db.Uuid
+  emailAddress     EmailAddress?         @relation(fields: [emailId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   subject          String
   body             String
-  attachments      Json[]             @default([])
-  senderMeta       Json               @default("{}") @map("sender_meta")
-  recipientMeta    Json               @default("{}") @map("receipent_meta")
-  meta             Json               @default("{}") @db.JsonB
+  attachments      Json[]                @default([])
+  senderMeta       Json                  @default("{}") @map("sender_meta")
+  recipientMeta    Json                  @default("{}") @map("receipent_meta")
+  meta             Json                  @default("{}") @db.JsonB
   summary          String?
-  truthfulScore    Int?                @map("truthful_score")
-  status           EmailMessageStatus @default(unopened)
-  mailerIdentifier String             @unique @map("mailer_identifier")
-  receivedAt       DateTime           @default(now()) @map("received_at")
+  truthfulScore    Int?                  @map("truthful_score")
+  spamScore        Int?                  @map("spam_score")
+  direction        EmailMessageDirection @default(incoming)
+  status           EmailMessageStatus    @default(unopened)
+  mailerIdentifier String                @unique @map("mailer_identifier")
+  receivedAt       DateTime              @default(now()) @map("received_at")
 
   @@index([emailId])
   @@index([receivedAt])

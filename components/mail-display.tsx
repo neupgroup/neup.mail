@@ -42,7 +42,7 @@ import {
 import { Button } from "@neup/components/ui/button"
 import { Textarea } from "@neup/components/ui/textarea"
 import { useToast } from "@neup/core/hooks/useToast"
-import { sendEmail, summarizeEmail } from "@/app/actions"
+import { evaluateEmailTruthfulness, sendEmail, summarizeEmail } from "@/app/actions"
 import {
   Form,
   FormControl,
@@ -61,7 +61,7 @@ const formSchema = z.object({
 
 export function MailDisplay({ mail }: MailDisplayProps) {
   const { toast } = useToast()
-  const [summary, setSummary] = useState<{ mailId: string; text: string; truthfulScore: number | null } | null>(null)
+  const [summary, setSummary] = useState<{ mailId: string; text: string; truthfulScore: number | null; spamScore: number | null } | null>(null)
   const [summaryError, setSummaryError] = useState<string | null>(null)
   const [isSummarizing, setIsSummarizing] = useState(false)
 
@@ -72,43 +72,46 @@ export function MailDisplay({ mail }: MailDisplayProps) {
       setIsSummarizing(false)
       return
     }
+    const selectedMail = mail
+    let isCurrentMail = true
+    setSummary(selectedMail.summary ? {
+      mailId: selectedMail.id,
+      text: selectedMail.summary,
+      truthfulScore: selectedMail.truthfulScore ?? null,
+      spamScore: selectedMail.spamScore ?? null,
+    } : null)
+    setIsSummarizing(true)
+    const reviewInput = {
+      id: selectedMail.id,
+      subject: selectedMail.subject,
+      body: selectedMail.text || selectedMail.body,
+      senderAddress: selectedMail.email,
+      recipientAddresses: selectedMail.recipients,
+      sentAt: selectedMail.date,
+    }
+    async function reviewEmail() {
+      try {
+        let currentSummary = selectedMail.summary ?? null
+        if (!currentSummary) {
+          const summaryResult = await summarizeEmail(reviewInput)
+          if (!summaryResult.success) throw new Error(summaryResult.error)
+          currentSummary = summaryResult.summary
+          if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: currentSummary, truthfulScore: selectedMail.truthfulScore ?? null, spamScore: selectedMail.spamScore ?? null })
+        }
 
-    if (mail.summary) {
-      setSummary({ mailId: mail.id, text: mail.summary, truthfulScore: mail.truthfulScore ?? null })
-      setIsSummarizing(mail.truthfulScore == null)
-      if (mail.truthfulScore == null) {
-        let isCurrentMail = true
-        summarizeEmail({ id: mail.id, subject: mail.subject, body: mail.text || mail.body })
-          .then((result) => {
-            if (!isCurrentMail) return
-            if (result.success) setSummary({ mailId: mail.id, text: result.summary, truthfulScore: result.truthfulScore })
-            else setSummaryError(result.error)
-          })
-          .catch(() => {
-            if (isCurrentMail) setSummaryError("The email evaluation could not be generated.")
-          })
-          .finally(() => {
-            if (isCurrentMail) setIsSummarizing(false)
-          })
-        return () => { isCurrentMail = false }
+        if (selectedMail.truthfulScore == null || selectedMail.spamScore == null) {
+          const evaluation = await evaluateEmailTruthfulness(reviewInput)
+          if (!evaluation.success) throw new Error(evaluation.error)
+          if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: currentSummary, truthfulScore: evaluation.truthfulScore, spamScore: evaluation.spamScore })
+        }
+      } catch (error) {
+        if (isCurrentMail) setSummaryError(error instanceof Error ? error.message : "The email review could not be completed.")
+      } finally {
+        if (isCurrentMail) setIsSummarizing(false)
       }
-      return
     }
 
-    let isCurrentMail = true
-    setIsSummarizing(true)
-    summarizeEmail({ id: mail.id, subject: mail.subject, body: mail.text || mail.body })
-      .then((result) => {
-        if (!isCurrentMail) return
-        if (result.success) setSummary({ mailId: mail.id, text: result.summary, truthfulScore: result.truthfulScore })
-        else setSummaryError(result.error)
-      })
-      .catch(() => {
-        if (isCurrentMail) setSummaryError("The email summary could not be generated.")
-      })
-      .finally(() => {
-        if (isCurrentMail) setIsSummarizing(false)
-      })
+    void reviewEmail()
 
     return () => {
       isCurrentMail = false
@@ -237,7 +240,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
                 <Link href={`/contacts/${encodeURIComponent(mail.email)}`} className="truncate text-sm text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-primary hover:decoration-primary">{mail.email}</Link>
               </div>
               <div className="group relative mt-1 w-fit text-sm text-slate-500">
-                <span className="cursor-default">to me</span>
+                <span className="cursor-default">{mail.direction === "outgoing" ? `to ${mail.recipients.join(", ") || "recipient"}` : "to me"}</span>
                 {mail.recipients.length > 0 && (
                   <>
                     <span aria-hidden="true" className="whitespace-pre"> </span>
@@ -260,6 +263,7 @@ export function MailDisplay({ mail }: MailDisplayProps) {
         <EmailSummaryCard
           summary={summary?.mailId === mail.id ? summary.text : null}
           truthfulScore={summary?.mailId === mail.id ? summary.truthfulScore : null}
+          spamScore={summary?.mailId === mail.id ? summary.spamScore : null}
           error={summaryError}
           isLoading={isSummarizing}
         />
@@ -340,11 +344,13 @@ export function MailDisplay({ mail }: MailDisplayProps) {
 function EmailSummaryCard({
   summary,
   truthfulScore,
+  spamScore,
   error,
   isLoading,
 }: {
   summary: string | null
   truthfulScore: number | null
+  spamScore: number | null
   error: string | null
   isLoading: boolean
 }) {
@@ -361,6 +367,9 @@ function EmailSummaryCard({
           <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-slate-700">{summary}</p>
           {truthfulScore !== null && (
             <p className="mt-3 text-xs font-medium text-slate-500">Estimated truthfulness: {truthfulScore}/100</p>
+          )}
+          {spamScore !== null && (
+            <p className="mt-1 text-xs font-medium text-slate-500">Spam likelihood: {spamScore}/100</p>
           )}
         </>
       ) : (

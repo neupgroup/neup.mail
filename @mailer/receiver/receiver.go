@@ -28,14 +28,15 @@ type Config struct {
 
 // Message represents a message fetched from an IMAP mailbox.
 type Message struct {
-	ID      string    `json:"id"`
-	From    string    `json:"from"`
-	To      []string  `json:"to"`
-	Subject string    `json:"subject"`
-	Text    string    `json:"text"`
-	Date    time.Time `json:"date"`
-	Read    bool      `json:"read"`
-	Labels  []string  `json:"labels"`
+	ID          string    `json:"id"`
+	From        string    `json:"from"`
+	To          []string  `json:"to"`
+	Subject     string    `json:"subject"`
+	Text        string    `json:"text"`
+	Date        time.Time `json:"date"`
+	Read        bool      `json:"read"`
+	Labels      []string  `json:"labels"`
+	Disposition string    `json:"disposition,omitempty"`
 }
 
 // ParseRaw parses an RFC 5322 message received over SMTP.

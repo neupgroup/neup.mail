@@ -54,6 +54,7 @@ type MailerMessage = {
   body: string;
   receivedAt: string;
   status: string;
+  disposition?: "accept" | "quarrantine" | "reject" | "defer";
   attachments?: unknown[];
 };
 
@@ -176,6 +177,7 @@ async function savePendingMailerMessage(message: MailerMessage) {
     recipientMeta: { addresses: message.to },
     meta: {
       source: "smtp",
+      disposition: message.disposition ?? "accept",
       headers: message.headers ?? {},
       smtpEnvelope: { from: message.envelopeFrom ?? "", to: message.to },
       ...(returnPath ? { returnPath } : {}),
@@ -261,6 +263,7 @@ async function mapMailerMessage(message: MailerMessage): Promise<Mail> {
     recipients: message.to ?? [],
     meta: {
       source: "smtp",
+      disposition: message.disposition ?? "accept",
       headers: message.headers ?? {},
       smtpEnvelope: { from: message.envelopeFrom ?? "", to: message.to ?? [] },
       ...(returnPath ? { returnPath } : {}),
@@ -399,7 +402,11 @@ export async function getInboxMails(): Promise<Mail[]> {
     };
   }));
 
-  const savedEmails = await Promise.all(emailMessages.map(async (email) => {
+  const inboxEmails = emailMessages.filter((email) => {
+    const metadata = email.meta;
+    return !metadata || typeof metadata !== "object" || Array.isArray(metadata) || !("disposition" in metadata) || metadata.disposition !== "quarrantine";
+  });
+  const savedEmails = await Promise.all(inboxEmails.map(async (email) => {
     const sender = readMetadataAddress(email.senderMeta);
     const body = await renderInboundMailBody(email.body);
     return {

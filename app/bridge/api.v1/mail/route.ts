@@ -12,6 +12,7 @@ const receiveMailSchema = z.object({
   body: z.string().default(""),
   receivedAt: z.coerce.date().optional(),
   status: z.string().trim().optional(),
+  disposition: z.enum(["accept", "quarrantine", "reject", "defer"]).default("accept"),
 });
 
 // POST /bridge/api.v1/mail persists one inbound email and confirms receipt.

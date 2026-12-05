@@ -102,6 +102,8 @@ These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`.
 
 Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.
 
+The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Queue JSON and app records use `accept` for accepted mail and `quarrantine` for mail held for later processing under DMARC quarantine policy. `reject` is a permanent SMTP rejection; `defer` is used when a temporary verification problem requires the sending server to retry. Rejected and deferred messages are not queued or delivered to the application.
+
 ### Send Message
 
 ```http

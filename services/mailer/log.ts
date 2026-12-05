@@ -18,6 +18,7 @@ export type LogReceiveInput = {
   tags?: MailerLogTag[];
   receivedAt?: Date | null;
   status?: string;
+  disposition?: "accept" | "quarrantine" | "reject" | "defer";
 };
 
 // Payload persisted for an email sent through the Next.js SMTP service.
@@ -59,6 +60,7 @@ export async function logReceivedMail(input: LogReceiveInput) {
     recipientMeta: { addresses: input.to },
     meta: {
       source: "smtp",
+      disposition: input.disposition ?? "accept",
       headers: input.headers ?? {},
       smtpEnvelope: { from: input.envelopeFrom ?? "", to: input.to },
       ...(returnPath ? { returnPath } : {}),

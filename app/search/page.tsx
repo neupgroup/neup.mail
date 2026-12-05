@@ -89,18 +89,18 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                        <CardTitle className="truncate text-lg">{mail.subject}</CardTitle>
+                      <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                        <CardTitle className="min-w-0 break-words text-lg">{mail.subject}</CardTitle>
                         <div className="shrink-0 text-xs text-slate-500">{formatSearchDate(mail.date)}</div>
                       </div>
-                      <CardDescription className="mt-1">
+                      <CardDescription className="mt-1 break-words [overflow-wrap:anywhere]">
                         {mail.name} <span className="text-slate-400">&lt;{mail.email}&gt;</span>
                       </CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="line-clamp-2 text-sm leading-6 text-slate-600">{getMailPreview(mail.text || mail.body)}</p>
+                  <p className="whitespace-pre-wrap break-words text-sm leading-6 text-slate-600 [overflow-wrap:anywhere]">{getMailPreview(mail.text || mail.body)}</p>
                 </CardContent>
               </Card>
             ))

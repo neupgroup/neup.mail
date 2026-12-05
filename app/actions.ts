@@ -9,7 +9,7 @@ import { checkAccountExistence } from '@/services/account';
 import { findIdentityForEmail } from '@/services/identity-matcher';
 import { sendMail } from '@/services/mail';
 import { updateMailReadStatus as updateStoredMailReadStatus } from '@/services/mail-status';
-import { getSpamLikeliness } from '@/lib/spam-likeliness';
+import { getSpamAssessment } from '@/lib/spam-likeliness';
 
 const sendEmailSchema = z.object({
   to: z.string().email(),
@@ -407,19 +407,19 @@ export async function reviewEmail(input: EmailReviewInput, authToken: string) {
   if (!spamResult.success) return spamResult;
 
   let summary = summaryResult.summary;
-  const isSpam = spamResult.spamScore > 60 || truthfulnessResult.truthfulScore < 60;
+  const isSpam = spamResult.spamScore > 40 && truthfulnessResult.truthfulScore < 60;
   if (isSpam) {
     const explanationResult = await explainEmailSpam(input, authToken);
     if (!explanationResult.success) return explanationResult;
     summary = explanationResult.summary;
   }
 
-  const spamLikeliness = getSpamLikeliness(spamResult.spamScore);
+  const spam = getSpamAssessment(spamResult.spamScore, truthfulnessResult.truthfulScore);
 
   return {
     success: true as const,
     summary,
-    spam: spamLikeliness ? { likeliness: spamLikeliness } : null,
+    spam,
   };
 }
 

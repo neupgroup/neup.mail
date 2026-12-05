@@ -88,7 +88,7 @@ export default function MessageScreen() {
               <Text style={{ color: colors.ink, fontSize: 13, fontWeight: "800" }}>Summary</Text>
               {summaryLoading ? <ActivityIndicator size="small" color={colors.accent} /> : null}
             </View>
-            {message.spam ? <Text style={{ color: summaryTone.foregroundColor, fontSize: 11, fontWeight: "700", marginBottom: 5, textTransform: "capitalize" }}>{message.spam.likeliness} spam likelihood</Text> : null}
+            {message.spam ? <Text style={{ color: summaryTone.foregroundColor, fontSize: 11, fontWeight: "700", marginBottom: 5, textTransform: "capitalize" }}>{message.spam.likeliness} scam chances</Text> : null}
             {message.summary ? <Text style={{ color: colors.ink, fontSize: 13, lineHeight: 20 }}>{message.summary}</Text> : summaryLoading ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>Generating a summary…</Text> : summaryError ? <View><Text style={{ color: colors.muted, fontSize: 13, lineHeight: 20 }}>{summaryError}</Text>{summaryError.toLowerCase().includes("sign in") ? <Pressable onPress={() => router.push("/auth")} style={{ marginTop: 10 }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Sign in</Text></Pressable> : null}</View> : null}
           </View>
         ) : null}

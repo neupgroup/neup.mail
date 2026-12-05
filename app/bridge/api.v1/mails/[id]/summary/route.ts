@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { reviewEmail } from "@/app/actions";
 import { getMailById } from "@/services/mail";
-import { getSpamLikeliness } from "@/lib/spam-likeliness";
+import { getSpamAssessment } from "@/lib/spam-likeliness";
 import { prisma } from "@neup/core/database/prisma";
 import { z } from "zod";
 
@@ -27,13 +27,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     });
     const meta = reviewData?.meta && typeof reviewData.meta === "object" ? reviewData.meta as Record<string, unknown> : {};
     const moreDetails = meta.moreDetails && typeof meta.moreDetails === "object" ? meta.moreDetails as Record<string, unknown> : {};
-    const spamLikeliness = getSpamLikeliness(reviewData?.spamScore);
+    const spam = getSpamAssessment(reviewData?.spamScore, reviewData?.truthfulScore);
     return Response.json({
       status: "success",
       result: {
         summary: mail.summary ?? null,
-        spam: spamLikeliness ? { likeliness: spamLikeliness } : null,
-        reviewComplete: reviewData?.truthfulScore != null && reviewData.spamScore != null && (!spamLikeliness || moreDetails.spamExplanationGenerated === true),
+        spam,
+        reviewComplete: reviewData?.truthfulScore != null && reviewData.spamScore != null && (!spam || moreDetails.spamExplanationGenerated === true),
       },
     });
   } catch (error) {

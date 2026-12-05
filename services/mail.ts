@@ -6,7 +6,7 @@ import { normalizeEmailMessageStatus, saveEmailMessage } from "@/services/mailer
 import { logCanceledMail, logSentMail } from "@/services/mailer/log";
 import { sendSmtpMail } from "@/services/mailer/smtp";
 import { renderInboundMailBody } from "@/lib/inbound-mail";
-import { getSpamLikeliness, type SpamAssessment } from "@/lib/spam-likeliness";
+import { getSpamAssessment, type SpamAssessment } from "@/lib/spam-likeliness";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
 const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
@@ -356,7 +356,7 @@ export async function getMails(): Promise<Mail[]> {
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
-      spam: getSpamLikeliness(email.spamScore) ? { likeliness: getSpamLikeliness(email.spamScore)! } : null,
+      spam: getSpamAssessment(email.spamScore, email.truthfulScore),
       direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
@@ -376,7 +376,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
     }),
-    prisma.emailMessage.findMany({ where: { direction: "incoming", OR: [{ spamScore: null }, { spamScore: { gte: 60 } }] }, orderBy: { receivedAt: "desc" } }),
+    prisma.emailMessage.findMany({ where: { direction: "incoming" }, orderBy: { receivedAt: "desc" } }),
     prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
   ]);
 
@@ -415,7 +415,7 @@ export async function getInboxMails(): Promise<Mail[]> {
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
       summary: email.summary,
-      spam: getSpamLikeliness(email.spamScore) ? { likeliness: getSpamLikeliness(email.spamScore)! } : null,
+      spam: getSpamAssessment(email.spamScore, email.truthfulScore),
       direction: email.direction,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
@@ -508,7 +508,7 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     attachments: savedEmail.attachments,
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
     summary: savedEmail.summary,
-    spam: getSpamLikeliness(savedEmail.spamScore) ? { likeliness: getSpamLikeliness(savedEmail.spamScore)! } : null,
+    spam: getSpamAssessment(savedEmail.spamScore, savedEmail.truthfulScore),
     direction: savedEmail.direction,
     meta: savedEmail.meta,
     senderImage: readMetadataImage(savedEmail.senderMeta),

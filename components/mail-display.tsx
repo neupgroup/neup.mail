@@ -371,7 +371,7 @@ function EmailSummaryCard({
             <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
           </span>
           <span className="whitespace-pre-wrap">{summary}</span>
-          {spam && <span className={`ml-2 inline-flex rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold capitalize ${colorClasses.icon}`}>{spam.likeliness} spam likelihood</span>}
+          {spam && <span className={`ml-2 inline-flex rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold capitalize ${colorClasses.icon}`}>{spam.likeliness} scam chances</span>}
         </p>
       ) : (
         <p aria-live="polite" className="text-sm leading-6 text-slate-600">

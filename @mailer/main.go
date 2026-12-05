@@ -11,6 +11,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/mail"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -21,6 +22,7 @@ import (
 
 	"neup.mail/mailer/receiver"
 	"neup.mail/mailer/sender"
+	"github.com/emersion/go-msgauth/dkim"
 )
 
 type config struct {
@@ -229,6 +231,7 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 	defer conn.Close()
 	_ = conn.SetDeadline(time.Now().Add(5 * time.Minute))
 	reader := bufio.NewReader(conn)
+	peerIP := smtpPeerIP(conn.RemoteAddr())
 	writeSMTPResponse(conn, "220 neup.email ESMTP ready")
 	var from string
 	var recipients []string
@@ -266,6 +269,16 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 				writeSMTPResponse(conn, "550 invalid message")
 				continue
 			}
+			decision, err := evaluateDMARC(context.Background(), peerIP, from, raw)
+			if err != nil {
+				writeSMTPResponse(conn, "451 temporary DMARC verification failure")
+				return
+			}
+			if decision.Reject {
+				writeSMTPResponse(conn, "550 5.7.1 message rejected by sender domain DMARC policy")
+				from, recipients = "", nil
+				continue
+			}
 			message.From, message.To = from, recipients
 			delivery, err := s.deliverOrQueue(message)
 			if err != nil {
@@ -293,6 +306,95 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 		}
 	}
 }
+
+// smtpPeerIP extracts the connecting SMTP peer's IP for SPF evaluation.
+func smtpPeerIP(address net.Addr) net.IP {
+	if address == nil { return nil }
+	host, _, err := net.SplitHostPort(address.String())
+	if err != nil { return net.ParseIP(address.String()) }
+	return net.ParseIP(host)
+}
+
+type dmarcDecision struct { Reject bool }
+
+// evaluateDMARC applies a published reject policy only when aligned SPF and DKIM both fail.
+func evaluateDMARC(ctx context.Context, ip net.IP, envelopeFrom string, raw []byte) (dmarcDecision, error) {
+	parsed, err := mail.ReadMessage(bytes.NewReader(raw))
+	if err != nil { return dmarcDecision{}, err }
+	fromAddresses, err := mail.ParseAddressList(parsed.Header.Get("From"))
+	if err != nil || len(fromAddresses) == 0 { return dmarcDecision{}, nil }
+	fromDomain := strings.ToLower(strings.TrimSpace(strings.Split(fromAddresses[0].Address, "@")[len(strings.Split(fromAddresses[0].Address, "@"))-1]))
+	if fromDomain == "" { return dmarcDecision{}, nil }
+	policy, organizationalDomain, found, err := lookupDMARCPolicy(ctx, fromDomain)
+	if err != nil { return dmarcDecision{}, err }
+	if !found { return dmarcDecision{}, nil }
+	spfDomain := domainFromAddress(envelopeFrom)
+	spfAligned := false
+	if ip != nil && spfDomain != "" {
+		result, spfErr := spf.CheckHostWithSender(ctx, ip, spfDomain, envelopeFrom)
+		if spfErr != nil { return dmarcDecision{}, spfErr }
+		spfAligned = result == spf.Pass && dmarcDomainsAlign(fromDomain, spfDomain, policy.adkimRelaxed)
+	}
+	signatures, dkimErr := dkim.Verify(bytes.NewReader(raw))
+	if dkimErr != nil { return dmarcDecision{}, dkimErr }
+	dkimAligned := false
+	for _, signature := range signatures {
+		domain := strings.ToLower(strings.TrimSpace(signature.Domain))
+		if dmarcDomainsAlign(fromDomain, domain, policy.adkimRelaxed) { dkimAligned = true; break }
+	}
+	if spfAligned || dkimAligned { return dmarcDecision{}, nil }
+	if fromDomain != organizationalDomain && policy.subdomainPolicy != "" { return dmarcDecision{Reject: policy.subdomainPolicy == "reject"}, nil }
+	return dmarcDecision{Reject: policy.policy == "reject"}, nil
+}
+
+type dmarcPolicy struct { policy, subdomainPolicy string; adkimRelaxed bool }
+
+// lookupDMARCPolicy finds a From-domain or organizational-domain DMARC record.
+func lookupDMARCPolicy(ctx context.Context, domain string) (dmarcPolicy, string, bool, error) {
+	for candidate := domain; candidate != "" && strings.Contains(candidate, "."); candidate = parentDomain(candidate) {
+		records, err := net.DefaultResolver.LookupTXT(ctx, "_dmarc."+candidate)
+		if err != nil && !isDNSEmpty(err) { return dmarcPolicy{}, "", false, err }
+		for _, record := range records {
+			if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(record)), "v=dmarc1") { continue }
+			policy := dmarcPolicy{adkimRelaxed: true}
+			for _, field := range strings.Split(record, ";") {
+				parts := strings.SplitN(strings.TrimSpace(field), "=", 2)
+				if len(parts) != 2 { continue }
+				switch strings.ToLower(parts[0]) {
+				case "p": policy.policy = strings.ToLower(parts[1])
+				case "sp": policy.subdomainPolicy = strings.ToLower(parts[1])
+				case "adkim": policy.adkimRelaxed = strings.ToLower(parts[1]) != "s"
+				}
+			}
+			if candidate == domain { return policy, candidate, true, nil }
+			return policy, candidate, true, nil
+		}
+		if candidate != domain { return dmarcPolicy{}, candidate, false, nil }
+	}
+	return dmarcPolicy{}, "", false, nil
+}
+
+// dmarcDomainsAlign compares strict or relaxed DMARC domains.
+func dmarcDomainsAlign(fromDomain, authDomain string, relaxed bool) bool {
+	fromDomain, authDomain = strings.ToLower(fromDomain), strings.ToLower(authDomain)
+	if fromDomain == authDomain { return true }
+	if !relaxed { return false }
+	return strings.HasSuffix(fromDomain, "."+authDomain) || strings.HasSuffix(authDomain, "."+fromDomain)
+}
+
+// domainFromAddress extracts a domain from an SMTP mailbox.
+func domainFromAddress(address string) string {
+	address = strings.Trim(address, "<>")
+	_, domain, ok := strings.Cut(address, "@")
+	if !ok { return "" }
+	return strings.ToLower(strings.TrimSpace(domain))
+}
+
+// parentDomain returns the next DNS parent name.
+func parentDomain(domain string) string { _, parent, ok := strings.Cut(domain, "."); if !ok { return "" }; return parent }
+
+// isDNSEmpty identifies DNS responses that mean no TXT policy exists.
+func isDNSEmpty(err error) bool { var dnsErr *net.DNSError; return errors.As(err, &dnsErr) && (dnsErr.IsNotFound || dnsErr.IsNoSuchHost) }
 
 // readSMTPData reads dot-terminated SMTP DATA and unescapes doubled leading dots.
 func readSMTPData(reader *bufio.Reader) ([]byte, error) {

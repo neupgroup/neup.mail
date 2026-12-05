@@ -14,12 +14,13 @@ import {
   ReplyAll,
   Reply,
   ShieldCheck,
+  Sparkles,
   Star,
   Tag,
   Trash2,
 } from "lucide-react"
 import { format, formatDistanceToNow } from "date-fns"
-import React from "react"
+import React, { useEffect, useState } from "react"
 import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -41,7 +42,7 @@ import {
 import { Button } from "@neup/components/ui/button"
 import { Textarea } from "@neup/components/ui/textarea"
 import { useToast } from "@neup/core/hooks/useToast"
-import { sendEmail } from "@/app/actions"
+import { sendEmail, summarizeEmail } from "@/app/actions"
 import {
   Form,
   FormControl,
@@ -60,6 +61,59 @@ const formSchema = z.object({
 
 export function MailDisplay({ mail }: MailDisplayProps) {
   const { toast } = useToast()
+  const [summary, setSummary] = useState<{ mailId: string; text: string; truthfulScore: number | null } | null>(null)
+  const [summaryError, setSummaryError] = useState<string | null>(null)
+  const [isSummarizing, setIsSummarizing] = useState(false)
+
+  useEffect(() => {
+    setSummary(null)
+    setSummaryError(null)
+    if (!mail) {
+      setIsSummarizing(false)
+      return
+    }
+
+    if (mail.summary) {
+      setSummary({ mailId: mail.id, text: mail.summary, truthfulScore: mail.truthfulScore ?? null })
+      setIsSummarizing(mail.truthfulScore == null)
+      if (mail.truthfulScore == null) {
+        let isCurrentMail = true
+        summarizeEmail({ id: mail.id, subject: mail.subject, body: mail.text || mail.body })
+          .then((result) => {
+            if (!isCurrentMail) return
+            if (result.success) setSummary({ mailId: mail.id, text: result.summary, truthfulScore: result.truthfulScore })
+            else setSummaryError(result.error)
+          })
+          .catch(() => {
+            if (isCurrentMail) setSummaryError("The email evaluation could not be generated.")
+          })
+          .finally(() => {
+            if (isCurrentMail) setIsSummarizing(false)
+          })
+        return () => { isCurrentMail = false }
+      }
+      return
+    }
+
+    let isCurrentMail = true
+    setIsSummarizing(true)
+    summarizeEmail({ id: mail.id, subject: mail.subject, body: mail.text || mail.body })
+      .then((result) => {
+        if (!isCurrentMail) return
+        if (result.success) setSummary({ mailId: mail.id, text: result.summary, truthfulScore: result.truthfulScore })
+        else setSummaryError(result.error)
+      })
+      .catch(() => {
+        if (isCurrentMail) setSummaryError("The email summary could not be generated.")
+      })
+      .finally(() => {
+        if (isCurrentMail) setIsSummarizing(false)
+      })
+
+    return () => {
+      isCurrentMail = false
+    }
+  }, [mail?.id])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -203,6 +257,12 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             </time>
           )}
         </div>
+        <EmailSummaryCard
+          summary={summary?.mailId === mail.id ? summary.text : null}
+          truthfulScore={summary?.mailId === mail.id ? summary.truthfulScore : null}
+          error={summaryError}
+          isLoading={isSummarizing}
+        />
         <EmailBody body={mail.body} />
         {mail.attachments.length > 0 && (
           <div className="border-t border-border/80 py-7">
@@ -273,6 +333,43 @@ export function MailDisplay({ mail }: MailDisplayProps) {
         </div>
       </div>
     </div>
+  )
+}
+
+// EmailSummaryCard displays the generated summary immediately before the message body.
+function EmailSummaryCard({
+  summary,
+  truthfulScore,
+  error,
+  isLoading,
+}: {
+  summary: string | null
+  truthfulScore: number | null
+  error: string | null
+  isLoading: boolean
+}) {
+  return (
+    <section aria-label="Email summary" className="my-7 rounded-2xl border border-violet-200 bg-violet-50/70 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 font-semibold text-slate-900">
+          <Sparkles className="h-4 w-4 text-violet-600" />
+          Email summary
+        </div>
+      </div>
+      {summary ? (
+        <>
+          <p className="mt-3 max-w-3xl whitespace-pre-wrap text-sm leading-6 text-slate-700">{summary}</p>
+          {truthfulScore !== null && (
+            <p className="mt-3 text-xs font-medium text-slate-500">Estimated truthfulness: {truthfulScore}/100</p>
+          )}
+        </>
+      ) : (
+        <p aria-live="polite" className="mt-2 text-sm leading-6 text-slate-600">
+          {isLoading ? 'Generating a summary…' : 'No summary is available for this email.'}
+        </p>
+      )}
+      {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+    </section>
   )
 }
 

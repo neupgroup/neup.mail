@@ -62,6 +62,8 @@ Fields:
 > sender_meta: jsonb, default: {};
 > receipent_meta: jsonb, default: {};
 > meta: jsonb, default: {};
+> summary: string, nullable;
+> truthful_score: int, nullable;
 > status: enum(opened, unopened), default: unopened;
 > mailer_identifier: string, unique;
 > received_at: timestamp, default: current_timestamp;

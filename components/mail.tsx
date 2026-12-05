@@ -42,6 +42,7 @@ const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 interface MailProps {
   activeAccount?: Account
   mails: MailType[]
+  selectedMailId?: string
   defaultLayout: number[] | undefined
   defaultCollapsed: boolean | undefined
   navCollapsedSize: number
@@ -50,18 +51,24 @@ interface MailProps {
 export function Mail({
   activeAccount,
   mails,
+  selectedMailId,
   defaultLayout = [22, 20, 58],
   defaultCollapsed = false,
   navCollapsedSize,
 }: MailProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
   const [activeCategory, setActiveCategory] = React.useState("primary")
-  const [mail] = useMail()
+  const [mail, setMail] = useMail()
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
   const unreadCount = React.useMemo(() => mails.filter((item) => !item.read).length, [mails])
   const updatesCount = React.useMemo(() => mails.filter((m) => m.labels.includes("updates")).length, [mails])
   const promotionsCount = React.useMemo(() => mails.filter((m) => m.labels.includes("promotions")).length, [mails])
+
+  // Keep the selected message state synchronized with the current mail route.
+  React.useEffect(() => {
+    setMail((current) => ({ ...current, selected: selectedMailId ?? null }))
+  }, [selectedMailId, setMail])
 
   // Read and update the selected category in the current page URL.
   React.useEffect(() => {
@@ -265,7 +272,7 @@ export function Mail({
                 <ResizableHandle className="w-px bg-border/70" />
                 <ResizablePanel defaultSize={defaultLayout[2]} minSize={38}>
                   <MailDisplay
-                    mail={mails.find((item) => item.id === mail.selected) || null}
+                    mail={mails.find((item) => item.id === (selectedMailId ?? mail.selected)) || null}
                   />
                 </ResizablePanel>
               </ResizablePanelGroup>

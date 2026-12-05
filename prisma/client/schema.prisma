@@ -95,6 +95,8 @@ model EmailMessage {
   senderMeta       Json               @default("{}") @map("sender_meta")
   recipientMeta    Json               @default("{}") @map("receipent_meta")
   meta             Json               @default("{}") @db.JsonB
+  summary          String?
+  truthfulScore    Int?               @map("truthful_score")
   status           EmailMessageStatus @default(unopened)
   mailerIdentifier String             @unique @map("mailer_identifier")
   receivedAt       DateTime           @default(now()) @map("received_at")

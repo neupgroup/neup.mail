@@ -10,6 +10,8 @@ export type Mail = {
   body: string
   attachments: unknown[]
   recipients: string[]
+  summary?: string | null
+  truthfulScore?: number | null
   senderImage?: string | null
 }
 

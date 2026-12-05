@@ -2,6 +2,7 @@
 
 import { format, formatDistanceToNow, isThisYear, isToday, isYesterday } from "date-fns"
 import { Paperclip, Star } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 import { cn } from "@/lib/utils"
 import { useMail } from "@/hooks/use-mail"
@@ -15,6 +16,7 @@ interface MailListProps {
 }
 
 export function MailList({ items }: MailListProps) {
+  const router = useRouter()
   const [mail, setMail] = useMail()
   const [openedMessageIds, setOpenedMessageIds] = useState<Set<string>>(() => new Set())
 
@@ -63,6 +65,7 @@ export function MailList({ items }: MailListProps) {
                 setOpenedMessageIds((current) => new Set(current).add(item.id))
                 void updateMessageReadStatus({ id: item.id, read: true })
               }
+              router.push(`/${encodeURIComponent(item.id)}`)
             }}
           >
             <Avatar className="h-8 w-8 shrink-0">

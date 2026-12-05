@@ -344,6 +344,8 @@ export async function getMails(): Promise<Mail[]> {
       labels: [],
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
+      summary: email.summary,
+      truthfulScore: email.truthfulScore,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
@@ -399,6 +401,8 @@ export async function getInboxMails(): Promise<Mail[]> {
       labels: [],
       attachments: email.attachments,
       recipients: readMetadataAddresses(email.recipientMeta),
+      summary: email.summary,
+      truthfulScore: email.truthfulScore,
       meta: email.meta,
       senderImage: readMetadataImage(email.senderMeta),
     };
@@ -489,6 +493,8 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
     labels: [],
     attachments: savedEmail.attachments,
     recipients: readMetadataAddresses(savedEmail.recipientMeta),
+    summary: savedEmail.summary,
+    truthfulScore: savedEmail.truthfulScore,
     meta: savedEmail.meta,
     senderImage: readMetadataImage(savedEmail.senderMeta),
   }, identities);

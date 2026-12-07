@@ -201,6 +201,17 @@ exports.Prisma.DraftEmailMessageScalarFieldEnum = {
   attachments: 'attachments'
 };
 
+exports.Prisma.EmailMessageUnacceptedScalarFieldEnum = {
+  id: 'id',
+  disposition: 'disposition',
+  summary: 'summary',
+  body: 'body',
+  fromAddress: 'fromAddress',
+  to: 'to',
+  reason: 'reason',
+  identifier: 'identifier'
+};
+
 exports.Prisma.MailboxScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -265,6 +276,11 @@ exports.EmailMessageStatus = exports.$Enums.EmailMessageStatus = {
   unopened: 'unopened'
 };
 
+exports.EmailMessageUnacceptedDisposition = exports.$Enums.EmailMessageUnacceptedDisposition = {
+  quarrantine: 'quarrantine',
+  reject: 'reject'
+};
+
 exports.Prisma.ModelName = {
   ConnectedAccount: 'ConnectedAccount',
   Account: 'Account',
@@ -274,6 +290,7 @@ exports.Prisma.ModelName = {
   EmailAddress: 'EmailAddress',
   EmailMessage: 'EmailMessage',
   DraftEmailMessage: 'DraftEmailMessage',
+  EmailMessageUnaccepted: 'EmailMessageUnaccepted',
   Mailbox: 'Mailbox',
   MailBody: 'MailBody',
   SmtpAccount: 'SmtpAccount'

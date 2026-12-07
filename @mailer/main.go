@@ -33,6 +33,8 @@ type config struct {
 	logSendURL          string
 	logCancelURL        string
 	mailReceiveURL      string
+	unacceptedMailURL   string
+	appBaseURL          string
 	mailReceiveKey      string
 	emailQueueDir       string
 	apiToken            string
@@ -125,6 +127,7 @@ type mailerLogCancelRequest struct {
 }
 
 type queuedEmail struct {
+	ID           string    `json:"id"`
 	MailboxEmail string    `json:"mailboxEmail"`
 	From         string    `json:"from"`
 	To           []string  `json:"to"`
@@ -133,6 +136,18 @@ type queuedEmail struct {
 	ReceivedAt   time.Time `json:"receivedAt"`
 	Status       string    `json:"status"`
 	Disposition  string    `json:"disposition"`
+	Reason       string    `json:"reason,omitempty"`
+	Summary      string    `json:"summary,omitempty"`
+}
+
+type unacceptedEmailRequest struct {
+	Identifier  string   `json:"identifier"`
+	Disposition string   `json:"disposition"`
+	Summary     string   `json:"summary"`
+	Body        string   `json:"body"`
+	From        string   `json:"from"`
+	To          []string `json:"to"`
+	Reason      string   `json:"reason"`
 }
 
 type pendingEmail struct {
@@ -173,18 +188,21 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", srv.health)
 	mux.HandleFunc("GET /v1/messages", srv.auth(srv.listMessages))
-	mux.HandleFunc("POST /emails", srv.auth(srv.sendMessage))
-	mux.HandleFunc("GET /emails", srv.auth(srv.listPendingEmails))
-	mux.HandleFunc("GET /emails/{identifier}", srv.auth(srv.getPendingEmail))
-	mux.HandleFunc("DELETE /emails/{identifier}", srv.auth(srv.deletePendingEmail))
-	mux.HandleFunc("POST /bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
-	mux.HandleFunc("GET /bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
-	mux.HandleFunc("GET /bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
-	mux.HandleFunc("DELETE /bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.deletePendingEmail))
-	mux.HandleFunc("POST /mail/bridge/api.v1/mailer/emails", srv.auth(srv.sendMessage))
-	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails", srv.auth(srv.listPendingEmails))
-	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.getPendingEmail))
-	mux.HandleFunc("DELETE /mail/bridge/api.v1/mailer/emails/{identifier}", srv.auth(srv.deletePendingEmail))
+	mux.HandleFunc("POST /mails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /mails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /mails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /mails/{identifier}", srv.auth(srv.deletePendingEmail))
+	mux.HandleFunc("POST /bridge/api.v1/mailer/mails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /bridge/api.v1/mailer/mails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /bridge/api.v1/mailer/mails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /bridge/api.v1/mailer/mails/{identifier}", srv.auth(srv.deletePendingEmail))
+	mux.HandleFunc("POST /mail/bridge/api.v1/mailer/mails", srv.auth(srv.sendMessage))
+	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/mails", srv.auth(srv.listPendingEmails))
+	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/mails/{identifier}", srv.auth(srv.getPendingEmail))
+	mux.HandleFunc("DELETE /mail/bridge/api.v1/mailer/mails/{identifier}", srv.auth(srv.deletePendingEmail))
+	mux.HandleFunc("GET /mails/unaccepted/{disposition}", srv.auth(srv.listUnacceptedEmails))
+	mux.HandleFunc("GET /bridge/api.v1/mailer/mails/unaccepted/{disposition}", srv.auth(srv.listUnacceptedEmails))
+	mux.HandleFunc("GET /mail/bridge/api.v1/mailer/mails/unaccepted/{disposition}", srv.auth(srv.listUnacceptedEmails))
 
 	httpServer := &http.Server{
 		Addr:         cfg.addr,
@@ -272,6 +290,7 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 				writeSMTPResponse(conn, "550 invalid message")
 				continue
 			}
+			message.From, message.To = from, recipients
 			decision, err := evaluateDMARC(context.Background(), peerIP, from, raw)
 			if err != nil {
 				decision.Disposition = "defer"
@@ -281,7 +300,14 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 				from, recipients = "", nil
 				continue
 			}
+			message.Reason = decision.Reason
 			if decision.Disposition == "reject" {
+				message.Disposition = "reject"
+				if err := s.saveUnacceptedEmail(message, "reject", message.Reason); err != nil {
+					log.Printf("save rejected email failed: %v", err)
+					writeSMTPResponse(conn, "451 temporary delivery failure")
+					return
+				}
 				writeSMTPResponse(conn, "550 5.7.1 message rejected by sender domain DMARC policy")
 				from, recipients = "", nil
 				continue
@@ -327,7 +353,7 @@ func smtpPeerIP(address net.Addr) net.IP {
 	return net.ParseIP(host)
 }
 
-type dmarcDecision struct{ Disposition string }
+type dmarcDecision struct{ Disposition, Reason string }
 
 // evaluateDMARC applies a published reject policy only when aligned SPF and DKIM both fail.
 func evaluateDMARC(ctx context.Context, ip net.IP, envelopeFrom string, raw []byte) (dmarcDecision, error) {
@@ -380,9 +406,9 @@ func evaluateDMARC(ctx context.Context, ip net.IP, envelopeFrom string, raw []by
 	}
 	switch policyDisposition {
 	case "reject":
-		return dmarcDecision{Disposition: "reject"}, nil
+		return dmarcDecision{Disposition: "reject", Reason: "DMARC policy p=reject; aligned SPF and DKIM both failed."}, nil
 	case "quarantine":
-		return dmarcDecision{Disposition: "quarrantine"}, nil
+		return dmarcDecision{Disposition: "quarrantine", Reason: "DMARC policy p=quarantine; aligned SPF and DKIM both failed."}, nil
 	default:
 		return dmarcDecision{Disposition: "accept"}, nil
 	}
@@ -512,7 +538,9 @@ func loadConfig() config {
 		logReceiveURL:       env("MAILER_LOG_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts"),
 		logSendURL:          env("MAILER_LOG_SEND_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts"),
 		logCancelURL:        env("MAILER_LOG_CANCEL_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts"),
-		mailReceiveURL:      env("MAILER_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mail"),
+		mailReceiveURL:      env("MAILER_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/mails"),
+		unacceptedMailURL:   env("MAILER_UNACCEPTED_URL", "https://neupgroup.com/mail/bridge/api.v1/mails/unaccepted"),
+		appBaseURL:          strings.TrimRight(env("MAILER_APP_BASE_URL", "https://neupgroup.com/mail"), "/"),
 		mailReceiveKey:      os.Getenv("MAILER_RECEIVE_PRIVATE_KEY"),
 		emailQueueDir:       env("MAILER_EMAIL_QUEUE_DIR", "emails"),
 		apiToken:            os.Getenv("MAILER_API_TOKEN"),
@@ -562,7 +590,11 @@ func (s *server) deliverOrQueue(message receiver.Message) (receiveDeliveryResult
 		queued.Disposition = "accept"
 	}
 	if queued.Disposition == "quarrantine" {
-		if err := s.saveQueuedEmail(queued); err != nil {
+		reason := message.Reason
+		if reason == "" {
+			reason = "DMARC policy requested quarantine."
+		}
+		if err := s.saveUnacceptedEmail(message, "quarrantine", reason); err != nil {
 			return receiveDeliveryResult{}, fmt.Errorf("save quarantined email: %w", err)
 		}
 		return receiveDeliveryResult{Status: "pending"}, nil
@@ -583,6 +615,105 @@ func (s *server) deliverOrQueue(message receiver.Message) (receiveDeliveryResult
 		return receiveDeliveryResult{}, queueErr
 	}
 	return receiveDeliveryResult{Status: "pending"}, nil
+}
+
+// saveUnacceptedEmail stores unaccepted messages on disk before forwarding them to the app.
+func (s *server) saveUnacceptedEmail(message receiver.Message, disposition, reason string) error {
+	identifier := message.ID
+	if identifier == "" {
+		identifier = fmt.Sprintf("smtp-%d", time.Now().UnixNano())
+	}
+	queued := queuedEmail{ID: identifier, From: message.From, To: message.To, Subject: message.Subject, Summary: message.Subject, Body: message.Text, ReceivedAt: message.Date, Disposition: disposition, Reason: reason}
+	directory := filepath.Join(s.cfg.emailQueueDir, unacceptedDirectoryName(disposition))
+	if err := os.MkdirAll(directory, 0o700); err != nil {
+		return err
+	}
+	path := filepath.Join(directory, unacceptedQueueFilename(queued))
+	if _, err := os.Stat(path); err == nil {
+		return s.deliverUnacceptedEmail(path, queued)
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	payload, err := json.MarshalIndent(queued, "", "  ")
+	if err != nil {
+		return err
+	}
+	temporary, err := os.CreateTemp(directory, ".pending-*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(temporary.Name())
+	if err := temporary.Chmod(0o600); err != nil {
+		_ = temporary.Close()
+		return err
+	}
+	if _, err := temporary.Write(payload); err != nil {
+		_ = temporary.Close()
+		return err
+	}
+	if err := temporary.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(temporary.Name(), path); err != nil {
+		return err
+	}
+	if err := s.deliverUnacceptedEmail(path, queued); err != nil {
+		log.Printf("deliver %s email to app failed; keeping queue file: %v", disposition, err)
+	}
+	return nil
+}
+
+// unacceptedQueueFilename returns the stable queue file name for an unaccepted message.
+func unacceptedQueueFilename(email queuedEmail) string {
+	stamp := email.ReceivedAt
+	if stamp.IsZero() {
+		stamp = time.Now()
+	}
+	return fmt.Sprintf("%s-%s.txt", stamp.UTC().Format("20060102T150405.000000000Z"), safeEmailFilename(email.ID))
+}
+
+// unacceptedDirectoryName maps mail protocol dispositions to the queue folder names.
+func unacceptedDirectoryName(disposition string) string {
+	if disposition == "quarrantine" {
+		return "quarantined"
+	}
+	return "rejected"
+}
+
+// deliverUnacceptedEmail retries storage at the app and keeps the queue file unless acknowledged.
+func (s *server) deliverUnacceptedEmail(path string, email queuedEmail) error {
+	if strings.TrimSpace(s.cfg.mailReceiveKey) == "" {
+		return errors.New("MAILER_RECEIVE_PRIVATE_KEY is not configured")
+	}
+	payload, err := json.Marshal(unacceptedEmailRequest{Identifier: email.ID, Disposition: email.Disposition, Summary: email.Summary, Body: email.Body, From: email.From, To: email.To, Reason: email.Reason})
+	if err != nil {
+		return err
+	}
+	request, err := http.NewRequest(http.MethodPost, s.cfg.unacceptedMailURL, bytes.NewReader(payload))
+	if err != nil {
+		return err
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("Authorization", "Bearer "+s.cfg.mailReceiveKey)
+	response, err := (&http.Client{Timeout: 15 * time.Second}).Do(request)
+	if err != nil {
+		return err
+	}
+	defer response.Body.Close()
+	var result struct {
+		Status string `json:"status"`
+	}
+	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
+		return err
+	}
+	if response.StatusCode < 200 || response.StatusCode >= 300 || result.Status != "success" {
+		return fmt.Errorf("unaccepted email persistence returned %s", response.Status)
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return nil
 }
 
 // postReceivedEmail sends one message and reads the application's delivery decision.
@@ -699,6 +830,8 @@ func (s *server) retryQueuedEmails() {
 
 // processQueuedEmails delivers queued files and removes files only after acknowledgement.
 func (s *server) processQueuedEmails() {
+	s.processUnacceptedQueue("quarrantine")
+	s.processUnacceptedQueue("reject")
 	entries, err := os.ReadDir(s.cfg.emailQueueDir)
 	if errors.Is(err, os.ErrNotExist) {
 		return
@@ -739,6 +872,41 @@ func (s *server) processQueuedEmails() {
 			if err := os.Remove(path); err != nil {
 				log.Printf("remove delivered email %s failed: %v", entry.Name(), err)
 			}
+		}
+	}
+}
+
+// processUnacceptedQueue retries persistence for messages held in a disposition-specific directory.
+func (s *server) processUnacceptedQueue(disposition string) {
+	directory := filepath.Join(s.cfg.emailQueueDir, unacceptedDirectoryName(disposition))
+	entries, err := os.ReadDir(directory)
+	if errors.Is(err, os.ErrNotExist) {
+		return
+	}
+	if err != nil {
+		log.Printf("read %s email queue failed: %v", disposition, err)
+		return
+	}
+	for _, entry := range entries {
+		if entry.IsDir() || filepath.Ext(entry.Name()) != ".txt" {
+			continue
+		}
+		path := filepath.Join(directory, entry.Name())
+		payload, err := os.ReadFile(path)
+		if err != nil {
+			log.Printf("read unaccepted email %s failed: %v", entry.Name(), err)
+			continue
+		}
+		var email queuedEmail
+		if err := json.Unmarshal(payload, &email); err != nil {
+			log.Printf("decode unaccepted email %s failed: %v", entry.Name(), err)
+			continue
+		}
+		if email.Summary == "" {
+			email.Summary = email.Subject
+		}
+		if err := s.deliverUnacceptedEmail(path, email); err != nil {
+			log.Printf("retry unaccepted email %s failed: %v", entry.Name(), err)
 		}
 	}
 }
@@ -958,6 +1126,33 @@ func (s *server) listPendingEmails(w http.ResponseWriter, r *http.Request) {
 		filtered = append(filtered, email)
 	}
 	writeJSON(w, http.StatusOK, apiEnvelope{Status: true, Result: filtered})
+}
+
+// listUnacceptedEmails returns stored messages for one validated unaccepted disposition.
+func (s *server) listUnacceptedEmails(w http.ResponseWriter, r *http.Request) {
+	disposition := r.PathValue("disposition")
+	if disposition != "rejected" && disposition != "quarantined" {
+		writeAPIError(w, http.StatusBadRequest, "invaliddisposition", "Disposition must be rejected or quarantined.")
+		return
+	}
+	request, err := http.NewRequestWithContext(r.Context(), http.MethodGet, s.cfg.appBaseURL+"/bridge/api.v1/mails/unaccepted/"+disposition, nil)
+	if err != nil {
+		writeAPIError(w, http.StatusBadGateway, "fetchfailed", "Unaccepted emails could not be fetched from the application.")
+		return
+	}
+	request.Header.Set("Accept", "application/json")
+	request.Header.Set("Authorization", "Bearer "+s.cfg.mailReceiveKey)
+	response, err := (&http.Client{Timeout: 15 * time.Second}).Do(request)
+	if err != nil {
+		writeAPIError(w, http.StatusBadGateway, "fetchfailed", "Unaccepted emails could not be fetched from the application.")
+		return
+	}
+	defer response.Body.Close()
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	if _, err := io.Copy(w, io.LimitReader(response.Body, 10<<20)); err != nil {
+		log.Printf("write unaccepted email response failed: %v", err)
+	}
 }
 
 // getPendingEmail returns one pending email file by its filename identifier.

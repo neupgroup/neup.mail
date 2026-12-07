@@ -21,6 +21,40 @@ export type LogReceiveInput = {
   disposition?: "accept" | "quarrantine" | "reject" | "defer";
 };
 
+export type LogUnacceptedMailInput = {
+  identifier: string;
+  disposition: "quarrantine" | "reject";
+  summary: string;
+  body: string;
+  from: string;
+  to: string[];
+  reason: string;
+};
+
+// logUnacceptedMail stores quarantined and rejected messages outside inbox mail.
+export async function logUnacceptedMail(input: LogUnacceptedMailInput) {
+  return prisma.emailMessageUnaccepted.upsert({
+    where: { identifier: input.identifier },
+    create: {
+      identifier: input.identifier,
+      disposition: input.disposition,
+      summary: input.summary,
+      body: input.body,
+      fromAddress: input.from,
+      to: input.to,
+      reason: input.reason.slice(0, 128),
+    },
+    update: {
+      disposition: input.disposition,
+      summary: input.summary,
+      body: input.body,
+      fromAddress: input.from,
+      to: input.to,
+      reason: input.reason.slice(0, 128),
+    },
+  });
+}
+
 // Payload persisted for an email sent through the Next.js SMTP service.
 // Stored as mailbody.direction="sent" and mailbody.folder="sent".
 export type LogSendInput = {

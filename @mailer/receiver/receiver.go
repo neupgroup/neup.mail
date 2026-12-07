@@ -37,6 +37,7 @@ type Message struct {
 	Read        bool      `json:"read"`
 	Labels      []string  `json:"labels"`
 	Disposition string    `json:"disposition,omitempty"`
+	Reason      string    `json:"reason,omitempty"`
 }
 
 // ParseRaw parses an RFC 5322 message received over SMTP.

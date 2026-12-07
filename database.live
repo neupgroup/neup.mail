@@ -84,6 +84,17 @@ Fields:
 > body: string, default: '';
 > attachments: jsonb, default: [];
 
+Table: emails_messages_unaccepted, Model: EmailMessageUnaccepted
+Fields:
+> id: uuid, default: gen_random_uuid();
+> disposition: enum(quarrantine, reject);
+> summary: string;
+> body: text;
+> from: string;
+> to: string array;
+> reason: varchar(128);
+> identifier: string, unique;
+
 Table: mailbox, Model: Mailbox
 Fields:
 > id: string, cuid;

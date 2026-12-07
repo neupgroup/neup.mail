@@ -40,6 +40,8 @@ MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceiv
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
 MAILER_LOG_CANCEL_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts
 MAILER_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mail
+MAILER_UNACCEPTED_URL=https://neupgroup.com/mail/bridge/api.v1/mails/unaccepted
+MAILER_APP_BASE_URL=https://neupgroup.com/mail
 MAILER_RECEIVE_PRIVATE_KEY=
 MAILER_EMAIL_QUEUE_DIR=emails
 MAILER_API_TOKEN=
@@ -89,25 +91,27 @@ Fetches messages from the configured IMAP mailbox and returns them as JSON.
 ### Pending Emails
 
 ```http
-GET /emails
-GET /emails?from=2026-12-01T00:00:00Z&to=2026-12-03T23:59:59Z%3D<identifier>
-GET /emails?from=2026-12-01T00:00:00Z
-GET /emails?to=2026-12-03T23:59:59Z%3D<identifier>
-GET /emails/<identifier>
+GET /mails
+GET /mails?from=2026-12-01T00:00:00Z&to=2026-12-03T23:59:59Z%3D<identifier>
+GET /mails?from=2026-12-01T00:00:00Z
+GET /mails?to=2026-12-03T23:59:59Z%3D<identifier>
+GET /mails/<identifier>
+GET /mails/unaccepted/rejected
+GET /mails/unaccepted/quarantined
 ```
 
-When deployed behind the Neup.Mail base path, the same list and send handlers are also available at `/mail/bridge/api.v1/mailer/emails` and `/bridge/api.v1/mailer/emails`, with the identifier appended for one email. This supports proxies that preserve or strip `/mail` before forwarding.
+When deployed behind the Neup.Mail base path, the same handlers are available at `/mail/bridge/api.v1/mailer/mails` and `/bridge/api.v1/mailer/mails`, with the identifier appended for one mail. Unaccepted records are available at `/mail/bridge/api.v1/mailer/mails/unaccepted/rejected` and `/mail/bridge/api.v1/mailer/mails/unaccepted/quarantined`; the Go mailer fetches these from the Next.js app using `MAILER_APP_BASE_URL` and `MAILER_RECEIVE_PRIVATE_KEY`.
 
-These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`. `DELETE /bridge/api.v1/mailer/emails/{identifier}` removes a queue item after the Next.js app has saved it to the database. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/emails` and removes each item from the mailer after its database save succeeds.
+These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`. `DELETE /bridge/api.v1/mailer/mails/{identifier}` removes a queue item after the Next.js app has saved it to the database. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/mails` and removes each item from the mailer after its database save succeeds.
 
 Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.
 
-The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Queue JSON and app records use `accept` for accepted mail and `quarrantine` for mail held for later processing under DMARC quarantine policy. `reject` is a permanent SMTP rejection; `defer` is used when a temporary verification problem requires the sending server to retry. Rejected and deferred messages are not queued or delivered to the application.
+The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Quarantined and rejected messages are queued under `MAILER_EMAIL_QUEUE_DIR/quarantined` and `MAILER_EMAIL_QUEUE_DIR/rejected`, then saved to `emails_messages_unaccepted` through `/bridge/api.v1/mails/unaccepted`. Queue files are removed after the app acknowledges persistence. These records are separate from inbox, sent, and spam messages. `reject` is still refused during SMTP; `defer` asks the sending server to retry and is not stored.
 
 ### Send Message
 
 ```http
-POST /emails
+POST /mails
 Content-Type: application/json
 ```
 

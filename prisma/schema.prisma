@@ -131,6 +131,24 @@ model DraftEmailMessage {
   @@map("draft_email_messages")
 }
 
+enum EmailMessageUnacceptedDisposition {
+  quarrantine
+  reject
+}
+
+model EmailMessageUnaccepted {
+  id          String                           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  disposition EmailMessageUnacceptedDisposition
+  summary     String
+  body        String                           @db.Text
+  fromAddress String                           @map("from")
+  to          String[]
+  reason      String                           @db.VarChar(128)
+  identifier  String                           @unique
+
+  @@map("emails_messages_unaccepted")
+}
+
 model Mailbox {
   id           String        @id @default(cuid())
   email        String

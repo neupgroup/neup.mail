@@ -9,7 +9,7 @@ import { renderInboundMailBody } from "@/lib/inbound-mail";
 import { getSpamAssessment, type SpamAssessment } from "@/lib/spam-likeliness";
 
 const mailerBaseUrl = (process.env.MAILER_BASE_URL ?? "https://neupgroup.com/mail").replace(/\/+$/, "");
-const mailerEmailsPath = "/bridge/api.v1/mailer/emails";
+const mailerEmailsPath = "/bridge/api.v1/mailer/mails";
 const mailerApiToken = process.env.MAILER_API_TOKEN;
 
 type Account = {

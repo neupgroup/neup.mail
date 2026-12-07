@@ -15,57 +15,62 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model ConnectedAccount
- * 
+ *
  */
 export type ConnectedAccount = $Result.DefaultSelection<Prisma.$ConnectedAccountPayload>
 /**
  * Model Account
- * 
+ *
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
  * Model Identity
- * 
+ *
  */
 export type Identity = $Result.DefaultSelection<Prisma.$IdentityPayload>
 /**
  * Model OrganizationIdentity
- * 
+ *
  */
 export type OrganizationIdentity = $Result.DefaultSelection<Prisma.$OrganizationIdentityPayload>
 /**
  * Model Domain
- * 
+ *
  */
 export type Domain = $Result.DefaultSelection<Prisma.$DomainPayload>
 /**
  * Model EmailAddress
- * 
+ *
  */
 export type EmailAddress = $Result.DefaultSelection<Prisma.$EmailAddressPayload>
 /**
  * Model EmailMessage
- * 
+ *
  */
 export type EmailMessage = $Result.DefaultSelection<Prisma.$EmailMessagePayload>
 /**
  * Model DraftEmailMessage
- * 
+ *
  */
 export type DraftEmailMessage = $Result.DefaultSelection<Prisma.$DraftEmailMessagePayload>
 /**
+ * Model EmailMessageUnaccepted
+ *
+ */
+export type EmailMessageUnaccepted = $Result.DefaultSelection<Prisma.$EmailMessageUnacceptedPayload>
+/**
  * Model Mailbox
- * 
+ *
  */
 export type Mailbox = $Result.DefaultSelection<Prisma.$MailboxPayload>
 /**
  * Model MailBody
- * 
+ *
  */
 export type MailBody = $Result.DefaultSelection<Prisma.$MailBodyPayload>
 /**
  * Model SmtpAccount
- * 
+ *
  */
 export type SmtpAccount = $Result.DefaultSelection<Prisma.$SmtpAccountPayload>
 
@@ -88,6 +93,14 @@ export const EmailMessageDirection: {
 
 export type EmailMessageDirection = (typeof EmailMessageDirection)[keyof typeof EmailMessageDirection]
 
+
+export const EmailMessageUnacceptedDisposition: {
+  quarrantine: 'quarrantine',
+  reject: 'reject'
+};
+
+export type EmailMessageUnacceptedDisposition = (typeof EmailMessageUnacceptedDisposition)[keyof typeof EmailMessageUnacceptedDisposition]
+
 }
 
 export type EmailMessageStatus = $Enums.EmailMessageStatus
@@ -97,6 +110,10 @@ export const EmailMessageStatus: typeof $Enums.EmailMessageStatus
 export type EmailMessageDirection = $Enums.EmailMessageDirection
 
 export const EmailMessageDirection: typeof $Enums.EmailMessageDirection
+
+export type EmailMessageUnacceptedDisposition = $Enums.EmailMessageUnacceptedDisposition
+
+export const EmailMessageUnacceptedDisposition: typeof $Enums.EmailMessageUnacceptedDisposition
 
 /**
  * ##  Prisma Client ʲˢ
@@ -208,7 +225,7 @@ export class PrismaClient<
    *   prisma.user.create({ data: { name: 'Alice' } }),
    * ])
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
@@ -298,6 +315,16 @@ export class PrismaClient<
     * ```
     */
   get draftEmailMessage(): Prisma.DraftEmailMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.emailMessageUnaccepted`: Exposes CRUD operations for the **EmailMessageUnaccepted** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmailMessageUnaccepteds
+    * const emailMessageUnaccepteds = await prisma.emailMessageUnaccepted.findMany()
+    * ```
+    */
+  get emailMessageUnaccepted(): Prisma.EmailMessageUnacceptedDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mailbox`: Exposes CRUD operations for the **Mailbox** model.
@@ -783,6 +810,7 @@ export namespace Prisma {
     EmailAddress: 'EmailAddress',
     EmailMessage: 'EmailMessage',
     DraftEmailMessage: 'DraftEmailMessage',
+    EmailMessageUnaccepted: 'EmailMessageUnaccepted',
     Mailbox: 'Mailbox',
     MailBody: 'MailBody',
     SmtpAccount: 'SmtpAccount'
@@ -801,7 +829,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "connectedAccount" | "account" | "identity" | "organizationIdentity" | "domain" | "emailAddress" | "emailMessage" | "draftEmailMessage" | "mailbox" | "mailBody" | "smtpAccount"
+      modelProps: "connectedAccount" | "account" | "identity" | "organizationIdentity" | "domain" | "emailAddress" | "emailMessage" | "draftEmailMessage" | "emailMessageUnaccepted" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1397,6 +1425,80 @@ export namespace Prisma {
           }
         }
       }
+      EmailMessageUnaccepted: {
+        payload: Prisma.$EmailMessageUnacceptedPayload<ExtArgs>
+        fields: Prisma.EmailMessageUnacceptedFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmailMessageUnacceptedFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmailMessageUnacceptedFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          findFirst: {
+            args: Prisma.EmailMessageUnacceptedFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmailMessageUnacceptedFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          findMany: {
+            args: Prisma.EmailMessageUnacceptedFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>[]
+          }
+          create: {
+            args: Prisma.EmailMessageUnacceptedCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          createMany: {
+            args: Prisma.EmailMessageUnacceptedCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmailMessageUnacceptedCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>[]
+          }
+          delete: {
+            args: Prisma.EmailMessageUnacceptedDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          update: {
+            args: Prisma.EmailMessageUnacceptedUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          deleteMany: {
+            args: Prisma.EmailMessageUnacceptedDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmailMessageUnacceptedUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmailMessageUnacceptedUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>[]
+          }
+          upsert: {
+            args: Prisma.EmailMessageUnacceptedUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailMessageUnacceptedPayload>
+          }
+          aggregate: {
+            args: Prisma.EmailMessageUnacceptedAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmailMessageUnaccepted>
+          }
+          groupBy: {
+            args: Prisma.EmailMessageUnacceptedGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmailMessageUnacceptedGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmailMessageUnacceptedCountArgs<ExtArgs>
+            result: $Utils.Optional<EmailMessageUnacceptedCountAggregateOutputType> | number
+          }
+        }
+      }
       Mailbox: {
         payload: Prisma.$MailboxPayload<ExtArgs>
         fields: Prisma.MailboxFieldRefs
@@ -1656,7 +1758,7 @@ export namespace Prisma {
      * ```
      * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
-     * 
+     *
      * // Emit as events only
      * log: [
      *   { emit: 'event', level: 'query' },
@@ -1664,14 +1766,14 @@ export namespace Prisma {
      *   { emit: 'event', level: 'warn' }
      *   { emit: 'event', level: 'error' }
      * ]
-     * 
+     *
      * / Emit as events and log to stdout
      * og: [
      *  { emit: 'stdout', level: 'query' },
      *  { emit: 'stdout', level: 'info' },
      *  { emit: 'stdout', level: 'warn' }
      *  { emit: 'stdout', level: 'error' }
-     * 
+     *
      * ```
      * Read more in our [docs](https://pris.ly/d/logging).
      */
@@ -1688,16 +1790,16 @@ export namespace Prisma {
     }
     /**
      * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
-     * 
+     *
      * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
-     * 
+     *
      * Learn more: https://pris.ly/d/driver-adapters
-     * 
+     *
      * @example
      * ```ts
      * import { PrismaPg } from '@prisma/adapter-pg'
      * import { PrismaClient } from './generated/prisma/client'
-     * 
+     *
      * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
      * const prisma = new PrismaClient({ adapter })
      * ```
@@ -1705,13 +1807,13 @@ export namespace Prisma {
     adapter?: runtime.SqlDriverAdapterFactory
     /**
      * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
-     * 
+     *
      * Learn more: https://pris.ly/d/accelerate
      */
     accelerateUrl?: string
     /**
      * Global configuration for omitting model fields by default.
-     * 
+     *
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1727,7 +1829,7 @@ export namespace Prisma {
     /**
      * SQL commenter plugins that add metadata to SQL queries as comments.
      * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
-     * 
+     *
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -1750,6 +1852,7 @@ export namespace Prisma {
     emailAddress?: EmailAddressOmit
     emailMessage?: EmailMessageOmit
     draftEmailMessage?: DraftEmailMessageOmit
+    emailMessageUnaccepted?: EmailMessageUnacceptedOmit
     mailbox?: MailboxOmit
     mailBody?: MailBodyOmit
     smtpAccount?: SmtpAccountOmit
@@ -2122,43 +2225,43 @@ export namespace Prisma {
     where?: ConnectedAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ConnectedAccounts to fetch.
      */
     orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ConnectedAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ConnectedAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ConnectedAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ConnectedAccounts
     **/
     _count?: true | ConnectedAccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ConnectedAccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ConnectedAccountMaxAggregateInputType
@@ -2365,13 +2468,13 @@ export namespace Prisma {
      * @example
      * // Get all ConnectedAccounts
      * const connectedAccounts = await prisma.connectedAccount.findMany()
-     * 
+     *
      * // Get first 10 ConnectedAccounts
      * const connectedAccounts = await prisma.connectedAccount.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const connectedAccountWithIdOnly = await prisma.connectedAccount.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ConnectedAccountFindManyArgs>(args?: SelectSubset<T, ConnectedAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -2385,7 +2488,7 @@ export namespace Prisma {
      *     // ... data to create a ConnectedAccount
      *   }
      * })
-     * 
+     *
      */
     create<T extends ConnectedAccountCreateArgs>(args: SelectSubset<T, ConnectedAccountCreateArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2399,7 +2502,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ConnectedAccountCreateManyArgs>(args?: SelectSubset<T, ConnectedAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2413,7 +2516,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ConnectedAccounts and only return the `id`
      * const connectedAccountWithIdOnly = await prisma.connectedAccount.createManyAndReturn({
      *   select: { id: true },
@@ -2423,7 +2526,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ConnectedAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, ConnectedAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -2437,7 +2540,7 @@ export namespace Prisma {
      *     // ... filter to delete one ConnectedAccount
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ConnectedAccountDeleteArgs>(args: SelectSubset<T, ConnectedAccountDeleteArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2454,7 +2557,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ConnectedAccountUpdateArgs>(args: SelectSubset<T, ConnectedAccountUpdateArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -2468,7 +2571,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ConnectedAccountDeleteManyArgs>(args?: SelectSubset<T, ConnectedAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2487,7 +2590,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ConnectedAccountUpdateManyArgs>(args: SelectSubset<T, ConnectedAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -2504,7 +2607,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ConnectedAccounts and only return the `id`
      * const connectedAccountWithIdOnly = await prisma.connectedAccount.updateManyAndReturn({
      *   select: { id: true },
@@ -2517,7 +2620,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ConnectedAccountUpdateManyAndReturnArgs>(args: SelectSubset<T, ConnectedAccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -2606,7 +2709,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ConnectedAccountGroupByArgs,
@@ -2720,7 +2823,7 @@ export namespace Prisma {
     readonly lastSynced: FieldRef<"ConnectedAccount", 'DateTime'>
     readonly status: FieldRef<"ConnectedAccount", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -2789,31 +2892,31 @@ export namespace Prisma {
     where?: ConnectedAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ConnectedAccounts to fetch.
      */
     orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ConnectedAccounts.
      */
     cursor?: ConnectedAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ConnectedAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ConnectedAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ConnectedAccounts.
      */
     distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
@@ -2841,31 +2944,31 @@ export namespace Prisma {
     where?: ConnectedAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ConnectedAccounts to fetch.
      */
     orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ConnectedAccounts.
      */
     cursor?: ConnectedAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ConnectedAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ConnectedAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ConnectedAccounts.
      */
     distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
@@ -2893,31 +2996,31 @@ export namespace Prisma {
     where?: ConnectedAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ConnectedAccounts to fetch.
      */
     orderBy?: ConnectedAccountOrderByWithRelationInput | ConnectedAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ConnectedAccounts.
      */
     cursor?: ConnectedAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ConnectedAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ConnectedAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ConnectedAccounts.
      */
     distinct?: ConnectedAccountScalarFieldEnum | ConnectedAccountScalarFieldEnum[]
@@ -3246,43 +3349,43 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Accounts
     **/
     _count?: true | AccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AccountMaxAggregateInputType
@@ -3468,13 +3571,13 @@ export namespace Prisma {
      * @example
      * // Get all Accounts
      * const accounts = await prisma.account.findMany()
-     * 
+     *
      * // Get first 10 Accounts
      * const accounts = await prisma.account.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -3488,7 +3591,7 @@ export namespace Prisma {
      *     // ... data to create a Account
      *   }
      * })
-     * 
+     *
      */
     create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3502,7 +3605,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AccountCreateManyArgs>(args?: SelectSubset<T, AccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3516,7 +3619,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.createManyAndReturn({
      *   select: { id: true },
@@ -3526,7 +3629,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -3540,7 +3643,7 @@ export namespace Prisma {
      *     // ... filter to delete one Account
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3557,7 +3660,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3571,7 +3674,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AccountDeleteManyArgs>(args?: SelectSubset<T, AccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3590,7 +3693,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AccountUpdateManyArgs>(args: SelectSubset<T, AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3607,7 +3710,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
      *   select: { id: true },
@@ -3620,7 +3723,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -3709,7 +3812,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AccountGroupByArgs,
@@ -3819,7 +3922,7 @@ export namespace Prisma {
     readonly neupid: FieldRef<"Account", 'String'>
     readonly status: FieldRef<"Account", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -3888,31 +3991,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -3940,31 +4043,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -3992,31 +4095,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -4325,43 +4428,43 @@ export namespace Prisma {
     where?: IdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Identities to fetch.
      */
     orderBy?: IdentityOrderByWithRelationInput | IdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: IdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Identities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Identities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Identities
     **/
     _count?: true | IdentityCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: IdentityMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: IdentityMaxAggregateInputType
@@ -4563,13 +4666,13 @@ export namespace Prisma {
      * @example
      * // Get all Identities
      * const identities = await prisma.identity.findMany()
-     * 
+     *
      * // Get first 10 Identities
      * const identities = await prisma.identity.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const identityWithIdOnly = await prisma.identity.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends IdentityFindManyArgs>(args?: SelectSubset<T, IdentityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -4583,7 +4686,7 @@ export namespace Prisma {
      *     // ... data to create a Identity
      *   }
      * })
-     * 
+     *
      */
     create<T extends IdentityCreateArgs>(args: SelectSubset<T, IdentityCreateArgs<ExtArgs>>): Prisma__IdentityClient<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4597,7 +4700,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends IdentityCreateManyArgs>(args?: SelectSubset<T, IdentityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4611,7 +4714,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Identities and only return the `id`
      * const identityWithIdOnly = await prisma.identity.createManyAndReturn({
      *   select: { id: true },
@@ -4621,7 +4724,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends IdentityCreateManyAndReturnArgs>(args?: SelectSubset<T, IdentityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -4635,7 +4738,7 @@ export namespace Prisma {
      *     // ... filter to delete one Identity
      *   }
      * })
-     * 
+     *
      */
     delete<T extends IdentityDeleteArgs>(args: SelectSubset<T, IdentityDeleteArgs<ExtArgs>>): Prisma__IdentityClient<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4652,7 +4755,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends IdentityUpdateArgs>(args: SelectSubset<T, IdentityUpdateArgs<ExtArgs>>): Prisma__IdentityClient<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -4666,7 +4769,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends IdentityDeleteManyArgs>(args?: SelectSubset<T, IdentityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4685,7 +4788,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends IdentityUpdateManyArgs>(args: SelectSubset<T, IdentityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -4702,7 +4805,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Identities and only return the `id`
      * const identityWithIdOnly = await prisma.identity.updateManyAndReturn({
      *   select: { id: true },
@@ -4715,7 +4818,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends IdentityUpdateManyAndReturnArgs>(args: SelectSubset<T, IdentityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -4804,7 +4907,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends IdentityGroupByArgs,
@@ -4916,7 +5019,7 @@ export namespace Prisma {
     readonly image: FieldRef<"Identity", 'String'>
     readonly details: FieldRef<"Identity", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -4985,31 +5088,31 @@ export namespace Prisma {
     where?: IdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Identities to fetch.
      */
     orderBy?: IdentityOrderByWithRelationInput | IdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Identities.
      */
     cursor?: IdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Identities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Identities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Identities.
      */
     distinct?: IdentityScalarFieldEnum | IdentityScalarFieldEnum[]
@@ -5037,31 +5140,31 @@ export namespace Prisma {
     where?: IdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Identities to fetch.
      */
     orderBy?: IdentityOrderByWithRelationInput | IdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Identities.
      */
     cursor?: IdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Identities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Identities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Identities.
      */
     distinct?: IdentityScalarFieldEnum | IdentityScalarFieldEnum[]
@@ -5089,31 +5192,31 @@ export namespace Prisma {
     where?: IdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Identities to fetch.
      */
     orderBy?: IdentityOrderByWithRelationInput | IdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Identities.
      */
     cursor?: IdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Identities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Identities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Identities.
      */
     distinct?: IdentityScalarFieldEnum | IdentityScalarFieldEnum[]
@@ -5415,43 +5518,43 @@ export namespace Prisma {
     where?: OrganizationIdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrganizationIdentities to fetch.
      */
     orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: OrganizationIdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrganizationIdentities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrganizationIdentities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned OrganizationIdentities
     **/
     _count?: true | OrganizationIdentityCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: OrganizationIdentityMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: OrganizationIdentityMaxAggregateInputType
@@ -5631,13 +5734,13 @@ export namespace Prisma {
      * @example
      * // Get all OrganizationIdentities
      * const organizationIdentities = await prisma.organizationIdentity.findMany()
-     * 
+     *
      * // Get first 10 OrganizationIdentities
      * const organizationIdentities = await prisma.organizationIdentity.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends OrganizationIdentityFindManyArgs>(args?: SelectSubset<T, OrganizationIdentityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -5651,7 +5754,7 @@ export namespace Prisma {
      *     // ... data to create a OrganizationIdentity
      *   }
      * })
-     * 
+     *
      */
     create<T extends OrganizationIdentityCreateArgs>(args: SelectSubset<T, OrganizationIdentityCreateArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5665,7 +5768,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends OrganizationIdentityCreateManyArgs>(args?: SelectSubset<T, OrganizationIdentityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5679,7 +5782,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many OrganizationIdentities and only return the `id`
      * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.createManyAndReturn({
      *   select: { id: true },
@@ -5689,7 +5792,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends OrganizationIdentityCreateManyAndReturnArgs>(args?: SelectSubset<T, OrganizationIdentityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -5703,7 +5806,7 @@ export namespace Prisma {
      *     // ... filter to delete one OrganizationIdentity
      *   }
      * })
-     * 
+     *
      */
     delete<T extends OrganizationIdentityDeleteArgs>(args: SelectSubset<T, OrganizationIdentityDeleteArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5720,7 +5823,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends OrganizationIdentityUpdateArgs>(args: SelectSubset<T, OrganizationIdentityUpdateArgs<ExtArgs>>): Prisma__OrganizationIdentityClient<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5734,7 +5837,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends OrganizationIdentityDeleteManyArgs>(args?: SelectSubset<T, OrganizationIdentityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5753,7 +5856,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends OrganizationIdentityUpdateManyArgs>(args: SelectSubset<T, OrganizationIdentityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5770,7 +5873,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more OrganizationIdentities and only return the `id`
      * const organizationIdentityWithIdOnly = await prisma.organizationIdentity.updateManyAndReturn({
      *   select: { id: true },
@@ -5783,7 +5886,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends OrganizationIdentityUpdateManyAndReturnArgs>(args: SelectSubset<T, OrganizationIdentityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationIdentityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -5872,7 +5975,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends OrganizationIdentityGroupByArgs,
@@ -5981,7 +6084,7 @@ export namespace Prisma {
     readonly domain: FieldRef<"OrganizationIdentity", 'String'>
     readonly displayImage: FieldRef<"OrganizationIdentity", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -6050,31 +6153,31 @@ export namespace Prisma {
     where?: OrganizationIdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrganizationIdentities to fetch.
      */
     orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for OrganizationIdentities.
      */
     cursor?: OrganizationIdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrganizationIdentities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrganizationIdentities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of OrganizationIdentities.
      */
     distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
@@ -6102,31 +6205,31 @@ export namespace Prisma {
     where?: OrganizationIdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrganizationIdentities to fetch.
      */
     orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for OrganizationIdentities.
      */
     cursor?: OrganizationIdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrganizationIdentities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrganizationIdentities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of OrganizationIdentities.
      */
     distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
@@ -6154,31 +6257,31 @@ export namespace Prisma {
     where?: OrganizationIdentityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of OrganizationIdentities to fetch.
      */
     orderBy?: OrganizationIdentityOrderByWithRelationInput | OrganizationIdentityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing OrganizationIdentities.
      */
     cursor?: OrganizationIdentityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` OrganizationIdentities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` OrganizationIdentities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of OrganizationIdentities.
      */
     distinct?: OrganizationIdentityScalarFieldEnum | OrganizationIdentityScalarFieldEnum[]
@@ -6471,43 +6574,43 @@ export namespace Prisma {
     where?: DomainWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Domains to fetch.
      */
     orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: DomainWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Domains from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Domains.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Domains
     **/
     _count?: true | DomainCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: DomainMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: DomainMaxAggregateInputType
@@ -6681,13 +6784,13 @@ export namespace Prisma {
      * @example
      * // Get all Domains
      * const domains = await prisma.domain.findMany()
-     * 
+     *
      * // Get first 10 Domains
      * const domains = await prisma.domain.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const domainWithIdOnly = await prisma.domain.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends DomainFindManyArgs>(args?: SelectSubset<T, DomainFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -6701,7 +6804,7 @@ export namespace Prisma {
      *     // ... data to create a Domain
      *   }
      * })
-     * 
+     *
      */
     create<T extends DomainCreateArgs>(args: SelectSubset<T, DomainCreateArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6715,7 +6818,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends DomainCreateManyArgs>(args?: SelectSubset<T, DomainCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6729,7 +6832,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Domains and only return the `id`
      * const domainWithIdOnly = await prisma.domain.createManyAndReturn({
      *   select: { id: true },
@@ -6739,7 +6842,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends DomainCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -6753,7 +6856,7 @@ export namespace Prisma {
      *     // ... filter to delete one Domain
      *   }
      * })
-     * 
+     *
      */
     delete<T extends DomainDeleteArgs>(args: SelectSubset<T, DomainDeleteArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6770,7 +6873,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends DomainUpdateArgs>(args: SelectSubset<T, DomainUpdateArgs<ExtArgs>>): Prisma__DomainClient<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6784,7 +6887,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends DomainDeleteManyArgs>(args?: SelectSubset<T, DomainDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6803,7 +6906,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends DomainUpdateManyArgs>(args: SelectSubset<T, DomainUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6820,7 +6923,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Domains and only return the `id`
      * const domainWithIdOnly = await prisma.domain.updateManyAndReturn({
      *   select: { id: true },
@@ -6833,7 +6936,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends DomainUpdateManyAndReturnArgs>(args: SelectSubset<T, DomainUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -6922,7 +7025,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends DomainGroupByArgs,
@@ -7030,7 +7133,7 @@ export namespace Prisma {
     readonly domainName: FieldRef<"Domain", 'String'>
     readonly status: FieldRef<"Domain", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -7099,31 +7202,31 @@ export namespace Prisma {
     where?: DomainWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Domains to fetch.
      */
     orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Domains.
      */
     cursor?: DomainWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Domains from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Domains.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Domains.
      */
     distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
@@ -7151,31 +7254,31 @@ export namespace Prisma {
     where?: DomainWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Domains to fetch.
      */
     orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Domains.
      */
     cursor?: DomainWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Domains from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Domains.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Domains.
      */
     distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
@@ -7203,31 +7306,31 @@ export namespace Prisma {
     where?: DomainWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Domains to fetch.
      */
     orderBy?: DomainOrderByWithRelationInput | DomainOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Domains.
      */
     cursor?: DomainWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Domains from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Domains.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Domains.
      */
     distinct?: DomainScalarFieldEnum | DomainScalarFieldEnum[]
@@ -7532,43 +7635,43 @@ export namespace Prisma {
     where?: EmailAddressWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailAddresses to fetch.
      */
     orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: EmailAddressWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailAddresses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailAddresses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned EmailAddresses
     **/
     _count?: true | EmailAddressCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: EmailAddressMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: EmailAddressMaxAggregateInputType
@@ -7770,13 +7873,13 @@ export namespace Prisma {
      * @example
      * // Get all EmailAddresses
      * const emailAddresses = await prisma.emailAddress.findMany()
-     * 
+     *
      * // Get first 10 EmailAddresses
      * const emailAddresses = await prisma.emailAddress.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const emailAddressWithIdOnly = await prisma.emailAddress.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends EmailAddressFindManyArgs>(args?: SelectSubset<T, EmailAddressFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -7790,7 +7893,7 @@ export namespace Prisma {
      *     // ... data to create a EmailAddress
      *   }
      * })
-     * 
+     *
      */
     create<T extends EmailAddressCreateArgs>(args: SelectSubset<T, EmailAddressCreateArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7804,7 +7907,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends EmailAddressCreateManyArgs>(args?: SelectSubset<T, EmailAddressCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7818,7 +7921,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many EmailAddresses and only return the `id`
      * const emailAddressWithIdOnly = await prisma.emailAddress.createManyAndReturn({
      *   select: { id: true },
@@ -7828,7 +7931,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends EmailAddressCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailAddressCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -7842,7 +7945,7 @@ export namespace Prisma {
      *     // ... filter to delete one EmailAddress
      *   }
      * })
-     * 
+     *
      */
     delete<T extends EmailAddressDeleteArgs>(args: SelectSubset<T, EmailAddressDeleteArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7859,7 +7962,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends EmailAddressUpdateArgs>(args: SelectSubset<T, EmailAddressUpdateArgs<ExtArgs>>): Prisma__EmailAddressClient<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7873,7 +7976,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends EmailAddressDeleteManyArgs>(args?: SelectSubset<T, EmailAddressDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7892,7 +7995,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends EmailAddressUpdateManyArgs>(args: SelectSubset<T, EmailAddressUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7909,7 +8012,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more EmailAddresses and only return the `id`
      * const emailAddressWithIdOnly = await prisma.emailAddress.updateManyAndReturn({
      *   select: { id: true },
@@ -7922,7 +8025,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends EmailAddressUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailAddressUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailAddressPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -8011,7 +8114,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends EmailAddressGroupByArgs,
@@ -8123,7 +8226,7 @@ export namespace Prisma {
     readonly accountId: FieldRef<"EmailAddress", 'String'>
     readonly status: FieldRef<"EmailAddress", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -8192,31 +8295,31 @@ export namespace Prisma {
     where?: EmailAddressWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailAddresses to fetch.
      */
     orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for EmailAddresses.
      */
     cursor?: EmailAddressWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailAddresses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailAddresses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailAddresses.
      */
     distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
@@ -8244,31 +8347,31 @@ export namespace Prisma {
     where?: EmailAddressWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailAddresses to fetch.
      */
     orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for EmailAddresses.
      */
     cursor?: EmailAddressWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailAddresses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailAddresses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailAddresses.
      */
     distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
@@ -8296,31 +8399,31 @@ export namespace Prisma {
     where?: EmailAddressWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailAddresses to fetch.
      */
     orderBy?: EmailAddressOrderByWithRelationInput | EmailAddressOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing EmailAddresses.
      */
     cursor?: EmailAddressWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailAddresses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailAddresses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailAddresses.
      */
     distinct?: EmailAddressScalarFieldEnum | EmailAddressScalarFieldEnum[]
@@ -8718,55 +8821,55 @@ export namespace Prisma {
     where?: EmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailMessages to fetch.
      */
     orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: EmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned EmailMessages
     **/
     _count?: true | EmailMessageCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: EmailMessageAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: EmailMessageSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: EmailMessageMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: EmailMessageMaxAggregateInputType
@@ -9020,13 +9123,13 @@ export namespace Prisma {
      * @example
      * // Get all EmailMessages
      * const emailMessages = await prisma.emailMessage.findMany()
-     * 
+     *
      * // Get first 10 EmailMessages
      * const emailMessages = await prisma.emailMessage.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const emailMessageWithIdOnly = await prisma.emailMessage.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends EmailMessageFindManyArgs>(args?: SelectSubset<T, EmailMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -9040,7 +9143,7 @@ export namespace Prisma {
      *     // ... data to create a EmailMessage
      *   }
      * })
-     * 
+     *
      */
     create<T extends EmailMessageCreateArgs>(args: SelectSubset<T, EmailMessageCreateArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9054,7 +9157,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends EmailMessageCreateManyArgs>(args?: SelectSubset<T, EmailMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9068,7 +9171,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many EmailMessages and only return the `id`
      * const emailMessageWithIdOnly = await prisma.emailMessage.createManyAndReturn({
      *   select: { id: true },
@@ -9078,7 +9181,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends EmailMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -9092,7 +9195,7 @@ export namespace Prisma {
      *     // ... filter to delete one EmailMessage
      *   }
      * })
-     * 
+     *
      */
     delete<T extends EmailMessageDeleteArgs>(args: SelectSubset<T, EmailMessageDeleteArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9109,7 +9212,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends EmailMessageUpdateArgs>(args: SelectSubset<T, EmailMessageUpdateArgs<ExtArgs>>): Prisma__EmailMessageClient<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9123,7 +9226,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends EmailMessageDeleteManyArgs>(args?: SelectSubset<T, EmailMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9142,7 +9245,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends EmailMessageUpdateManyArgs>(args: SelectSubset<T, EmailMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9159,7 +9262,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more EmailMessages and only return the `id`
      * const emailMessageWithIdOnly = await prisma.emailMessage.updateManyAndReturn({
      *   select: { id: true },
@@ -9172,7 +9275,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends EmailMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -9261,7 +9364,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends EmailMessageGroupByArgs,
@@ -9381,7 +9484,7 @@ export namespace Prisma {
     readonly mailerIdentifier: FieldRef<"EmailMessage", 'String'>
     readonly receivedAt: FieldRef<"EmailMessage", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -9450,31 +9553,31 @@ export namespace Prisma {
     where?: EmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailMessages to fetch.
      */
     orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for EmailMessages.
      */
     cursor?: EmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailMessages.
      */
     distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
@@ -9502,31 +9605,31 @@ export namespace Prisma {
     where?: EmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailMessages to fetch.
      */
     orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for EmailMessages.
      */
     cursor?: EmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailMessages.
      */
     distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
@@ -9554,31 +9657,31 @@ export namespace Prisma {
     where?: EmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of EmailMessages to fetch.
      */
     orderBy?: EmailMessageOrderByWithRelationInput | EmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing EmailMessages.
      */
     cursor?: EmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` EmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` EmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of EmailMessages.
      */
     distinct?: EmailMessageScalarFieldEnum | EmailMessageScalarFieldEnum[]
@@ -9900,43 +10003,43 @@ export namespace Prisma {
     where?: DraftEmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of DraftEmailMessages to fetch.
      */
     orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: DraftEmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` DraftEmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` DraftEmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned DraftEmailMessages
     **/
     _count?: true | DraftEmailMessageCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: DraftEmailMessageMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: DraftEmailMessageMaxAggregateInputType
@@ -10156,13 +10259,13 @@ export namespace Prisma {
      * @example
      * // Get all DraftEmailMessages
      * const draftEmailMessages = await prisma.draftEmailMessage.findMany()
-     * 
+     *
      * // Get first 10 DraftEmailMessages
      * const draftEmailMessages = await prisma.draftEmailMessage.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends DraftEmailMessageFindManyArgs>(args?: SelectSubset<T, DraftEmailMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -10176,7 +10279,7 @@ export namespace Prisma {
      *     // ... data to create a DraftEmailMessage
      *   }
      * })
-     * 
+     *
      */
     create<T extends DraftEmailMessageCreateArgs>(args: SelectSubset<T, DraftEmailMessageCreateArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10190,7 +10293,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends DraftEmailMessageCreateManyArgs>(args?: SelectSubset<T, DraftEmailMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10204,7 +10307,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many DraftEmailMessages and only return the `id`
      * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.createManyAndReturn({
      *   select: { id: true },
@@ -10214,7 +10317,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends DraftEmailMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, DraftEmailMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -10228,7 +10331,7 @@ export namespace Prisma {
      *     // ... filter to delete one DraftEmailMessage
      *   }
      * })
-     * 
+     *
      */
     delete<T extends DraftEmailMessageDeleteArgs>(args: SelectSubset<T, DraftEmailMessageDeleteArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10245,7 +10348,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends DraftEmailMessageUpdateArgs>(args: SelectSubset<T, DraftEmailMessageUpdateArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10259,7 +10362,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends DraftEmailMessageDeleteManyArgs>(args?: SelectSubset<T, DraftEmailMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10278,7 +10381,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends DraftEmailMessageUpdateManyArgs>(args: SelectSubset<T, DraftEmailMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10295,7 +10398,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more DraftEmailMessages and only return the `id`
      * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.updateManyAndReturn({
      *   select: { id: true },
@@ -10308,7 +10411,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends DraftEmailMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, DraftEmailMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -10397,7 +10500,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends DraftEmailMessageGroupByArgs,
@@ -10512,7 +10615,7 @@ export namespace Prisma {
     readonly body: FieldRef<"DraftEmailMessage", 'String'>
     readonly attachments: FieldRef<"DraftEmailMessage", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -10581,31 +10684,31 @@ export namespace Prisma {
     where?: DraftEmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of DraftEmailMessages to fetch.
      */
     orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for DraftEmailMessages.
      */
     cursor?: DraftEmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` DraftEmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` DraftEmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of DraftEmailMessages.
      */
     distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
@@ -10633,31 +10736,31 @@ export namespace Prisma {
     where?: DraftEmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of DraftEmailMessages to fetch.
      */
     orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for DraftEmailMessages.
      */
     cursor?: DraftEmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` DraftEmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` DraftEmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of DraftEmailMessages.
      */
     distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
@@ -10685,31 +10788,31 @@ export namespace Prisma {
     where?: DraftEmailMessageWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of DraftEmailMessages to fetch.
      */
     orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing DraftEmailMessages.
      */
     cursor?: DraftEmailMessageWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` DraftEmailMessages from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` DraftEmailMessages.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of DraftEmailMessages.
      */
     distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
@@ -10931,6 +11034,1041 @@ export namespace Prisma {
 
 
   /**
+   * Model EmailMessageUnaccepted
+   */
+
+  export type AggregateEmailMessageUnaccepted = {
+    _count: EmailMessageUnacceptedCountAggregateOutputType | null
+    _min: EmailMessageUnacceptedMinAggregateOutputType | null
+    _max: EmailMessageUnacceptedMaxAggregateOutputType | null
+  }
+
+  export type EmailMessageUnacceptedMinAggregateOutputType = {
+    id: string | null
+    disposition: $Enums.EmailMessageUnacceptedDisposition | null
+    summary: string | null
+    body: string | null
+    fromAddress: string | null
+    reason: string | null
+    identifier: string | null
+  }
+
+  export type EmailMessageUnacceptedMaxAggregateOutputType = {
+    id: string | null
+    disposition: $Enums.EmailMessageUnacceptedDisposition | null
+    summary: string | null
+    body: string | null
+    fromAddress: string | null
+    reason: string | null
+    identifier: string | null
+  }
+
+  export type EmailMessageUnacceptedCountAggregateOutputType = {
+    id: number
+    disposition: number
+    summary: number
+    body: number
+    fromAddress: number
+    to: number
+    reason: number
+    identifier: number
+    _all: number
+  }
+
+
+  export type EmailMessageUnacceptedMinAggregateInputType = {
+    id?: true
+    disposition?: true
+    summary?: true
+    body?: true
+    fromAddress?: true
+    reason?: true
+    identifier?: true
+  }
+
+  export type EmailMessageUnacceptedMaxAggregateInputType = {
+    id?: true
+    disposition?: true
+    summary?: true
+    body?: true
+    fromAddress?: true
+    reason?: true
+    identifier?: true
+  }
+
+  export type EmailMessageUnacceptedCountAggregateInputType = {
+    id?: true
+    disposition?: true
+    summary?: true
+    body?: true
+    fromAddress?: true
+    to?: true
+    reason?: true
+    identifier?: true
+    _all?: true
+  }
+
+  export type EmailMessageUnacceptedAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailMessageUnaccepted to aggregate.
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of EmailMessageUnaccepteds to fetch.
+     */
+    orderBy?: EmailMessageUnacceptedOrderByWithRelationInput | EmailMessageUnacceptedOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: EmailMessageUnacceptedWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` EmailMessageUnaccepteds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` EmailMessageUnaccepteds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned EmailMessageUnaccepteds
+    **/
+    _count?: true | EmailMessageUnacceptedCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmailMessageUnacceptedMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmailMessageUnacceptedMaxAggregateInputType
+  }
+
+  export type GetEmailMessageUnacceptedAggregateType<T extends EmailMessageUnacceptedAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmailMessageUnaccepted]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmailMessageUnaccepted[P]>
+      : GetScalarType<T[P], AggregateEmailMessageUnaccepted[P]>
+  }
+
+
+
+
+  export type EmailMessageUnacceptedGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailMessageUnacceptedWhereInput
+    orderBy?: EmailMessageUnacceptedOrderByWithAggregationInput | EmailMessageUnacceptedOrderByWithAggregationInput[]
+    by: EmailMessageUnacceptedScalarFieldEnum[] | EmailMessageUnacceptedScalarFieldEnum
+    having?: EmailMessageUnacceptedScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmailMessageUnacceptedCountAggregateInputType | true
+    _min?: EmailMessageUnacceptedMinAggregateInputType
+    _max?: EmailMessageUnacceptedMaxAggregateInputType
+  }
+
+  export type EmailMessageUnacceptedGroupByOutputType = {
+    id: string
+    disposition: $Enums.EmailMessageUnacceptedDisposition
+    summary: string
+    body: string
+    fromAddress: string
+    to: string[]
+    reason: string
+    identifier: string
+    _count: EmailMessageUnacceptedCountAggregateOutputType | null
+    _min: EmailMessageUnacceptedMinAggregateOutputType | null
+    _max: EmailMessageUnacceptedMaxAggregateOutputType | null
+  }
+
+  type GetEmailMessageUnacceptedGroupByPayload<T extends EmailMessageUnacceptedGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmailMessageUnacceptedGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmailMessageUnacceptedGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmailMessageUnacceptedGroupByOutputType[P]>
+            : GetScalarType<T[P], EmailMessageUnacceptedGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmailMessageUnacceptedSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    disposition?: boolean
+    summary?: boolean
+    body?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    reason?: boolean
+    identifier?: boolean
+  }, ExtArgs["result"]["emailMessageUnaccepted"]>
+
+  export type EmailMessageUnacceptedSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    disposition?: boolean
+    summary?: boolean
+    body?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    reason?: boolean
+    identifier?: boolean
+  }, ExtArgs["result"]["emailMessageUnaccepted"]>
+
+  export type EmailMessageUnacceptedSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    disposition?: boolean
+    summary?: boolean
+    body?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    reason?: boolean
+    identifier?: boolean
+  }, ExtArgs["result"]["emailMessageUnaccepted"]>
+
+  export type EmailMessageUnacceptedSelectScalar = {
+    id?: boolean
+    disposition?: boolean
+    summary?: boolean
+    body?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    reason?: boolean
+    identifier?: boolean
+  }
+
+  export type EmailMessageUnacceptedOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "disposition" | "summary" | "body" | "fromAddress" | "to" | "reason" | "identifier", ExtArgs["result"]["emailMessageUnaccepted"]>
+
+  export type $EmailMessageUnacceptedPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmailMessageUnaccepted"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      disposition: $Enums.EmailMessageUnacceptedDisposition
+      summary: string
+      body: string
+      fromAddress: string
+      to: string[]
+      reason: string
+      identifier: string
+    }, ExtArgs["result"]["emailMessageUnaccepted"]>
+    composites: {}
+  }
+
+  type EmailMessageUnacceptedGetPayload<S extends boolean | null | undefined | EmailMessageUnacceptedDefaultArgs> = $Result.GetResult<Prisma.$EmailMessageUnacceptedPayload, S>
+
+  type EmailMessageUnacceptedCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmailMessageUnacceptedFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmailMessageUnacceptedCountAggregateInputType | true
+    }
+
+  export interface EmailMessageUnacceptedDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailMessageUnaccepted'], meta: { name: 'EmailMessageUnaccepted' } }
+    /**
+     * Find zero or one EmailMessageUnaccepted that matches the filter.
+     * @param {EmailMessageUnacceptedFindUniqueArgs} args - Arguments to find a EmailMessageUnaccepted
+     * @example
+     * // Get one EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmailMessageUnacceptedFindUniqueArgs>(args: SelectSubset<T, EmailMessageUnacceptedFindUniqueArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmailMessageUnaccepted that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmailMessageUnacceptedFindUniqueOrThrowArgs} args - Arguments to find a EmailMessageUnaccepted
+     * @example
+     * // Get one EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmailMessageUnacceptedFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailMessageUnacceptedFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailMessageUnaccepted that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedFindFirstArgs} args - Arguments to find a EmailMessageUnaccepted
+     * @example
+     * // Get one EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmailMessageUnacceptedFindFirstArgs>(args?: SelectSubset<T, EmailMessageUnacceptedFindFirstArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailMessageUnaccepted that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedFindFirstOrThrowArgs} args - Arguments to find a EmailMessageUnaccepted
+     * @example
+     * // Get one EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmailMessageUnacceptedFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailMessageUnacceptedFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmailMessageUnaccepteds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmailMessageUnaccepteds
+     * const emailMessageUnaccepteds = await prisma.emailMessageUnaccepted.findMany()
+     *
+     * // Get first 10 EmailMessageUnaccepteds
+     * const emailMessageUnaccepteds = await prisma.emailMessageUnaccepted.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const emailMessageUnacceptedWithIdOnly = await prisma.emailMessageUnaccepted.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends EmailMessageUnacceptedFindManyArgs>(args?: SelectSubset<T, EmailMessageUnacceptedFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmailMessageUnaccepted.
+     * @param {EmailMessageUnacceptedCreateArgs} args - Arguments to create a EmailMessageUnaccepted.
+     * @example
+     * // Create one EmailMessageUnaccepted
+     * const EmailMessageUnaccepted = await prisma.emailMessageUnaccepted.create({
+     *   data: {
+     *     // ... data to create a EmailMessageUnaccepted
+     *   }
+     * })
+     *
+     */
+    create<T extends EmailMessageUnacceptedCreateArgs>(args: SelectSubset<T, EmailMessageUnacceptedCreateArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmailMessageUnaccepteds.
+     * @param {EmailMessageUnacceptedCreateManyArgs} args - Arguments to create many EmailMessageUnaccepteds.
+     * @example
+     * // Create many EmailMessageUnaccepteds
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends EmailMessageUnacceptedCreateManyArgs>(args?: SelectSubset<T, EmailMessageUnacceptedCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmailMessageUnaccepteds and returns the data saved in the database.
+     * @param {EmailMessageUnacceptedCreateManyAndReturnArgs} args - Arguments to create many EmailMessageUnaccepteds.
+     * @example
+     * // Create many EmailMessageUnaccepteds
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many EmailMessageUnaccepteds and only return the `id`
+     * const emailMessageUnacceptedWithIdOnly = await prisma.emailMessageUnaccepted.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends EmailMessageUnacceptedCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailMessageUnacceptedCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmailMessageUnaccepted.
+     * @param {EmailMessageUnacceptedDeleteArgs} args - Arguments to delete one EmailMessageUnaccepted.
+     * @example
+     * // Delete one EmailMessageUnaccepted
+     * const EmailMessageUnaccepted = await prisma.emailMessageUnaccepted.delete({
+     *   where: {
+     *     // ... filter to delete one EmailMessageUnaccepted
+     *   }
+     * })
+     *
+     */
+    delete<T extends EmailMessageUnacceptedDeleteArgs>(args: SelectSubset<T, EmailMessageUnacceptedDeleteArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmailMessageUnaccepted.
+     * @param {EmailMessageUnacceptedUpdateArgs} args - Arguments to update one EmailMessageUnaccepted.
+     * @example
+     * // Update one EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends EmailMessageUnacceptedUpdateArgs>(args: SelectSubset<T, EmailMessageUnacceptedUpdateArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmailMessageUnaccepteds.
+     * @param {EmailMessageUnacceptedDeleteManyArgs} args - Arguments to filter EmailMessageUnaccepteds to delete.
+     * @example
+     * // Delete a few EmailMessageUnaccepteds
+     * const { count } = await prisma.emailMessageUnaccepted.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends EmailMessageUnacceptedDeleteManyArgs>(args?: SelectSubset<T, EmailMessageUnacceptedDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailMessageUnaccepteds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmailMessageUnaccepteds
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends EmailMessageUnacceptedUpdateManyArgs>(args: SelectSubset<T, EmailMessageUnacceptedUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailMessageUnaccepteds and returns the data updated in the database.
+     * @param {EmailMessageUnacceptedUpdateManyAndReturnArgs} args - Arguments to update many EmailMessageUnaccepteds.
+     * @example
+     * // Update many EmailMessageUnaccepteds
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more EmailMessageUnaccepteds and only return the `id`
+     * const emailMessageUnacceptedWithIdOnly = await prisma.emailMessageUnaccepted.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends EmailMessageUnacceptedUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailMessageUnacceptedUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmailMessageUnaccepted.
+     * @param {EmailMessageUnacceptedUpsertArgs} args - Arguments to update or create a EmailMessageUnaccepted.
+     * @example
+     * // Update or create a EmailMessageUnaccepted
+     * const emailMessageUnaccepted = await prisma.emailMessageUnaccepted.upsert({
+     *   create: {
+     *     // ... data to create a EmailMessageUnaccepted
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmailMessageUnaccepted we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmailMessageUnacceptedUpsertArgs>(args: SelectSubset<T, EmailMessageUnacceptedUpsertArgs<ExtArgs>>): Prisma__EmailMessageUnacceptedClient<$Result.GetResult<Prisma.$EmailMessageUnacceptedPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmailMessageUnaccepteds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedCountArgs} args - Arguments to filter EmailMessageUnaccepteds to count.
+     * @example
+     * // Count the number of EmailMessageUnaccepteds
+     * const count = await prisma.emailMessageUnaccepted.count({
+     *   where: {
+     *     // ... the filter for the EmailMessageUnaccepteds we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmailMessageUnacceptedCountArgs>(
+      args?: Subset<T, EmailMessageUnacceptedCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmailMessageUnacceptedCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmailMessageUnaccepted.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmailMessageUnacceptedAggregateArgs>(args: Subset<T, EmailMessageUnacceptedAggregateArgs>): Prisma.PrismaPromise<GetEmailMessageUnacceptedAggregateType<T>>
+
+    /**
+     * Group by EmailMessageUnaccepted.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailMessageUnacceptedGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends EmailMessageUnacceptedGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmailMessageUnacceptedGroupByArgs['orderBy'] }
+        : { orderBy?: EmailMessageUnacceptedGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmailMessageUnacceptedGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailMessageUnacceptedGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmailMessageUnaccepted model
+   */
+  readonly fields: EmailMessageUnacceptedFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmailMessageUnaccepted.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmailMessageUnacceptedClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmailMessageUnaccepted model
+   */
+  interface EmailMessageUnacceptedFieldRefs {
+    readonly id: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly disposition: FieldRef<"EmailMessageUnaccepted", 'EmailMessageUnacceptedDisposition'>
+    readonly summary: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly body: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly fromAddress: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly to: FieldRef<"EmailMessageUnaccepted", 'String[]'>
+    readonly reason: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly identifier: FieldRef<"EmailMessageUnaccepted", 'String'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * EmailMessageUnaccepted findUnique
+   */
+  export type EmailMessageUnacceptedFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailMessageUnaccepted to fetch.
+     */
+    where: EmailMessageUnacceptedWhereUniqueInput
+  }
+
+  /**
+   * EmailMessageUnaccepted findUniqueOrThrow
+   */
+  export type EmailMessageUnacceptedFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailMessageUnaccepted to fetch.
+     */
+    where: EmailMessageUnacceptedWhereUniqueInput
+  }
+
+  /**
+   * EmailMessageUnaccepted findFirst
+   */
+  export type EmailMessageUnacceptedFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailMessageUnaccepted to fetch.
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of EmailMessageUnaccepteds to fetch.
+     */
+    orderBy?: EmailMessageUnacceptedOrderByWithRelationInput | EmailMessageUnacceptedOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for EmailMessageUnaccepteds.
+     */
+    cursor?: EmailMessageUnacceptedWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` EmailMessageUnaccepteds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` EmailMessageUnaccepteds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of EmailMessageUnaccepteds.
+     */
+    distinct?: EmailMessageUnacceptedScalarFieldEnum | EmailMessageUnacceptedScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessageUnaccepted findFirstOrThrow
+   */
+  export type EmailMessageUnacceptedFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailMessageUnaccepted to fetch.
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of EmailMessageUnaccepteds to fetch.
+     */
+    orderBy?: EmailMessageUnacceptedOrderByWithRelationInput | EmailMessageUnacceptedOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for EmailMessageUnaccepteds.
+     */
+    cursor?: EmailMessageUnacceptedWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` EmailMessageUnaccepteds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` EmailMessageUnaccepteds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of EmailMessageUnaccepteds.
+     */
+    distinct?: EmailMessageUnacceptedScalarFieldEnum | EmailMessageUnacceptedScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessageUnaccepted findMany
+   */
+  export type EmailMessageUnacceptedFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter, which EmailMessageUnaccepteds to fetch.
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of EmailMessageUnaccepteds to fetch.
+     */
+    orderBy?: EmailMessageUnacceptedOrderByWithRelationInput | EmailMessageUnacceptedOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing EmailMessageUnaccepteds.
+     */
+    cursor?: EmailMessageUnacceptedWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` EmailMessageUnaccepteds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` EmailMessageUnaccepteds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of EmailMessageUnaccepteds.
+     */
+    distinct?: EmailMessageUnacceptedScalarFieldEnum | EmailMessageUnacceptedScalarFieldEnum[]
+  }
+
+  /**
+   * EmailMessageUnaccepted create
+   */
+  export type EmailMessageUnacceptedCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * The data needed to create a EmailMessageUnaccepted.
+     */
+    data: XOR<EmailMessageUnacceptedCreateInput, EmailMessageUnacceptedUncheckedCreateInput>
+  }
+
+  /**
+   * EmailMessageUnaccepted createMany
+   */
+  export type EmailMessageUnacceptedCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmailMessageUnaccepteds.
+     */
+    data: EmailMessageUnacceptedCreateManyInput | EmailMessageUnacceptedCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailMessageUnaccepted createManyAndReturn
+   */
+  export type EmailMessageUnacceptedCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmailMessageUnaccepteds.
+     */
+    data: EmailMessageUnacceptedCreateManyInput | EmailMessageUnacceptedCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailMessageUnaccepted update
+   */
+  export type EmailMessageUnacceptedUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * The data needed to update a EmailMessageUnaccepted.
+     */
+    data: XOR<EmailMessageUnacceptedUpdateInput, EmailMessageUnacceptedUncheckedUpdateInput>
+    /**
+     * Choose, which EmailMessageUnaccepted to update.
+     */
+    where: EmailMessageUnacceptedWhereUniqueInput
+  }
+
+  /**
+   * EmailMessageUnaccepted updateMany
+   */
+  export type EmailMessageUnacceptedUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmailMessageUnaccepteds.
+     */
+    data: XOR<EmailMessageUnacceptedUpdateManyMutationInput, EmailMessageUnacceptedUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailMessageUnaccepteds to update
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * Limit how many EmailMessageUnaccepteds to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailMessageUnaccepted updateManyAndReturn
+   */
+  export type EmailMessageUnacceptedUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * The data used to update EmailMessageUnaccepteds.
+     */
+    data: XOR<EmailMessageUnacceptedUpdateManyMutationInput, EmailMessageUnacceptedUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailMessageUnaccepteds to update
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * Limit how many EmailMessageUnaccepteds to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailMessageUnaccepted upsert
+   */
+  export type EmailMessageUnacceptedUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * The filter to search for the EmailMessageUnaccepted to update in case it exists.
+     */
+    where: EmailMessageUnacceptedWhereUniqueInput
+    /**
+     * In case the EmailMessageUnaccepted found by the `where` argument doesn't exist, create a new EmailMessageUnaccepted with this data.
+     */
+    create: XOR<EmailMessageUnacceptedCreateInput, EmailMessageUnacceptedUncheckedCreateInput>
+    /**
+     * In case the EmailMessageUnaccepted was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmailMessageUnacceptedUpdateInput, EmailMessageUnacceptedUncheckedUpdateInput>
+  }
+
+  /**
+   * EmailMessageUnaccepted delete
+   */
+  export type EmailMessageUnacceptedDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+    /**
+     * Filter which EmailMessageUnaccepted to delete.
+     */
+    where: EmailMessageUnacceptedWhereUniqueInput
+  }
+
+  /**
+   * EmailMessageUnaccepted deleteMany
+   */
+  export type EmailMessageUnacceptedDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailMessageUnaccepteds to delete
+     */
+    where?: EmailMessageUnacceptedWhereInput
+    /**
+     * Limit how many EmailMessageUnaccepteds to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailMessageUnaccepted without action
+   */
+  export type EmailMessageUnacceptedDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailMessageUnaccepted
+     */
+    select?: EmailMessageUnacceptedSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailMessageUnaccepted
+     */
+    omit?: EmailMessageUnacceptedOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Mailbox
    */
 
@@ -10992,43 +12130,43 @@ export namespace Prisma {
     where?: MailboxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Mailboxes to fetch.
      */
     orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: MailboxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Mailboxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Mailboxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Mailboxes
     **/
     _count?: true | MailboxCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: MailboxMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: MailboxMaxAggregateInputType
@@ -11211,13 +12349,13 @@ export namespace Prisma {
      * @example
      * // Get all Mailboxes
      * const mailboxes = await prisma.mailbox.findMany()
-     * 
+     *
      * // Get first 10 Mailboxes
      * const mailboxes = await prisma.mailbox.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const mailboxWithIdOnly = await prisma.mailbox.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends MailboxFindManyArgs>(args?: SelectSubset<T, MailboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -11231,7 +12369,7 @@ export namespace Prisma {
      *     // ... data to create a Mailbox
      *   }
      * })
-     * 
+     *
      */
     create<T extends MailboxCreateArgs>(args: SelectSubset<T, MailboxCreateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11245,7 +12383,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends MailboxCreateManyArgs>(args?: SelectSubset<T, MailboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11259,7 +12397,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Mailboxes and only return the `id`
      * const mailboxWithIdOnly = await prisma.mailbox.createManyAndReturn({
      *   select: { id: true },
@@ -11269,7 +12407,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends MailboxCreateManyAndReturnArgs>(args?: SelectSubset<T, MailboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -11283,7 +12421,7 @@ export namespace Prisma {
      *     // ... filter to delete one Mailbox
      *   }
      * })
-     * 
+     *
      */
     delete<T extends MailboxDeleteArgs>(args: SelectSubset<T, MailboxDeleteArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11300,7 +12438,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends MailboxUpdateArgs>(args: SelectSubset<T, MailboxUpdateArgs<ExtArgs>>): Prisma__MailboxClient<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11314,7 +12452,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends MailboxDeleteManyArgs>(args?: SelectSubset<T, MailboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11333,7 +12471,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends MailboxUpdateManyArgs>(args: SelectSubset<T, MailboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11350,7 +12488,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Mailboxes and only return the `id`
      * const mailboxWithIdOnly = await prisma.mailbox.updateManyAndReturn({
      *   select: { id: true },
@@ -11363,7 +12501,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends MailboxUpdateManyAndReturnArgs>(args: SelectSubset<T, MailboxUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailboxPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -11452,7 +12590,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends MailboxGroupByArgs,
@@ -11562,7 +12700,7 @@ export namespace Prisma {
     readonly createdOn: FieldRef<"Mailbox", 'DateTime'>
     readonly lastChecked: FieldRef<"Mailbox", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -11631,31 +12769,31 @@ export namespace Prisma {
     where?: MailboxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Mailboxes to fetch.
      */
     orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Mailboxes.
      */
     cursor?: MailboxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Mailboxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Mailboxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Mailboxes.
      */
     distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
@@ -11683,31 +12821,31 @@ export namespace Prisma {
     where?: MailboxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Mailboxes to fetch.
      */
     orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Mailboxes.
      */
     cursor?: MailboxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Mailboxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Mailboxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Mailboxes.
      */
     distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
@@ -11735,31 +12873,31 @@ export namespace Prisma {
     where?: MailboxWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Mailboxes to fetch.
      */
     orderBy?: MailboxOrderByWithRelationInput | MailboxOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Mailboxes.
      */
     cursor?: MailboxWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Mailboxes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Mailboxes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Mailboxes.
      */
     distinct?: MailboxScalarFieldEnum | MailboxScalarFieldEnum[]
@@ -12110,43 +13248,43 @@ export namespace Prisma {
     where?: MailBodyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of MailBodies to fetch.
      */
     orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: MailBodyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` MailBodies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` MailBodies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned MailBodies
     **/
     _count?: true | MailBodyCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: MailBodyMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: MailBodyMaxAggregateInputType
@@ -12366,13 +13504,13 @@ export namespace Prisma {
      * @example
      * // Get all MailBodies
      * const mailBodies = await prisma.mailBody.findMany()
-     * 
+     *
      * // Get first 10 MailBodies
      * const mailBodies = await prisma.mailBody.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const mailBodyWithIdOnly = await prisma.mailBody.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends MailBodyFindManyArgs>(args?: SelectSubset<T, MailBodyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -12386,7 +13524,7 @@ export namespace Prisma {
      *     // ... data to create a MailBody
      *   }
      * })
-     * 
+     *
      */
     create<T extends MailBodyCreateArgs>(args: SelectSubset<T, MailBodyCreateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12400,7 +13538,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends MailBodyCreateManyArgs>(args?: SelectSubset<T, MailBodyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12414,7 +13552,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many MailBodies and only return the `id`
      * const mailBodyWithIdOnly = await prisma.mailBody.createManyAndReturn({
      *   select: { id: true },
@@ -12424,7 +13562,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends MailBodyCreateManyAndReturnArgs>(args?: SelectSubset<T, MailBodyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -12438,7 +13576,7 @@ export namespace Prisma {
      *     // ... filter to delete one MailBody
      *   }
      * })
-     * 
+     *
      */
     delete<T extends MailBodyDeleteArgs>(args: SelectSubset<T, MailBodyDeleteArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12455,7 +13593,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends MailBodyUpdateArgs>(args: SelectSubset<T, MailBodyUpdateArgs<ExtArgs>>): Prisma__MailBodyClient<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12469,7 +13607,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends MailBodyDeleteManyArgs>(args?: SelectSubset<T, MailBodyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12488,7 +13626,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends MailBodyUpdateManyArgs>(args: SelectSubset<T, MailBodyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12505,7 +13643,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more MailBodies and only return the `id`
      * const mailBodyWithIdOnly = await prisma.mailBody.updateManyAndReturn({
      *   select: { id: true },
@@ -12518,7 +13656,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends MailBodyUpdateManyAndReturnArgs>(args: SelectSubset<T, MailBodyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MailBodyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -12607,7 +13745,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends MailBodyGroupByArgs,
@@ -12722,7 +13860,7 @@ export namespace Prisma {
     readonly doneOn: FieldRef<"MailBody", 'DateTime'>
     readonly status: FieldRef<"MailBody", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -12791,31 +13929,31 @@ export namespace Prisma {
     where?: MailBodyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of MailBodies to fetch.
      */
     orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for MailBodies.
      */
     cursor?: MailBodyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` MailBodies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` MailBodies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of MailBodies.
      */
     distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
@@ -12843,31 +13981,31 @@ export namespace Prisma {
     where?: MailBodyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of MailBodies to fetch.
      */
     orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for MailBodies.
      */
     cursor?: MailBodyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` MailBodies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` MailBodies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of MailBodies.
      */
     distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
@@ -12895,31 +14033,31 @@ export namespace Prisma {
     where?: MailBodyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of MailBodies to fetch.
      */
     orderBy?: MailBodyOrderByWithRelationInput | MailBodyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing MailBodies.
      */
     cursor?: MailBodyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` MailBodies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` MailBodies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of MailBodies.
      */
     distinct?: MailBodyScalarFieldEnum | MailBodyScalarFieldEnum[]
@@ -13220,43 +14358,43 @@ export namespace Prisma {
     where?: SmtpAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SmtpAccounts to fetch.
      */
     orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: SmtpAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SmtpAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SmtpAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned SmtpAccounts
     **/
     _count?: true | SmtpAccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: SmtpAccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: SmtpAccountMaxAggregateInputType
@@ -13465,13 +14603,13 @@ export namespace Prisma {
      * @example
      * // Get all SmtpAccounts
      * const smtpAccounts = await prisma.smtpAccount.findMany()
-     * 
+     *
      * // Get first 10 SmtpAccounts
      * const smtpAccounts = await prisma.smtpAccount.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const smtpAccountWithIdOnly = await prisma.smtpAccount.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends SmtpAccountFindManyArgs>(args?: SelectSubset<T, SmtpAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -13485,7 +14623,7 @@ export namespace Prisma {
      *     // ... data to create a SmtpAccount
      *   }
      * })
-     * 
+     *
      */
     create<T extends SmtpAccountCreateArgs>(args: SelectSubset<T, SmtpAccountCreateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13499,7 +14637,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends SmtpAccountCreateManyArgs>(args?: SelectSubset<T, SmtpAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13513,7 +14651,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many SmtpAccounts and only return the `id`
      * const smtpAccountWithIdOnly = await prisma.smtpAccount.createManyAndReturn({
      *   select: { id: true },
@@ -13523,7 +14661,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends SmtpAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, SmtpAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -13537,7 +14675,7 @@ export namespace Prisma {
      *     // ... filter to delete one SmtpAccount
      *   }
      * })
-     * 
+     *
      */
     delete<T extends SmtpAccountDeleteArgs>(args: SelectSubset<T, SmtpAccountDeleteArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13554,7 +14692,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends SmtpAccountUpdateArgs>(args: SelectSubset<T, SmtpAccountUpdateArgs<ExtArgs>>): Prisma__SmtpAccountClient<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13568,7 +14706,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends SmtpAccountDeleteManyArgs>(args?: SelectSubset<T, SmtpAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13587,7 +14725,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends SmtpAccountUpdateManyArgs>(args: SelectSubset<T, SmtpAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13604,7 +14742,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more SmtpAccounts and only return the `id`
      * const smtpAccountWithIdOnly = await prisma.smtpAccount.updateManyAndReturn({
      *   select: { id: true },
@@ -13617,7 +14755,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends SmtpAccountUpdateManyAndReturnArgs>(args: SelectSubset<T, SmtpAccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -13706,7 +14844,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends SmtpAccountGroupByArgs,
@@ -13819,7 +14957,7 @@ export namespace Prisma {
     readonly status: FieldRef<"SmtpAccount", 'String'>
     readonly createdOn: FieldRef<"SmtpAccount", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -13888,31 +15026,31 @@ export namespace Prisma {
     where?: SmtpAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SmtpAccounts to fetch.
      */
     orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for SmtpAccounts.
      */
     cursor?: SmtpAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SmtpAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SmtpAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SmtpAccounts.
      */
     distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
@@ -13940,31 +15078,31 @@ export namespace Prisma {
     where?: SmtpAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SmtpAccounts to fetch.
      */
     orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for SmtpAccounts.
      */
     cursor?: SmtpAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SmtpAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SmtpAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SmtpAccounts.
      */
     distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
@@ -13992,31 +15130,31 @@ export namespace Prisma {
     where?: SmtpAccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SmtpAccounts to fetch.
      */
     orderBy?: SmtpAccountOrderByWithRelationInput | SmtpAccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing SmtpAccounts.
      */
     cursor?: SmtpAccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SmtpAccounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SmtpAccounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SmtpAccounts.
      */
     distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
@@ -14356,6 +15494,20 @@ export namespace Prisma {
   export type DraftEmailMessageScalarFieldEnum = (typeof DraftEmailMessageScalarFieldEnum)[keyof typeof DraftEmailMessageScalarFieldEnum]
 
 
+  export const EmailMessageUnacceptedScalarFieldEnum: {
+    id: 'id',
+    disposition: 'disposition',
+    summary: 'summary',
+    body: 'body',
+    fromAddress: 'fromAddress',
+    to: 'to',
+    reason: 'reason',
+    identifier: 'identifier'
+  };
+
+  export type EmailMessageUnacceptedScalarFieldEnum = (typeof EmailMessageUnacceptedScalarFieldEnum)[keyof typeof EmailMessageUnacceptedScalarFieldEnum]
+
+
   export const MailboxScalarFieldEnum: {
     id: 'id',
     email: 'email',
@@ -14444,105 +15596,119 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
+
 
 
   /**
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
+
 
 
   /**
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
+
 
 
   /**
    * Reference to a field of type 'Json[]'
    */
   export type ListJsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'EmailMessageDirection'
    */
   export type EnumEmailMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageDirection'>
-    
+
 
 
   /**
    * Reference to a field of type 'EmailMessageDirection[]'
    */
   export type ListEnumEmailMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageDirection[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'EmailMessageStatus'
    */
   export type EnumEmailMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'EmailMessageStatus[]'
    */
   export type ListEnumEmailMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageStatus[]'>
-    
+
+
+
+  /**
+   * Reference to a field of type 'EmailMessageUnacceptedDisposition'
+   */
+  export type EnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageUnacceptedDisposition'>
+
+
+
+  /**
+   * Reference to a field of type 'EmailMessageUnacceptedDisposition[]'
+   */
+  export type ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailMessageUnacceptedDisposition[]'>
+
 
 
   /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
+
 
 
   /**
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
+
   /**
    * Deep Input Types
    */
@@ -15082,6 +16248,73 @@ export namespace Prisma {
     subject?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
     body?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
     attachments?: JsonWithAggregatesFilter<"DraftEmailMessage">
+  }
+
+  export type EmailMessageUnacceptedWhereInput = {
+    AND?: EmailMessageUnacceptedWhereInput | EmailMessageUnacceptedWhereInput[]
+    OR?: EmailMessageUnacceptedWhereInput[]
+    NOT?: EmailMessageUnacceptedWhereInput | EmailMessageUnacceptedWhereInput[]
+    id?: UuidFilter<"EmailMessageUnaccepted"> | string
+    disposition?: EnumEmailMessageUnacceptedDispositionFilter<"EmailMessageUnaccepted"> | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFilter<"EmailMessageUnaccepted"> | string
+    body?: StringFilter<"EmailMessageUnaccepted"> | string
+    fromAddress?: StringFilter<"EmailMessageUnaccepted"> | string
+    to?: StringNullableListFilter<"EmailMessageUnaccepted">
+    reason?: StringFilter<"EmailMessageUnaccepted"> | string
+    identifier?: StringFilter<"EmailMessageUnaccepted"> | string
+  }
+
+  export type EmailMessageUnacceptedOrderByWithRelationInput = {
+    id?: SortOrder
+    disposition?: SortOrder
+    summary?: SortOrder
+    body?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    reason?: SortOrder
+    identifier?: SortOrder
+  }
+
+  export type EmailMessageUnacceptedWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    identifier?: string
+    AND?: EmailMessageUnacceptedWhereInput | EmailMessageUnacceptedWhereInput[]
+    OR?: EmailMessageUnacceptedWhereInput[]
+    NOT?: EmailMessageUnacceptedWhereInput | EmailMessageUnacceptedWhereInput[]
+    disposition?: EnumEmailMessageUnacceptedDispositionFilter<"EmailMessageUnaccepted"> | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFilter<"EmailMessageUnaccepted"> | string
+    body?: StringFilter<"EmailMessageUnaccepted"> | string
+    fromAddress?: StringFilter<"EmailMessageUnaccepted"> | string
+    to?: StringNullableListFilter<"EmailMessageUnaccepted">
+    reason?: StringFilter<"EmailMessageUnaccepted"> | string
+  }, "id" | "identifier">
+
+  export type EmailMessageUnacceptedOrderByWithAggregationInput = {
+    id?: SortOrder
+    disposition?: SortOrder
+    summary?: SortOrder
+    body?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    reason?: SortOrder
+    identifier?: SortOrder
+    _count?: EmailMessageUnacceptedCountOrderByAggregateInput
+    _max?: EmailMessageUnacceptedMaxOrderByAggregateInput
+    _min?: EmailMessageUnacceptedMinOrderByAggregateInput
+  }
+
+  export type EmailMessageUnacceptedScalarWhereWithAggregatesInput = {
+    AND?: EmailMessageUnacceptedScalarWhereWithAggregatesInput | EmailMessageUnacceptedScalarWhereWithAggregatesInput[]
+    OR?: EmailMessageUnacceptedScalarWhereWithAggregatesInput[]
+    NOT?: EmailMessageUnacceptedScalarWhereWithAggregatesInput | EmailMessageUnacceptedScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    disposition?: EnumEmailMessageUnacceptedDispositionWithAggregatesFilter<"EmailMessageUnaccepted"> | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    body?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    fromAddress?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    to?: StringNullableListFilter<"EmailMessageUnaccepted">
+    reason?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    identifier?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
   }
 
   export type MailboxWhereInput = {
@@ -15869,6 +17102,83 @@ export namespace Prisma {
     subject?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type EmailMessageUnacceptedCreateInput = {
+    id?: string
+    disposition: $Enums.EmailMessageUnacceptedDisposition
+    summary: string
+    body: string
+    fromAddress: string
+    to?: EmailMessageUnacceptedCreatetoInput | string[]
+    reason: string
+    identifier: string
+  }
+
+  export type EmailMessageUnacceptedUncheckedCreateInput = {
+    id?: string
+    disposition: $Enums.EmailMessageUnacceptedDisposition
+    summary: string
+    body: string
+    fromAddress: string
+    to?: EmailMessageUnacceptedCreatetoInput | string[]
+    reason: string
+    identifier: string
+  }
+
+  export type EmailMessageUnacceptedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    disposition?: EnumEmailMessageUnacceptedDispositionFieldUpdateOperationsInput | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: EmailMessageUnacceptedUpdatetoInput | string[]
+    reason?: StringFieldUpdateOperationsInput | string
+    identifier?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageUnacceptedUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    disposition?: EnumEmailMessageUnacceptedDispositionFieldUpdateOperationsInput | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: EmailMessageUnacceptedUpdatetoInput | string[]
+    reason?: StringFieldUpdateOperationsInput | string
+    identifier?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageUnacceptedCreateManyInput = {
+    id?: string
+    disposition: $Enums.EmailMessageUnacceptedDisposition
+    summary: string
+    body: string
+    fromAddress: string
+    to?: EmailMessageUnacceptedCreatetoInput | string[]
+    reason: string
+    identifier: string
+  }
+
+  export type EmailMessageUnacceptedUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    disposition?: EnumEmailMessageUnacceptedDispositionFieldUpdateOperationsInput | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: EmailMessageUnacceptedUpdatetoInput | string[]
+    reason?: StringFieldUpdateOperationsInput | string
+    identifier?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EmailMessageUnacceptedUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    disposition?: EnumEmailMessageUnacceptedDispositionFieldUpdateOperationsInput | $Enums.EmailMessageUnacceptedDisposition
+    summary?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: EmailMessageUnacceptedUpdatetoInput | string[]
+    reason?: StringFieldUpdateOperationsInput | string
+    identifier?: StringFieldUpdateOperationsInput | string
   }
 
   export type MailboxCreateInput = {
@@ -16701,6 +18011,54 @@ export namespace Prisma {
     body?: SortOrder
   }
 
+  export type EnumEmailMessageUnacceptedDispositionFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageUnacceptedDisposition | EnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel> | $Enums.EmailMessageUnacceptedDisposition
+  }
+
+  export type EmailMessageUnacceptedCountOrderByAggregateInput = {
+    id?: SortOrder
+    disposition?: SortOrder
+    summary?: SortOrder
+    body?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    reason?: SortOrder
+    identifier?: SortOrder
+  }
+
+  export type EmailMessageUnacceptedMaxOrderByAggregateInput = {
+    id?: SortOrder
+    disposition?: SortOrder
+    summary?: SortOrder
+    body?: SortOrder
+    fromAddress?: SortOrder
+    reason?: SortOrder
+    identifier?: SortOrder
+  }
+
+  export type EmailMessageUnacceptedMinOrderByAggregateInput = {
+    id?: SortOrder
+    disposition?: SortOrder
+    summary?: SortOrder
+    body?: SortOrder
+    fromAddress?: SortOrder
+    reason?: SortOrder
+    identifier?: SortOrder
+  }
+
+  export type EnumEmailMessageUnacceptedDispositionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageUnacceptedDisposition | EnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageUnacceptedDispositionWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageUnacceptedDisposition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel>
+  }
+
   export type MailBodyListRelationFilter = {
     every?: MailBodyWhereInput
     some?: MailBodyWhereInput
@@ -17198,6 +18556,19 @@ export namespace Prisma {
     update?: XOR<XOR<ConnectedAccountUpdateToOneWithWhereWithoutDraftEmailMessagesInput, ConnectedAccountUpdateWithoutDraftEmailMessagesInput>, ConnectedAccountUncheckedUpdateWithoutDraftEmailMessagesInput>
   }
 
+  export type EmailMessageUnacceptedCreatetoInput = {
+    set: string[]
+  }
+
+  export type EnumEmailMessageUnacceptedDispositionFieldUpdateOperationsInput = {
+    set?: $Enums.EmailMessageUnacceptedDisposition
+  }
+
+  export type EmailMessageUnacceptedUpdatetoInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
   export type MailBodyCreateNestedManyWithoutMailboxInput = {
     create?: XOR<MailBodyCreateWithoutMailboxInput, MailBodyUncheckedCreateWithoutMailboxInput> | MailBodyCreateWithoutMailboxInput[] | MailBodyUncheckedCreateWithoutMailboxInput[]
     connectOrCreate?: MailBodyCreateOrConnectWithoutMailboxInput | MailBodyCreateOrConnectWithoutMailboxInput[]
@@ -17608,6 +18979,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageUnacceptedDisposition | EnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel> | $Enums.EmailMessageUnacceptedDisposition
+  }
+
+  export type NestedEnumEmailMessageUnacceptedDispositionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EmailMessageUnacceptedDisposition | EnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    in?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EmailMessageUnacceptedDisposition[] | ListEnumEmailMessageUnacceptedDispositionFieldRefInput<$PrismaModel>
+    not?: NestedEnumEmailMessageUnacceptedDispositionWithAggregatesFilter<$PrismaModel> | $Enums.EmailMessageUnacceptedDisposition
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel>
+    _max?: NestedEnumEmailMessageUnacceptedDispositionFilter<$PrismaModel>
   }
 
   export type SmtpAccountCreateWithoutAccountInput = {

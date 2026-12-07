@@ -9,15 +9,16 @@ datasource db {
 }
 
 model ConnectedAccount {
-  id           String        @id @default(cuid())
-  connectionId String
-  neupid       String
-  displayName  String
-  displayImage String?
-  lastActive   DateTime?
-  lastSynced   DateTime?
-  status       String
-  smtpAccounts SmtpAccount[]
+  id                 String              @id @default(cuid())
+  connectionId       String
+  neupid             String
+  displayName        String
+  displayImage       String?
+  lastActive         DateTime?
+  lastSynced         DateTime?
+  status             String
+  smtpAccounts       SmtpAccount[]
+  draftEmailMessages DraftEmailMessage[]
 
   @@map("account")
 }
@@ -111,6 +112,23 @@ model EmailMessage {
   @@index([emailId])
   @@index([receivedAt])
   @@map("email_messages")
+}
+
+model DraftEmailMessage {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId   String           @map("account_id")
+  account     ConnectedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  fromAddress String           @map("from")
+  to          String[]         @default([])
+  toCc        String[]         @default([]) @map("to_cc")
+  toBcc       String[]         @default([]) @map("to_bcc")
+  replyTo     String?          @map("reply_to")
+  subject     String           @default("")
+  body        String           @default("")
+  attachments Json             @default("[]") @db.JsonB
+
+  @@index([accountId])
+  @@map("draft_email_messages")
 }
 
 model Mailbox {

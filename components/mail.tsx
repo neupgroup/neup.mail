@@ -59,6 +59,7 @@ export function Mail({
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed)
   const [activeCategory, setActiveCategory] = React.useState("primary")
   const [activeFolder, setActiveFolder] = React.useState("Inbox")
+  const [editingDraft, setEditingDraft] = React.useState<MailType | null>(null)
   const [mail, setMail] = useMail()
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
@@ -70,8 +71,9 @@ export function Mail({
     () => mails.filter((item) => item.direction !== "outgoing" && item.spam != null),
     [mails],
   )
-  const sentMails = React.useMemo(() => mails.filter((item) => item.direction === "outgoing"), [mails])
-  const folderMails = activeFolder === "Sent" ? sentMails : activeFolder === "Scam" ? scamMails : activeFolder === "All Mail" ? mails : inboxMails
+  const draftMails = React.useMemo(() => mails.filter((item) => item.folder === "drafts"), [mails])
+  const sentMails = React.useMemo(() => mails.filter((item) => item.direction === "outgoing" && item.folder !== "drafts"), [mails])
+  const folderMails = activeFolder === "Sent" ? sentMails : activeFolder === "Drafts" ? draftMails : activeFolder === "Scam" ? scamMails : activeFolder === "All Mail" ? mails : inboxMails
   const unreadCount = React.useMemo(() => inboxMails.filter((item) => !item.read).length, [inboxMails])
   const updatesCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("updates")).length, [inboxMails])
   const promotionsCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("promotions")).length, [inboxMails])
@@ -195,7 +197,7 @@ export function Mail({
             )}
           >
             <div className={cn("px-4 py-4", isCollapsed && "flex justify-center px-0")}>
-              <MailCompose isCollapsed={isCollapsed} />
+              <MailCompose isCollapsed={isCollapsed} draft={editingDraft} onDraftSaved={() => setEditingDraft(null)} />
             </div>
             <MailNav
               isCollapsed={isCollapsed}
@@ -289,6 +291,7 @@ export function Mail({
                 <ResizablePanel defaultSize={defaultLayout[2]} minSize={38}>
                   <MailDisplay
                     mail={mails.find((item) => item.id === (selectedMailId ?? mail.selected)) || null}
+                    onEditDraft={setEditingDraft}
                   />
                 </ResizablePanel>
               </ResizablePanelGroup>

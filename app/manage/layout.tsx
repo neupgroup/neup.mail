@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ContactRound, Inbox, RefreshCw, Settings2 } from "lucide-react";
+import { ContactRound, Globe2, Inbox, RefreshCw, Settings2 } from "lucide-react";
 
 const manageLinks = [
   { href: "/manage", label: "Overview", icon: Settings2 },
   { href: "/manage/fetch", label: "Fetch", icon: RefreshCw },
   { href: "/manage/emails", label: "Emails", icon: Inbox },
+  { href: "/manage/domains", label: "Domains", icon: Globe2 },
   { href: "/manage/identities", label: "Identities", icon: ContactRound },
 ];
 

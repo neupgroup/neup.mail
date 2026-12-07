@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Pencil } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 import {
   Dialog,
@@ -27,10 +28,13 @@ import { Input } from "@neup/components/ui/input"
 import { Textarea } from "@neup/components/ui/textarea"
 import { useToast } from "@neup/core/hooks/useToast"
 import { cn } from "@/lib/utils"
-import { sendEmail } from "@/app/actions"
+import { deleteDraft, saveDraft, sendEmail } from "@/app/actions"
+import type { Mail } from "@/lib/types"
 
 interface MailComposeProps {
   isCollapsed: boolean
+  draft?: Mail | null
+  onDraftSaved?: () => void
 }
 
 const formSchema = z.object({
@@ -39,8 +43,11 @@ const formSchema = z.object({
   body: z.string().min(1, { message: "Email body cannot be empty." }),
 })
 
-export function MailCompose({ isCollapsed }: MailComposeProps) {
+// MailCompose supports composing, autosaving on close, and reopening saved drafts.
+export function MailCompose({ isCollapsed, draft = null, onDraftSaved }: MailComposeProps) {
   const [open, setOpen] = React.useState(false)
+  const [draftId, setDraftId] = React.useState<string | null>(null)
+  const router = useRouter()
   const { toast } = useToast()
   
   const form = useForm<z.infer<typeof formSchema>>({
@@ -54,6 +61,41 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
 
   const { isSubmitting } = form.formState
 
+  React.useEffect(() => {
+    if (!draft) return
+    setDraftId(draft.id)
+    form.reset({ to: draft.recipients[0] ?? "", subject: draft.subject === "No Subject" ? "" : draft.subject, body: draft.text })
+    setOpen(true)
+  }, [draft, form])
+
+  // handleOpenChange saves non-empty compose content before closing the dialog.
+  async function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen) {
+      const values = form.getValues()
+      if (values.to.trim() || values.subject.trim() || values.body.trim()) {
+        try {
+          const saved = await saveDraft({
+            ...(draftId ? { id: draftId } : {}),
+            to: values.to.split(/[;,]/).map((address) => address.trim()).filter(Boolean),
+            subject: values.subject,
+            body: values.body,
+          })
+          if (saved.success) {
+            setDraftId(saved.id)
+            router.refresh()
+          } else {
+            toast({ variant: "destructive", title: "Draft not saved", description: saved.error })
+          }
+        } catch {
+          toast({ variant: "destructive", title: "Draft not saved", description: "Your draft could not be saved." })
+        }
+      }
+      onDraftSaved?.()
+    }
+    setOpen(nextOpen)
+  }
+
+  // onSubmit sends the composed email and removes its saved draft after delivery succeeds.
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const result = await sendEmail(values)
 
@@ -64,6 +106,9 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
       })
       setOpen(false)
       form.reset()
+      if (draftId) await deleteDraft(draftId)
+      setDraftId(null)
+      onDraftSaved?.()
     } else {
       toast({
         variant: "destructive",
@@ -74,9 +119,15 @@ export function MailCompose({ isCollapsed }: MailComposeProps) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
+          onClick={() => {
+            if (!draft) {
+              setDraftId(null)
+              form.reset({ to: "", subject: "", body: "" })
+            }
+          }}
           type="solid"
           variant="primary"
           className={cn(

@@ -13,6 +13,7 @@ export type Mail = {
   summary?: string | null
   spam?: { likeliness: 'low' | 'mid' | 'high' } | null
   direction?: "incoming" | "outgoing"
+  folder?: "drafts"
   senderImage?: string | null
 }
 

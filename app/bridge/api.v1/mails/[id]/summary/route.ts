@@ -11,6 +11,7 @@ const reviewRequestSchema = z.object({
   senderAddress: z.string().max(1000).optional(),
   recipientAddresses: z.array(z.string().max(1000)).max(100).optional(),
   sentAt: z.string().max(100).optional(),
+  direction: z.enum(["incoming", "outgoing"]).optional(),
 });
 
 // GET returns the saved summary, scores, and spam explanation state for an email.
@@ -31,7 +32,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     return Response.json({
       status: "success",
       result: {
-        summary: mail.summary ?? null,
+        summary: mail.summary?.trim() || null,
         spam,
         reviewComplete: reviewData?.truthfulScore != null && reviewData.spamScore != null && (!spam || moreDetails.spamExplanationGenerated === true),
       },

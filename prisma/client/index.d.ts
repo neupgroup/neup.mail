@@ -49,6 +49,11 @@ export type EmailAddress = $Result.DefaultSelection<Prisma.$EmailAddressPayload>
  */
 export type EmailMessage = $Result.DefaultSelection<Prisma.$EmailMessagePayload>
 /**
+ * Model DraftEmailMessage
+ * 
+ */
+export type DraftEmailMessage = $Result.DefaultSelection<Prisma.$DraftEmailMessagePayload>
+/**
  * Model Mailbox
  * 
  */
@@ -283,6 +288,16 @@ export class PrismaClient<
     * ```
     */
   get emailMessage(): Prisma.EmailMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.draftEmailMessage`: Exposes CRUD operations for the **DraftEmailMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DraftEmailMessages
+    * const draftEmailMessages = await prisma.draftEmailMessage.findMany()
+    * ```
+    */
+  get draftEmailMessage(): Prisma.DraftEmailMessageDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mailbox`: Exposes CRUD operations for the **Mailbox** model.
@@ -767,6 +782,7 @@ export namespace Prisma {
     Domain: 'Domain',
     EmailAddress: 'EmailAddress',
     EmailMessage: 'EmailMessage',
+    DraftEmailMessage: 'DraftEmailMessage',
     Mailbox: 'Mailbox',
     MailBody: 'MailBody',
     SmtpAccount: 'SmtpAccount'
@@ -785,7 +801,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "connectedAccount" | "account" | "identity" | "organizationIdentity" | "domain" | "emailAddress" | "emailMessage" | "mailbox" | "mailBody" | "smtpAccount"
+      modelProps: "connectedAccount" | "account" | "identity" | "organizationIdentity" | "domain" | "emailAddress" | "emailMessage" | "draftEmailMessage" | "mailbox" | "mailBody" | "smtpAccount"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1307,6 +1323,80 @@ export namespace Prisma {
           }
         }
       }
+      DraftEmailMessage: {
+        payload: Prisma.$DraftEmailMessagePayload<ExtArgs>
+        fields: Prisma.DraftEmailMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DraftEmailMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DraftEmailMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.DraftEmailMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DraftEmailMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          findMany: {
+            args: Prisma.DraftEmailMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>[]
+          }
+          create: {
+            args: Prisma.DraftEmailMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          createMany: {
+            args: Prisma.DraftEmailMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DraftEmailMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.DraftEmailMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          update: {
+            args: Prisma.DraftEmailMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.DraftEmailMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DraftEmailMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DraftEmailMessageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>[]
+          }
+          upsert: {
+            args: Prisma.DraftEmailMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DraftEmailMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.DraftEmailMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDraftEmailMessage>
+          }
+          groupBy: {
+            args: Prisma.DraftEmailMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DraftEmailMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DraftEmailMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<DraftEmailMessageCountAggregateOutputType> | number
+          }
+        }
+      }
       Mailbox: {
         payload: Prisma.$MailboxPayload<ExtArgs>
         fields: Prisma.MailboxFieldRefs
@@ -1659,6 +1749,7 @@ export namespace Prisma {
     domain?: DomainOmit
     emailAddress?: EmailAddressOmit
     emailMessage?: EmailMessageOmit
+    draftEmailMessage?: DraftEmailMessageOmit
     mailbox?: MailboxOmit
     mailBody?: MailBodyOmit
     smtpAccount?: SmtpAccountOmit
@@ -1743,10 +1834,12 @@ export namespace Prisma {
 
   export type ConnectedAccountCountOutputType = {
     smtpAccounts: number
+    draftEmailMessages: number
   }
 
   export type ConnectedAccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     smtpAccounts?: boolean | ConnectedAccountCountOutputTypeCountSmtpAccountsArgs
+    draftEmailMessages?: boolean | ConnectedAccountCountOutputTypeCountDraftEmailMessagesArgs
   }
 
   // Custom InputTypes
@@ -1765,6 +1858,13 @@ export namespace Prisma {
    */
   export type ConnectedAccountCountOutputTypeCountSmtpAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SmtpAccountWhereInput
+  }
+
+  /**
+   * ConnectedAccountCountOutputType without action
+   */
+  export type ConnectedAccountCountOutputTypeCountDraftEmailMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DraftEmailMessageWhereInput
   }
 
 
@@ -2125,6 +2225,7 @@ export namespace Prisma {
     lastSynced?: boolean
     status?: boolean
     smtpAccounts?: boolean | ConnectedAccount$smtpAccountsArgs<ExtArgs>
+    draftEmailMessages?: boolean | ConnectedAccount$draftEmailMessagesArgs<ExtArgs>
     _count?: boolean | ConnectedAccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["connectedAccount"]>
 
@@ -2164,6 +2265,7 @@ export namespace Prisma {
   export type ConnectedAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "connectionId" | "neupid" | "displayName" | "displayImage" | "lastActive" | "lastSynced" | "status", ExtArgs["result"]["connectedAccount"]>
   export type ConnectedAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     smtpAccounts?: boolean | ConnectedAccount$smtpAccountsArgs<ExtArgs>
+    draftEmailMessages?: boolean | ConnectedAccount$draftEmailMessagesArgs<ExtArgs>
     _count?: boolean | ConnectedAccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ConnectedAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2173,6 +2275,7 @@ export namespace Prisma {
     name: "ConnectedAccount"
     objects: {
       smtpAccounts: Prisma.$SmtpAccountPayload<ExtArgs>[]
+      draftEmailMessages: Prisma.$DraftEmailMessagePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2578,6 +2681,7 @@ export namespace Prisma {
   export interface Prisma__ConnectedAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     smtpAccounts<T extends ConnectedAccount$smtpAccountsArgs<ExtArgs> = {}>(args?: Subset<T, ConnectedAccount$smtpAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SmtpAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    draftEmailMessages<T extends ConnectedAccount$draftEmailMessagesArgs<ExtArgs> = {}>(args?: Subset<T, ConnectedAccount$draftEmailMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3029,6 +3133,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SmtpAccountScalarFieldEnum | SmtpAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ConnectedAccount.draftEmailMessages
+   */
+  export type ConnectedAccount$draftEmailMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    where?: DraftEmailMessageWhereInput
+    orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
+    cursor?: DraftEmailMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
   }
 
   /**
@@ -9691,6 +9819,1118 @@ export namespace Prisma {
 
 
   /**
+   * Model DraftEmailMessage
+   */
+
+  export type AggregateDraftEmailMessage = {
+    _count: DraftEmailMessageCountAggregateOutputType | null
+    _min: DraftEmailMessageMinAggregateOutputType | null
+    _max: DraftEmailMessageMaxAggregateOutputType | null
+  }
+
+  export type DraftEmailMessageMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    fromAddress: string | null
+    replyTo: string | null
+    subject: string | null
+    body: string | null
+  }
+
+  export type DraftEmailMessageMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    fromAddress: string | null
+    replyTo: string | null
+    subject: string | null
+    body: string | null
+  }
+
+  export type DraftEmailMessageCountAggregateOutputType = {
+    id: number
+    accountId: number
+    fromAddress: number
+    to: number
+    toCc: number
+    toBcc: number
+    replyTo: number
+    subject: number
+    body: number
+    attachments: number
+    _all: number
+  }
+
+
+  export type DraftEmailMessageMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    fromAddress?: true
+    replyTo?: true
+    subject?: true
+    body?: true
+  }
+
+  export type DraftEmailMessageMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    fromAddress?: true
+    replyTo?: true
+    subject?: true
+    body?: true
+  }
+
+  export type DraftEmailMessageCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    fromAddress?: true
+    to?: true
+    toCc?: true
+    toBcc?: true
+    replyTo?: true
+    subject?: true
+    body?: true
+    attachments?: true
+    _all?: true
+  }
+
+  export type DraftEmailMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DraftEmailMessage to aggregate.
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DraftEmailMessages to fetch.
+     */
+    orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DraftEmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DraftEmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DraftEmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DraftEmailMessages
+    **/
+    _count?: true | DraftEmailMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DraftEmailMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DraftEmailMessageMaxAggregateInputType
+  }
+
+  export type GetDraftEmailMessageAggregateType<T extends DraftEmailMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateDraftEmailMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDraftEmailMessage[P]>
+      : GetScalarType<T[P], AggregateDraftEmailMessage[P]>
+  }
+
+
+
+
+  export type DraftEmailMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DraftEmailMessageWhereInput
+    orderBy?: DraftEmailMessageOrderByWithAggregationInput | DraftEmailMessageOrderByWithAggregationInput[]
+    by: DraftEmailMessageScalarFieldEnum[] | DraftEmailMessageScalarFieldEnum
+    having?: DraftEmailMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DraftEmailMessageCountAggregateInputType | true
+    _min?: DraftEmailMessageMinAggregateInputType
+    _max?: DraftEmailMessageMaxAggregateInputType
+  }
+
+  export type DraftEmailMessageGroupByOutputType = {
+    id: string
+    accountId: string
+    fromAddress: string
+    to: string[]
+    toCc: string[]
+    toBcc: string[]
+    replyTo: string | null
+    subject: string
+    body: string
+    attachments: JsonValue
+    _count: DraftEmailMessageCountAggregateOutputType | null
+    _min: DraftEmailMessageMinAggregateOutputType | null
+    _max: DraftEmailMessageMaxAggregateOutputType | null
+  }
+
+  type GetDraftEmailMessageGroupByPayload<T extends DraftEmailMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DraftEmailMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DraftEmailMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DraftEmailMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], DraftEmailMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DraftEmailMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    toCc?: boolean
+    toBcc?: boolean
+    replyTo?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["draftEmailMessage"]>
+
+  export type DraftEmailMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    toCc?: boolean
+    toBcc?: boolean
+    replyTo?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["draftEmailMessage"]>
+
+  export type DraftEmailMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    toCc?: boolean
+    toBcc?: boolean
+    replyTo?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["draftEmailMessage"]>
+
+  export type DraftEmailMessageSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    fromAddress?: boolean
+    to?: boolean
+    toCc?: boolean
+    toBcc?: boolean
+    replyTo?: boolean
+    subject?: boolean
+    body?: boolean
+    attachments?: boolean
+  }
+
+  export type DraftEmailMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "fromAddress" | "to" | "toCc" | "toBcc" | "replyTo" | "subject" | "body" | "attachments", ExtArgs["result"]["draftEmailMessage"]>
+  export type DraftEmailMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }
+  export type DraftEmailMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }
+  export type DraftEmailMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | ConnectedAccountDefaultArgs<ExtArgs>
+  }
+
+  export type $DraftEmailMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DraftEmailMessage"
+    objects: {
+      account: Prisma.$ConnectedAccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+      fromAddress: string
+      to: string[]
+      toCc: string[]
+      toBcc: string[]
+      replyTo: string | null
+      subject: string
+      body: string
+      attachments: Prisma.JsonValue
+    }, ExtArgs["result"]["draftEmailMessage"]>
+    composites: {}
+  }
+
+  type DraftEmailMessageGetPayload<S extends boolean | null | undefined | DraftEmailMessageDefaultArgs> = $Result.GetResult<Prisma.$DraftEmailMessagePayload, S>
+
+  type DraftEmailMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DraftEmailMessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DraftEmailMessageCountAggregateInputType | true
+    }
+
+  export interface DraftEmailMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DraftEmailMessage'], meta: { name: 'DraftEmailMessage' } }
+    /**
+     * Find zero or one DraftEmailMessage that matches the filter.
+     * @param {DraftEmailMessageFindUniqueArgs} args - Arguments to find a DraftEmailMessage
+     * @example
+     * // Get one DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DraftEmailMessageFindUniqueArgs>(args: SelectSubset<T, DraftEmailMessageFindUniqueArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DraftEmailMessage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DraftEmailMessageFindUniqueOrThrowArgs} args - Arguments to find a DraftEmailMessage
+     * @example
+     * // Get one DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DraftEmailMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, DraftEmailMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DraftEmailMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageFindFirstArgs} args - Arguments to find a DraftEmailMessage
+     * @example
+     * // Get one DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DraftEmailMessageFindFirstArgs>(args?: SelectSubset<T, DraftEmailMessageFindFirstArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DraftEmailMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageFindFirstOrThrowArgs} args - Arguments to find a DraftEmailMessage
+     * @example
+     * // Get one DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DraftEmailMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, DraftEmailMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DraftEmailMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DraftEmailMessages
+     * const draftEmailMessages = await prisma.draftEmailMessage.findMany()
+     * 
+     * // Get first 10 DraftEmailMessages
+     * const draftEmailMessages = await prisma.draftEmailMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DraftEmailMessageFindManyArgs>(args?: SelectSubset<T, DraftEmailMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DraftEmailMessage.
+     * @param {DraftEmailMessageCreateArgs} args - Arguments to create a DraftEmailMessage.
+     * @example
+     * // Create one DraftEmailMessage
+     * const DraftEmailMessage = await prisma.draftEmailMessage.create({
+     *   data: {
+     *     // ... data to create a DraftEmailMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends DraftEmailMessageCreateArgs>(args: SelectSubset<T, DraftEmailMessageCreateArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DraftEmailMessages.
+     * @param {DraftEmailMessageCreateManyArgs} args - Arguments to create many DraftEmailMessages.
+     * @example
+     * // Create many DraftEmailMessages
+     * const draftEmailMessage = await prisma.draftEmailMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DraftEmailMessageCreateManyArgs>(args?: SelectSubset<T, DraftEmailMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DraftEmailMessages and returns the data saved in the database.
+     * @param {DraftEmailMessageCreateManyAndReturnArgs} args - Arguments to create many DraftEmailMessages.
+     * @example
+     * // Create many DraftEmailMessages
+     * const draftEmailMessage = await prisma.draftEmailMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DraftEmailMessages and only return the `id`
+     * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DraftEmailMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, DraftEmailMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DraftEmailMessage.
+     * @param {DraftEmailMessageDeleteArgs} args - Arguments to delete one DraftEmailMessage.
+     * @example
+     * // Delete one DraftEmailMessage
+     * const DraftEmailMessage = await prisma.draftEmailMessage.delete({
+     *   where: {
+     *     // ... filter to delete one DraftEmailMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DraftEmailMessageDeleteArgs>(args: SelectSubset<T, DraftEmailMessageDeleteArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DraftEmailMessage.
+     * @param {DraftEmailMessageUpdateArgs} args - Arguments to update one DraftEmailMessage.
+     * @example
+     * // Update one DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DraftEmailMessageUpdateArgs>(args: SelectSubset<T, DraftEmailMessageUpdateArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DraftEmailMessages.
+     * @param {DraftEmailMessageDeleteManyArgs} args - Arguments to filter DraftEmailMessages to delete.
+     * @example
+     * // Delete a few DraftEmailMessages
+     * const { count } = await prisma.draftEmailMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DraftEmailMessageDeleteManyArgs>(args?: SelectSubset<T, DraftEmailMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DraftEmailMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DraftEmailMessages
+     * const draftEmailMessage = await prisma.draftEmailMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DraftEmailMessageUpdateManyArgs>(args: SelectSubset<T, DraftEmailMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DraftEmailMessages and returns the data updated in the database.
+     * @param {DraftEmailMessageUpdateManyAndReturnArgs} args - Arguments to update many DraftEmailMessages.
+     * @example
+     * // Update many DraftEmailMessages
+     * const draftEmailMessage = await prisma.draftEmailMessage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DraftEmailMessages and only return the `id`
+     * const draftEmailMessageWithIdOnly = await prisma.draftEmailMessage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DraftEmailMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, DraftEmailMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DraftEmailMessage.
+     * @param {DraftEmailMessageUpsertArgs} args - Arguments to update or create a DraftEmailMessage.
+     * @example
+     * // Update or create a DraftEmailMessage
+     * const draftEmailMessage = await prisma.draftEmailMessage.upsert({
+     *   create: {
+     *     // ... data to create a DraftEmailMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DraftEmailMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DraftEmailMessageUpsertArgs>(args: SelectSubset<T, DraftEmailMessageUpsertArgs<ExtArgs>>): Prisma__DraftEmailMessageClient<$Result.GetResult<Prisma.$DraftEmailMessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DraftEmailMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageCountArgs} args - Arguments to filter DraftEmailMessages to count.
+     * @example
+     * // Count the number of DraftEmailMessages
+     * const count = await prisma.draftEmailMessage.count({
+     *   where: {
+     *     // ... the filter for the DraftEmailMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends DraftEmailMessageCountArgs>(
+      args?: Subset<T, DraftEmailMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DraftEmailMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DraftEmailMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DraftEmailMessageAggregateArgs>(args: Subset<T, DraftEmailMessageAggregateArgs>): Prisma.PrismaPromise<GetDraftEmailMessageAggregateType<T>>
+
+    /**
+     * Group by DraftEmailMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DraftEmailMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DraftEmailMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DraftEmailMessageGroupByArgs['orderBy'] }
+        : { orderBy?: DraftEmailMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DraftEmailMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDraftEmailMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DraftEmailMessage model
+   */
+  readonly fields: DraftEmailMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DraftEmailMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DraftEmailMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends ConnectedAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ConnectedAccountDefaultArgs<ExtArgs>>): Prisma__ConnectedAccountClient<$Result.GetResult<Prisma.$ConnectedAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DraftEmailMessage model
+   */
+  interface DraftEmailMessageFieldRefs {
+    readonly id: FieldRef<"DraftEmailMessage", 'String'>
+    readonly accountId: FieldRef<"DraftEmailMessage", 'String'>
+    readonly fromAddress: FieldRef<"DraftEmailMessage", 'String'>
+    readonly to: FieldRef<"DraftEmailMessage", 'String[]'>
+    readonly toCc: FieldRef<"DraftEmailMessage", 'String[]'>
+    readonly toBcc: FieldRef<"DraftEmailMessage", 'String[]'>
+    readonly replyTo: FieldRef<"DraftEmailMessage", 'String'>
+    readonly subject: FieldRef<"DraftEmailMessage", 'String'>
+    readonly body: FieldRef<"DraftEmailMessage", 'String'>
+    readonly attachments: FieldRef<"DraftEmailMessage", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DraftEmailMessage findUnique
+   */
+  export type DraftEmailMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which DraftEmailMessage to fetch.
+     */
+    where: DraftEmailMessageWhereUniqueInput
+  }
+
+  /**
+   * DraftEmailMessage findUniqueOrThrow
+   */
+  export type DraftEmailMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which DraftEmailMessage to fetch.
+     */
+    where: DraftEmailMessageWhereUniqueInput
+  }
+
+  /**
+   * DraftEmailMessage findFirst
+   */
+  export type DraftEmailMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which DraftEmailMessage to fetch.
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DraftEmailMessages to fetch.
+     */
+    orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DraftEmailMessages.
+     */
+    cursor?: DraftEmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DraftEmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DraftEmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DraftEmailMessages.
+     */
+    distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * DraftEmailMessage findFirstOrThrow
+   */
+  export type DraftEmailMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which DraftEmailMessage to fetch.
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DraftEmailMessages to fetch.
+     */
+    orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DraftEmailMessages.
+     */
+    cursor?: DraftEmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DraftEmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DraftEmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DraftEmailMessages.
+     */
+    distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * DraftEmailMessage findMany
+   */
+  export type DraftEmailMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which DraftEmailMessages to fetch.
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DraftEmailMessages to fetch.
+     */
+    orderBy?: DraftEmailMessageOrderByWithRelationInput | DraftEmailMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DraftEmailMessages.
+     */
+    cursor?: DraftEmailMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DraftEmailMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DraftEmailMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DraftEmailMessages.
+     */
+    distinct?: DraftEmailMessageScalarFieldEnum | DraftEmailMessageScalarFieldEnum[]
+  }
+
+  /**
+   * DraftEmailMessage create
+   */
+  export type DraftEmailMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DraftEmailMessage.
+     */
+    data: XOR<DraftEmailMessageCreateInput, DraftEmailMessageUncheckedCreateInput>
+  }
+
+  /**
+   * DraftEmailMessage createMany
+   */
+  export type DraftEmailMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DraftEmailMessages.
+     */
+    data: DraftEmailMessageCreateManyInput | DraftEmailMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DraftEmailMessage createManyAndReturn
+   */
+  export type DraftEmailMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * The data used to create many DraftEmailMessages.
+     */
+    data: DraftEmailMessageCreateManyInput | DraftEmailMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DraftEmailMessage update
+   */
+  export type DraftEmailMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DraftEmailMessage.
+     */
+    data: XOR<DraftEmailMessageUpdateInput, DraftEmailMessageUncheckedUpdateInput>
+    /**
+     * Choose, which DraftEmailMessage to update.
+     */
+    where: DraftEmailMessageWhereUniqueInput
+  }
+
+  /**
+   * DraftEmailMessage updateMany
+   */
+  export type DraftEmailMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DraftEmailMessages.
+     */
+    data: XOR<DraftEmailMessageUpdateManyMutationInput, DraftEmailMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which DraftEmailMessages to update
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * Limit how many DraftEmailMessages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DraftEmailMessage updateManyAndReturn
+   */
+  export type DraftEmailMessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * The data used to update DraftEmailMessages.
+     */
+    data: XOR<DraftEmailMessageUpdateManyMutationInput, DraftEmailMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which DraftEmailMessages to update
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * Limit how many DraftEmailMessages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DraftEmailMessage upsert
+   */
+  export type DraftEmailMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DraftEmailMessage to update in case it exists.
+     */
+    where: DraftEmailMessageWhereUniqueInput
+    /**
+     * In case the DraftEmailMessage found by the `where` argument doesn't exist, create a new DraftEmailMessage with this data.
+     */
+    create: XOR<DraftEmailMessageCreateInput, DraftEmailMessageUncheckedCreateInput>
+    /**
+     * In case the DraftEmailMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DraftEmailMessageUpdateInput, DraftEmailMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * DraftEmailMessage delete
+   */
+  export type DraftEmailMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+    /**
+     * Filter which DraftEmailMessage to delete.
+     */
+    where: DraftEmailMessageWhereUniqueInput
+  }
+
+  /**
+   * DraftEmailMessage deleteMany
+   */
+  export type DraftEmailMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DraftEmailMessages to delete
+     */
+    where?: DraftEmailMessageWhereInput
+    /**
+     * Limit how many DraftEmailMessages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DraftEmailMessage without action
+   */
+  export type DraftEmailMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DraftEmailMessage
+     */
+    select?: DraftEmailMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DraftEmailMessage
+     */
+    omit?: DraftEmailMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DraftEmailMessageInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Mailbox
    */
 
@@ -13100,6 +14340,22 @@ export namespace Prisma {
   export type EmailMessageScalarFieldEnum = (typeof EmailMessageScalarFieldEnum)[keyof typeof EmailMessageScalarFieldEnum]
 
 
+  export const DraftEmailMessageScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    fromAddress: 'fromAddress',
+    to: 'to',
+    toCc: 'toCc',
+    toBcc: 'toBcc',
+    replyTo: 'replyTo',
+    subject: 'subject',
+    body: 'body',
+    attachments: 'attachments'
+  };
+
+  export type DraftEmailMessageScalarFieldEnum = (typeof DraftEmailMessageScalarFieldEnum)[keyof typeof DraftEmailMessageScalarFieldEnum]
+
+
   export const MailboxScalarFieldEnum: {
     id: 'id',
     email: 'email',
@@ -13305,6 +14561,7 @@ export namespace Prisma {
     lastSynced?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
     status?: StringFilter<"ConnectedAccount"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
+    draftEmailMessages?: DraftEmailMessageListRelationFilter
   }
 
   export type ConnectedAccountOrderByWithRelationInput = {
@@ -13317,6 +14574,7 @@ export namespace Prisma {
     lastSynced?: SortOrderInput | SortOrder
     status?: SortOrder
     smtpAccounts?: SmtpAccountOrderByRelationAggregateInput
+    draftEmailMessages?: DraftEmailMessageOrderByRelationAggregateInput
   }
 
   export type ConnectedAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -13332,6 +14590,7 @@ export namespace Prisma {
     lastSynced?: DateTimeNullableFilter<"ConnectedAccount"> | Date | string | null
     status?: StringFilter<"ConnectedAccount"> | string
     smtpAccounts?: SmtpAccountListRelationFilter
+    draftEmailMessages?: DraftEmailMessageListRelationFilter
   }, "id">
 
   export type ConnectedAccountOrderByWithAggregationInput = {
@@ -13745,6 +15004,86 @@ export namespace Prisma {
     receivedAt?: DateTimeWithAggregatesFilter<"EmailMessage"> | Date | string
   }
 
+  export type DraftEmailMessageWhereInput = {
+    AND?: DraftEmailMessageWhereInput | DraftEmailMessageWhereInput[]
+    OR?: DraftEmailMessageWhereInput[]
+    NOT?: DraftEmailMessageWhereInput | DraftEmailMessageWhereInput[]
+    id?: UuidFilter<"DraftEmailMessage"> | string
+    accountId?: StringFilter<"DraftEmailMessage"> | string
+    fromAddress?: StringFilter<"DraftEmailMessage"> | string
+    to?: StringNullableListFilter<"DraftEmailMessage">
+    toCc?: StringNullableListFilter<"DraftEmailMessage">
+    toBcc?: StringNullableListFilter<"DraftEmailMessage">
+    replyTo?: StringNullableFilter<"DraftEmailMessage"> | string | null
+    subject?: StringFilter<"DraftEmailMessage"> | string
+    body?: StringFilter<"DraftEmailMessage"> | string
+    attachments?: JsonFilter<"DraftEmailMessage">
+    account?: XOR<ConnectedAccountScalarRelationFilter, ConnectedAccountWhereInput>
+  }
+
+  export type DraftEmailMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    toCc?: SortOrder
+    toBcc?: SortOrder
+    replyTo?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    account?: ConnectedAccountOrderByWithRelationInput
+  }
+
+  export type DraftEmailMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DraftEmailMessageWhereInput | DraftEmailMessageWhereInput[]
+    OR?: DraftEmailMessageWhereInput[]
+    NOT?: DraftEmailMessageWhereInput | DraftEmailMessageWhereInput[]
+    accountId?: StringFilter<"DraftEmailMessage"> | string
+    fromAddress?: StringFilter<"DraftEmailMessage"> | string
+    to?: StringNullableListFilter<"DraftEmailMessage">
+    toCc?: StringNullableListFilter<"DraftEmailMessage">
+    toBcc?: StringNullableListFilter<"DraftEmailMessage">
+    replyTo?: StringNullableFilter<"DraftEmailMessage"> | string | null
+    subject?: StringFilter<"DraftEmailMessage"> | string
+    body?: StringFilter<"DraftEmailMessage"> | string
+    attachments?: JsonFilter<"DraftEmailMessage">
+    account?: XOR<ConnectedAccountScalarRelationFilter, ConnectedAccountWhereInput>
+  }, "id">
+
+  export type DraftEmailMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    toCc?: SortOrder
+    toBcc?: SortOrder
+    replyTo?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+    _count?: DraftEmailMessageCountOrderByAggregateInput
+    _max?: DraftEmailMessageMaxOrderByAggregateInput
+    _min?: DraftEmailMessageMinOrderByAggregateInput
+  }
+
+  export type DraftEmailMessageScalarWhereWithAggregatesInput = {
+    AND?: DraftEmailMessageScalarWhereWithAggregatesInput | DraftEmailMessageScalarWhereWithAggregatesInput[]
+    OR?: DraftEmailMessageScalarWhereWithAggregatesInput[]
+    NOT?: DraftEmailMessageScalarWhereWithAggregatesInput | DraftEmailMessageScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"DraftEmailMessage"> | string
+    accountId?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
+    fromAddress?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
+    to?: StringNullableListFilter<"DraftEmailMessage">
+    toCc?: StringNullableListFilter<"DraftEmailMessage">
+    toBcc?: StringNullableListFilter<"DraftEmailMessage">
+    replyTo?: StringNullableWithAggregatesFilter<"DraftEmailMessage"> | string | null
+    subject?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
+    body?: StringWithAggregatesFilter<"DraftEmailMessage"> | string
+    attachments?: JsonWithAggregatesFilter<"DraftEmailMessage">
+  }
+
   export type MailboxWhereInput = {
     AND?: MailboxWhereInput | MailboxWhereInput[]
     OR?: MailboxWhereInput[]
@@ -13956,6 +15295,7 @@ export namespace Prisma {
     lastSynced?: Date | string | null
     status: string
     smtpAccounts?: SmtpAccountCreateNestedManyWithoutAccountInput
+    draftEmailMessages?: DraftEmailMessageCreateNestedManyWithoutAccountInput
   }
 
   export type ConnectedAccountUncheckedCreateInput = {
@@ -13968,6 +15308,7 @@ export namespace Prisma {
     lastSynced?: Date | string | null
     status: string
     smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutAccountInput
+    draftEmailMessages?: DraftEmailMessageUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type ConnectedAccountUpdateInput = {
@@ -13980,6 +15321,7 @@ export namespace Prisma {
     lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     smtpAccounts?: SmtpAccountUpdateManyWithoutAccountNestedInput
+    draftEmailMessages?: DraftEmailMessageUpdateManyWithoutAccountNestedInput
   }
 
   export type ConnectedAccountUncheckedUpdateInput = {
@@ -13992,6 +15334,7 @@ export namespace Prisma {
     lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput
+    draftEmailMessages?: DraftEmailMessageUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type ConnectedAccountCreateManyInput = {
@@ -14438,6 +15781,96 @@ export namespace Prisma {
     receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DraftEmailMessageCreateInput = {
+    id?: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+    account: ConnectedAccountCreateNestedOneWithoutDraftEmailMessagesInput
+  }
+
+  export type DraftEmailMessageUncheckedCreateInput = {
+    id?: string
+    accountId: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+    account?: ConnectedAccountUpdateOneRequiredWithoutDraftEmailMessagesNestedInput
+  }
+
+  export type DraftEmailMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageCreateManyInput = {
+    id?: string
+    accountId: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
   export type MailboxCreateInput = {
     id?: string
     email: string
@@ -14700,12 +16133,22 @@ export namespace Prisma {
     none?: SmtpAccountWhereInput
   }
 
+  export type DraftEmailMessageListRelationFilter = {
+    every?: DraftEmailMessageWhereInput
+    some?: DraftEmailMessageWhereInput
+    none?: DraftEmailMessageWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
   export type SmtpAccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DraftEmailMessageOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -15214,6 +16657,50 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type ConnectedAccountScalarRelationFilter = {
+    is?: ConnectedAccountWhereInput
+    isNot?: ConnectedAccountWhereInput
+  }
+
+  export type DraftEmailMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    fromAddress?: SortOrder
+    to?: SortOrder
+    toCc?: SortOrder
+    toBcc?: SortOrder
+    replyTo?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+    attachments?: SortOrder
+  }
+
+  export type DraftEmailMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    fromAddress?: SortOrder
+    replyTo?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+  }
+
+  export type DraftEmailMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    fromAddress?: SortOrder
+    replyTo?: SortOrder
+    subject?: SortOrder
+    body?: SortOrder
+  }
+
   export type MailBodyListRelationFilter = {
     every?: MailBodyWhereInput
     some?: MailBodyWhereInput
@@ -15285,11 +16772,6 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type ConnectedAccountScalarRelationFilter = {
-    is?: ConnectedAccountWhereInput
-    isNot?: ConnectedAccountWhereInput
-  }
-
   export type SmtpAccountCountOrderByAggregateInput = {
     id?: SortOrder
     accountId?: SortOrder
@@ -15327,11 +16809,25 @@ export namespace Prisma {
     connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
   }
 
+  export type DraftEmailMessageCreateNestedManyWithoutAccountInput = {
+    create?: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput> | DraftEmailMessageCreateWithoutAccountInput[] | DraftEmailMessageUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: DraftEmailMessageCreateOrConnectWithoutAccountInput | DraftEmailMessageCreateOrConnectWithoutAccountInput[]
+    createMany?: DraftEmailMessageCreateManyAccountInputEnvelope
+    connect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+  }
+
   export type SmtpAccountUncheckedCreateNestedManyWithoutAccountInput = {
     create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
     createMany?: SmtpAccountCreateManyAccountInputEnvelope
     connect?: SmtpAccountWhereUniqueInput | SmtpAccountWhereUniqueInput[]
+  }
+
+  export type DraftEmailMessageUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput> | DraftEmailMessageCreateWithoutAccountInput[] | DraftEmailMessageUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: DraftEmailMessageCreateOrConnectWithoutAccountInput | DraftEmailMessageCreateOrConnectWithoutAccountInput[]
+    createMany?: DraftEmailMessageCreateManyAccountInputEnvelope
+    connect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -15360,6 +16856,20 @@ export namespace Prisma {
     deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
   }
 
+  export type DraftEmailMessageUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput> | DraftEmailMessageCreateWithoutAccountInput[] | DraftEmailMessageUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: DraftEmailMessageCreateOrConnectWithoutAccountInput | DraftEmailMessageCreateOrConnectWithoutAccountInput[]
+    upsert?: DraftEmailMessageUpsertWithWhereUniqueWithoutAccountInput | DraftEmailMessageUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: DraftEmailMessageCreateManyAccountInputEnvelope
+    set?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    disconnect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    delete?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    connect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    update?: DraftEmailMessageUpdateWithWhereUniqueWithoutAccountInput | DraftEmailMessageUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: DraftEmailMessageUpdateManyWithWhereWithoutAccountInput | DraftEmailMessageUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: DraftEmailMessageScalarWhereInput | DraftEmailMessageScalarWhereInput[]
+  }
+
   export type SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput = {
     create?: XOR<SmtpAccountCreateWithoutAccountInput, SmtpAccountUncheckedCreateWithoutAccountInput> | SmtpAccountCreateWithoutAccountInput[] | SmtpAccountUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: SmtpAccountCreateOrConnectWithoutAccountInput | SmtpAccountCreateOrConnectWithoutAccountInput[]
@@ -15372,6 +16882,20 @@ export namespace Prisma {
     update?: SmtpAccountUpdateWithWhereUniqueWithoutAccountInput | SmtpAccountUpdateWithWhereUniqueWithoutAccountInput[]
     updateMany?: SmtpAccountUpdateManyWithWhereWithoutAccountInput | SmtpAccountUpdateManyWithWhereWithoutAccountInput[]
     deleteMany?: SmtpAccountScalarWhereInput | SmtpAccountScalarWhereInput[]
+  }
+
+  export type DraftEmailMessageUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput> | DraftEmailMessageCreateWithoutAccountInput[] | DraftEmailMessageUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: DraftEmailMessageCreateOrConnectWithoutAccountInput | DraftEmailMessageCreateOrConnectWithoutAccountInput[]
+    upsert?: DraftEmailMessageUpsertWithWhereUniqueWithoutAccountInput | DraftEmailMessageUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: DraftEmailMessageCreateManyAccountInputEnvelope
+    set?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    disconnect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    delete?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    connect?: DraftEmailMessageWhereUniqueInput | DraftEmailMessageWhereUniqueInput[]
+    update?: DraftEmailMessageUpdateWithWhereUniqueWithoutAccountInput | DraftEmailMessageUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: DraftEmailMessageUpdateManyWithWhereWithoutAccountInput | DraftEmailMessageUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: DraftEmailMessageScalarWhereInput | DraftEmailMessageScalarWhereInput[]
   }
 
   export type EmailAddressCreateNestedManyWithoutAccountInput = {
@@ -15631,6 +17155,47 @@ export namespace Prisma {
     delete?: EmailAddressWhereInput | boolean
     connect?: EmailAddressWhereUniqueInput
     update?: XOR<XOR<EmailAddressUpdateToOneWithWhereWithoutEmailMessagesInput, EmailAddressUpdateWithoutEmailMessagesInput>, EmailAddressUncheckedUpdateWithoutEmailMessagesInput>
+  }
+
+  export type DraftEmailMessageCreatetoInput = {
+    set: string[]
+  }
+
+  export type DraftEmailMessageCreatetoCcInput = {
+    set: string[]
+  }
+
+  export type DraftEmailMessageCreatetoBccInput = {
+    set: string[]
+  }
+
+  export type ConnectedAccountCreateNestedOneWithoutDraftEmailMessagesInput = {
+    create?: XOR<ConnectedAccountCreateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedCreateWithoutDraftEmailMessagesInput>
+    connectOrCreate?: ConnectedAccountCreateOrConnectWithoutDraftEmailMessagesInput
+    connect?: ConnectedAccountWhereUniqueInput
+  }
+
+  export type DraftEmailMessageUpdatetoInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type DraftEmailMessageUpdatetoCcInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type DraftEmailMessageUpdatetoBccInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type ConnectedAccountUpdateOneRequiredWithoutDraftEmailMessagesNestedInput = {
+    create?: XOR<ConnectedAccountCreateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedCreateWithoutDraftEmailMessagesInput>
+    connectOrCreate?: ConnectedAccountCreateOrConnectWithoutDraftEmailMessagesInput
+    upsert?: ConnectedAccountUpsertWithoutDraftEmailMessagesInput
+    connect?: ConnectedAccountWhereUniqueInput
+    update?: XOR<XOR<ConnectedAccountUpdateToOneWithWhereWithoutDraftEmailMessagesInput, ConnectedAccountUpdateWithoutDraftEmailMessagesInput>, ConnectedAccountUncheckedUpdateWithoutDraftEmailMessagesInput>
   }
 
   export type MailBodyCreateNestedManyWithoutMailboxInput = {
@@ -16073,6 +17638,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DraftEmailMessageCreateWithoutAccountInput = {
+    id?: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUncheckedCreateWithoutAccountInput = {
+    id?: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageCreateOrConnectWithoutAccountInput = {
+    where: DraftEmailMessageWhereUniqueInput
+    create: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput>
+  }
+
+  export type DraftEmailMessageCreateManyAccountInputEnvelope = {
+    data: DraftEmailMessageCreateManyAccountInput | DraftEmailMessageCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SmtpAccountUpsertWithWhereUniqueWithoutAccountInput = {
     where: SmtpAccountWhereUniqueInput
     update: XOR<SmtpAccountUpdateWithoutAccountInput, SmtpAccountUncheckedUpdateWithoutAccountInput>
@@ -16100,6 +17699,38 @@ export namespace Prisma {
     expiresOn?: DateTimeNullableFilter<"SmtpAccount"> | Date | string | null
     status?: StringFilter<"SmtpAccount"> | string
     createdOn?: DateTimeFilter<"SmtpAccount"> | Date | string
+  }
+
+  export type DraftEmailMessageUpsertWithWhereUniqueWithoutAccountInput = {
+    where: DraftEmailMessageWhereUniqueInput
+    update: XOR<DraftEmailMessageUpdateWithoutAccountInput, DraftEmailMessageUncheckedUpdateWithoutAccountInput>
+    create: XOR<DraftEmailMessageCreateWithoutAccountInput, DraftEmailMessageUncheckedCreateWithoutAccountInput>
+  }
+
+  export type DraftEmailMessageUpdateWithWhereUniqueWithoutAccountInput = {
+    where: DraftEmailMessageWhereUniqueInput
+    data: XOR<DraftEmailMessageUpdateWithoutAccountInput, DraftEmailMessageUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type DraftEmailMessageUpdateManyWithWhereWithoutAccountInput = {
+    where: DraftEmailMessageScalarWhereInput
+    data: XOR<DraftEmailMessageUpdateManyMutationInput, DraftEmailMessageUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type DraftEmailMessageScalarWhereInput = {
+    AND?: DraftEmailMessageScalarWhereInput | DraftEmailMessageScalarWhereInput[]
+    OR?: DraftEmailMessageScalarWhereInput[]
+    NOT?: DraftEmailMessageScalarWhereInput | DraftEmailMessageScalarWhereInput[]
+    id?: UuidFilter<"DraftEmailMessage"> | string
+    accountId?: StringFilter<"DraftEmailMessage"> | string
+    fromAddress?: StringFilter<"DraftEmailMessage"> | string
+    to?: StringNullableListFilter<"DraftEmailMessage">
+    toCc?: StringNullableListFilter<"DraftEmailMessage">
+    toBcc?: StringNullableListFilter<"DraftEmailMessage">
+    replyTo?: StringNullableFilter<"DraftEmailMessage"> | string | null
+    subject?: StringFilter<"DraftEmailMessage"> | string
+    body?: StringFilter<"DraftEmailMessage"> | string
+    attachments?: JsonFilter<"DraftEmailMessage">
   }
 
   export type EmailAddressCreateWithoutAccountInput = {
@@ -16515,6 +18146,70 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ConnectedAccountCreateWithoutDraftEmailMessagesInput = {
+    id?: string
+    connectionId: string
+    neupid: string
+    displayName: string
+    displayImage?: string | null
+    lastActive?: Date | string | null
+    lastSynced?: Date | string | null
+    status: string
+    smtpAccounts?: SmtpAccountCreateNestedManyWithoutAccountInput
+  }
+
+  export type ConnectedAccountUncheckedCreateWithoutDraftEmailMessagesInput = {
+    id?: string
+    connectionId: string
+    neupid: string
+    displayName: string
+    displayImage?: string | null
+    lastActive?: Date | string | null
+    lastSynced?: Date | string | null
+    status: string
+    smtpAccounts?: SmtpAccountUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type ConnectedAccountCreateOrConnectWithoutDraftEmailMessagesInput = {
+    where: ConnectedAccountWhereUniqueInput
+    create: XOR<ConnectedAccountCreateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedCreateWithoutDraftEmailMessagesInput>
+  }
+
+  export type ConnectedAccountUpsertWithoutDraftEmailMessagesInput = {
+    update: XOR<ConnectedAccountUpdateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedUpdateWithoutDraftEmailMessagesInput>
+    create: XOR<ConnectedAccountCreateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedCreateWithoutDraftEmailMessagesInput>
+    where?: ConnectedAccountWhereInput
+  }
+
+  export type ConnectedAccountUpdateToOneWithWhereWithoutDraftEmailMessagesInput = {
+    where?: ConnectedAccountWhereInput
+    data: XOR<ConnectedAccountUpdateWithoutDraftEmailMessagesInput, ConnectedAccountUncheckedUpdateWithoutDraftEmailMessagesInput>
+  }
+
+  export type ConnectedAccountUpdateWithoutDraftEmailMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    connectionId?: StringFieldUpdateOperationsInput | string
+    neupid?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    smtpAccounts?: SmtpAccountUpdateManyWithoutAccountNestedInput
+  }
+
+  export type ConnectedAccountUncheckedUpdateWithoutDraftEmailMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    connectionId?: StringFieldUpdateOperationsInput | string
+    neupid?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    smtpAccounts?: SmtpAccountUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
   export type MailBodyCreateWithoutMailboxInput = {
     id?: string
     subject: string
@@ -16682,6 +18377,7 @@ export namespace Prisma {
     lastActive?: Date | string | null
     lastSynced?: Date | string | null
     status: string
+    draftEmailMessages?: DraftEmailMessageCreateNestedManyWithoutAccountInput
   }
 
   export type ConnectedAccountUncheckedCreateWithoutSmtpAccountsInput = {
@@ -16693,6 +18389,7 @@ export namespace Prisma {
     lastActive?: Date | string | null
     lastSynced?: Date | string | null
     status: string
+    draftEmailMessages?: DraftEmailMessageUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type ConnectedAccountCreateOrConnectWithoutSmtpAccountsInput = {
@@ -16741,6 +18438,7 @@ export namespace Prisma {
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    draftEmailMessages?: DraftEmailMessageUpdateManyWithoutAccountNestedInput
   }
 
   export type ConnectedAccountUncheckedUpdateWithoutSmtpAccountsInput = {
@@ -16752,6 +18450,7 @@ export namespace Prisma {
     lastActive?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastSynced?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    draftEmailMessages?: DraftEmailMessageUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type MailboxUpsertWithoutSmtpAccountsInput = {
@@ -16790,6 +18489,18 @@ export namespace Prisma {
     createdOn: Date | string
   }
 
+  export type DraftEmailMessageCreateManyAccountInput = {
+    id?: string
+    fromAddress: string
+    to?: DraftEmailMessageCreatetoInput | string[]
+    toCc?: DraftEmailMessageCreatetoCcInput | string[]
+    toBcc?: DraftEmailMessageCreatetoBccInput | string[]
+    replyTo?: string | null
+    subject?: string
+    body?: string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
   export type SmtpAccountUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     passphrase?: StringFieldUpdateOperationsInput | string
@@ -16815,6 +18526,42 @@ export namespace Prisma {
     expiresOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DraftEmailMessageUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type DraftEmailMessageUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fromAddress?: StringFieldUpdateOperationsInput | string
+    to?: DraftEmailMessageUpdatetoInput | string[]
+    toCc?: DraftEmailMessageUpdatetoCcInput | string[]
+    toBcc?: DraftEmailMessageUpdatetoBccInput | string[]
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    attachments?: JsonNullValueInput | InputJsonValue
   }
 
   export type EmailAddressCreateManyAccountInput = {

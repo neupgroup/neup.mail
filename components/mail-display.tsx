@@ -11,6 +11,7 @@ import {
   Forward,
   Inbox,
   MoreVertical,
+  Pencil,
   ReplyAll,
   Reply,
   ShieldCheck,
@@ -53,6 +54,7 @@ import {
 
 interface MailDisplayProps {
   mail: Mail | null
+  onEditDraft?: (mail: Mail) => void
 }
 
 const formSchema = z.object({
@@ -60,7 +62,7 @@ const formSchema = z.object({
 })
 const basePath = process.env.NEXT_PUBLIC_APP_BASEPATH ?? ''
 
-export function MailDisplay({ mail }: MailDisplayProps) {
+export function MailDisplay({ mail, onEditDraft }: MailDisplayProps) {
   const { toast } = useToast()
   const [summary, setSummary] = useState<{ mailId: string; text: string; spam: { likeliness: 'low' | 'mid' | 'high' } | null } | null>(null)
   const [summaryError, setSummaryError] = useState<string | null>(null)
@@ -74,6 +76,10 @@ export function MailDisplay({ mail }: MailDisplayProps) {
       return
     }
     const selectedMail = mail
+    if (selectedMail.folder === "drafts") {
+      setIsSummarizing(false)
+      return
+    }
     let isCurrentMail = true
     setSummary(selectedMail.summary ? {
       mailId: selectedMail.id,
@@ -88,32 +94,49 @@ export function MailDisplay({ mail }: MailDisplayProps) {
       senderAddress: selectedMail.email,
       recipientAddresses: selectedMail.recipients,
       sentAt: selectedMail.date,
+      direction: selectedMail.direction,
     }
     async function reviewEmail() {
+      const getPath = `${basePath}/bridge/api.v1/mails/${encodeURIComponent(selectedMail.id)}/summary`
+      type ReviewResult = { summary: string | null; spam: { likeliness: 'low' | 'mid' | 'high' } | null; reviewComplete: boolean }
+      let review: ReviewResult | null = null
       try {
-        const getPath = `${basePath}/bridge/api.v1/mails/${encodeURIComponent(selectedMail.id)}/summary`
         const savedResponse = await fetch(getPath)
-        const savedPayload = await savedResponse.json() as { result?: { summary: string | null; spam: { likeliness: 'low' | 'mid' | 'high' } | null; reviewComplete: boolean }; error?: { description?: string } }
-        if (!savedResponse.ok || !savedPayload.result) throw new Error(savedPayload.error?.description ?? 'Email review could not be loaded.')
-        let review = savedPayload.result
-        const needsReview = !review.summary || !review.reviewComplete
-        if (needsReview) {
-          if (isCurrentMail) setIsSummarizing(true)
+        const savedPayload = await savedResponse.json() as { result?: ReviewResult }
+        if (savedResponse.ok && savedPayload.result) review = savedPayload.result
+      } catch {
+        // Try generating the review when loading the saved result fails.
+      }
+
+      if (!review?.summary?.trim() || !review.reviewComplete) {
+        if (isCurrentMail) setIsSummarizing(true)
+        try {
           const response = await fetch(getPath, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(reviewInput),
           })
-          const payload = await response.json() as { result?: { summary: string; spam: { likeliness: 'low' | 'mid' | 'high' } | null; reviewComplete: boolean }; error?: { description?: string } }
-          if (!response.ok || !payload.result) throw new Error(payload.error?.description ?? 'Email review could not be generated.')
-          review = payload.result
+          const payload = await response.json() as { result?: ReviewResult; error?: { description?: string } }
+          if (response.ok && payload.result) {
+            review = payload.result
+          } else {
+            const retryResponse = await fetch(getPath)
+            const retryPayload = await retryResponse.json() as { result?: ReviewResult }
+            if (retryResponse.ok && retryPayload.result?.summary?.trim()) {
+              review = retryPayload.result
+            } else {
+              throw new Error('Summary could not be generated.')
+            }
+          }
+        } catch {
+          if (isCurrentMail) setSummaryError('Summary could not be generated.')
         }
-        if (isCurrentMail) setSummary({ mailId: selectedMail.id, text: review.summary ?? 'No summary is available for this email.', spam: review.spam })
-      } catch (error) {
-        if (isCurrentMail) setSummaryError(error instanceof Error ? error.message : "The email review could not be completed.")
-      } finally {
-        if (isCurrentMail) setIsSummarizing(false)
       }
+
+      if (isCurrentMail && review?.summary?.trim()) {
+        setSummary({ mailId: selectedMail.id, text: review.summary.trim(), spam: review.spam })
+      }
+      if (isCurrentMail) setIsSummarizing(false)
     }
 
     void reviewEmail()
@@ -218,8 +241,14 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             {mail.subject}
           </h2>
           <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-            Inbox
+            {mail.folder === "drafts" ? "Draft" : mail.direction === "outgoing" ? "Sent" : "Inbox"}
           </span>
+          {mail.folder === "drafts" && onEditDraft && (
+            <Button type="solid" variant="primary" size="sm" onClick={() => onEditDraft(mail)}>
+              <Pencil className="mr-2 h-4 w-4" />
+              Edit draft
+            </Button>
+          )}
           <Button type="ghost" variant="tertiary" size="icon" className="h-9 w-9 rounded-full">
             <Star className="h-5 w-5" />
             <span className="sr-only">Star thread</span>
@@ -265,12 +294,11 @@ export function MailDisplay({ mail }: MailDisplayProps) {
             </time>
           )}
         </div>
-        <EmailSummaryCard
+        {mail.folder !== "drafts" && <EmailSummaryCard
           summary={summary?.mailId === mail.id ? summary.text : null}
           spam={summary?.mailId === mail.id ? summary.spam : null}
-          error={summaryError}
           isLoading={isSummarizing || (summary?.mailId !== mail.id && !summaryError)}
-        />
+        />}
         <EmailBody body={mail.body} />
         {mail.attachments.length > 0 && (
           <div className="border-t border-border/80 py-7">
@@ -348,12 +376,10 @@ export function MailDisplay({ mail }: MailDisplayProps) {
 function EmailSummaryCard({
   summary,
   spam,
-  error,
   isLoading,
 }: {
   summary: string | null
   spam: { likeliness: 'low' | 'mid' | 'high' } | null
-  error: string | null
   isLoading: boolean
 }) {
   const colorClasses = spam?.likeliness === 'low'
@@ -388,10 +414,9 @@ function EmailSummaryCard({
           <span className={`float-left mr-2 mt-1 h-4 w-4 ${isLoading ? 'animate-pulse' : ''}`} aria-hidden="true">
             <Sparkles className={`h-4 w-4 ${colorClasses.icon}`} />
           </span>
-          No summary is available for this email.
+          Summary could not be generated.
         </p>
       )}
-      {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </section>
   )
 }

@@ -188,6 +188,19 @@ exports.Prisma.EmailMessageScalarFieldEnum = {
   receivedAt: 'receivedAt'
 };
 
+exports.Prisma.DraftEmailMessageScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  fromAddress: 'fromAddress',
+  to: 'to',
+  toCc: 'toCc',
+  toBcc: 'toBcc',
+  replyTo: 'replyTo',
+  subject: 'subject',
+  body: 'body',
+  attachments: 'attachments'
+};
+
 exports.Prisma.MailboxScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -260,6 +273,7 @@ exports.Prisma.ModelName = {
   Domain: 'Domain',
   EmailAddress: 'EmailAddress',
   EmailMessage: 'EmailMessage',
+  DraftEmailMessage: 'DraftEmailMessage',
   Mailbox: 'Mailbox',
   MailBody: 'MailBody',
   SmtpAccount: 'SmtpAccount'

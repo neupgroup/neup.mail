@@ -70,6 +70,20 @@ Fields:
 > mailer_identifier: string, unique;
 > received_at: timestamp, default: current_timestamp;
 
+Table: draft_email_messages, Model: DraftEmailMessage
+Fields:
+> id: uuid, default: gen_random_uuid();
+> account_id: string;
+.. references account.id;
+> from: string;
+> to: string array, default: [];
+> to_cc: string array, default: [];
+> to_bcc: string array, default: [];
+> reply_to: string, nullable;
+> subject: string, default: '';
+> body: string, default: '';
+> attachments: jsonb, default: [];
+
 Table: mailbox, Model: Mailbox
 Fields:
 > id: string, cuid;

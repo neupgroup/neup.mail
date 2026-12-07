@@ -33,6 +33,7 @@ type Mail = {
   summary?: string | null;
   spam?: SpamAssessment | null;
   direction?: "incoming" | "outgoing";
+  folder?: "drafts";
   meta?: unknown;
   senderImage?: string | null;
 };
@@ -309,14 +310,19 @@ export async function getAccounts(): Promise<Account[]> {
 
 export async function getMails(): Promise<Mail[]> {
   await fetchMailsFromMailer();
+  const authToken = (await cookies()).get("auth")?.value;
+  const activeAccount = await getOrCreateActiveAccount(authToken);
 
-  const [mailBodies, emailMessages, identities] = await Promise.all([
+  const [mailBodies, emailMessages, identities, draftMessages] = await Promise.all([
     prisma.mailBody.findMany({
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
     }),
     prisma.emailMessage.findMany({ orderBy: { receivedAt: "desc" } }),
     prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
+    activeAccount
+      ? prisma.draftEmailMessage.findMany({ where: { accountId: activeAccount.id } })
+      : Promise.resolve([]),
   ]);
 
   const legacyMails = await Promise.all(mailBodies.map(async (mail) => {
@@ -366,7 +372,28 @@ export async function getMails(): Promise<Mail[]> {
     };
   }));
 
-  return [...legacyMails, ...savedEmails].map((mail) => applyIdentity(mail, identities)).sort(
+  const drafts = await Promise.all(draftMessages.map(async (draft) => {
+    const body = await renderInboundMailBody(draft.body);
+    return {
+      id: draft.id,
+      name: draft.fromAddress,
+      email: draft.fromAddress,
+      subject: draft.subject || "No Subject",
+      text: body.text,
+      body: body.html,
+      date: new Date().toISOString(),
+      read: false,
+      labels: ["draft"],
+      attachments: Array.isArray(draft.attachments) ? draft.attachments : [],
+      recipients: draft.to,
+      direction: "outgoing" as const,
+      folder: "drafts" as const,
+      meta: { toCc: draft.toCc, toBcc: draft.toBcc, replyTo: draft.replyTo },
+      senderImage: null,
+    };
+  }));
+
+  return [...legacyMails, ...savedEmails, ...drafts].map((mail) => applyIdentity(mail, identities)).sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
 }

@@ -17,7 +17,7 @@ cd @mailer
 go run .
 ```
 
-The HTTP API listens on `PORT` when set, otherwise `MAILER_ADDR` (default `:6245`). Inbound SMTP listens on `:25`.
+The HTTP API listens on `PORT` when set, otherwise `MAILER_ADDR` (default `:6245`). Inbound SMTP listens on `:25` and requires STARTTLS certificate and key files.
 
 On Linux, port 25 requires a bind capability. After building the `neupmailer` executable and installing the Supervisor config, run `sudo ./enable-smtp-port25.sh` from the deployed mailer directory. The script grants the capability and discovers the Supervisor program name from its config, so it does not depend on the generated program ID.
 
@@ -35,6 +35,8 @@ chmod 600 mail.private.key
 
 ```sh
 MAILER_ADDR=:6245
+SMTP_TLS_CERT_FILE=/etc/letsencrypt/live/mail.example.com/fullchain.pem
+SMTP_TLS_KEY_FILE=/etc/letsencrypt/live/mail.example.com/privkey.pem
 MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
 MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
@@ -62,6 +64,8 @@ IMAP_TLS=true
 IMAP_MAILBOX=INBOX
 IMAP_LIMIT=50
 ```
+
+Inbound SMTP advertises `STARTTLS` after `EHLO` and rejects `MAIL FROM` until TLS is active. Set `SMTP_TLS_CERT_FILE` and `SMTP_TLS_KEY_FILE` to the certificate chain and private key for the SMTP hostname before starting the service. Outbound SMTP on ports other than `465` also requires STARTTLS; `SMTP_TLS=true` or port `465` uses implicit TLS.
 
 If `MAILER_API_TOKEN` is set, application requests must send:
 
@@ -105,7 +109,7 @@ When deployed behind the Neup.Mail base path, the same handlers are available at
 
 These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`. `DELETE /bridge/api.v1/mailer/mails/{identifier}` removes a queue item after the Next.js app has saved it to the database. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/mails` and removes each item from the mailer after its database save succeeds.
 
-Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally and reads the full `DATA`. Accepted messages are immediately POSTed to Next.js at `/bridge/api.v1/receive/mails`; quarantined messages go to `/bridge/api.v1/receive/mails/quarrantined`; rejected messages go to `/bridge/api.v1/receive/mails/rejected`. The mailer sends the SMTP response after the message is durably queued locally. Queue files are retried every five minutes and removed after Next.js responds with `{ "status": "received" }`.
+Inbound SMTP messages arrive on port `25` over a required STARTTLS connection. The mailer accepts `RCPT TO` provisionally and reads the full `DATA` only after TLS negotiation. Accepted messages are immediately POSTed to Next.js at `/bridge/api.v1/receive/mails`; quarantined messages go to `/bridge/api.v1/receive/mails/quarrantined`; rejected messages go to `/bridge/api.v1/receive/mails/rejected`. The mailer sends the SMTP response after the message is durably queued locally. Queue files are retried every five minutes and removed after Next.js responds with `{ "status": "received" }`.
 
 The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Quarantined and rejected messages are queued under `MAILER_EMAIL_QUEUE_DIR/quarantined` and `MAILER_EMAIL_QUEUE_DIR/rejected`, then saved to `emails_messages_unaccepted` through their matching receive endpoints. These records are separate from inbox, sent, and spam messages. `reject` is still refused during SMTP; `defer` asks the sending server to retry and is not stored.
 

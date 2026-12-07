@@ -80,7 +80,47 @@ func Send(input Request, host, port, user, password, from string, useTLS bool) e
 	if useTLS || port == "465" {
 		return sendMailTLS(addr, host, auth, from, recipients, msg.Bytes())
 	}
-	return smtp.SendMail(addr, auth, from, recipients, msg.Bytes())
+	return sendMailStartTLS(addr, host, auth, from, recipients, msg.Bytes())
+}
+
+// sendMailStartTLS requires a successful STARTTLS upgrade before sending credentials or mail.
+func sendMailStartTLS(addr, host string, auth smtp.Auth, from string, to []string, msg []byte) error {
+	client, err := smtp.Dial(addr)
+	if err != nil {
+		return err
+	}
+	defer client.Close()
+	if supported, _ := client.Extension("STARTTLS"); !supported {
+		return errors.New("SMTP relay does not support STARTTLS")
+	}
+	if err := client.StartTLS(&tls.Config{ServerName: host, MinVersion: tls.VersionTLS12}); err != nil {
+		return fmt.Errorf("start SMTP TLS: %w", err)
+	}
+	if auth != nil {
+		if err := client.Auth(auth); err != nil {
+			return err
+		}
+	}
+	if err := client.Mail(from); err != nil {
+		return err
+	}
+	for _, recipient := range to {
+		if err := client.Rcpt(recipient); err != nil {
+			return err
+		}
+	}
+	writer, err := client.Data()
+	if err != nil {
+		return err
+	}
+	if _, err := writer.Write(msg); err != nil {
+		_ = writer.Close()
+		return err
+	}
+	if err := writer.Close(); err != nil {
+		return err
+	}
+	return client.Quit()
 }
 
 // writeHeader writes one RFC 5322 header line.

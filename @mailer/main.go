@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -38,6 +39,8 @@ type config struct {
 	appBaseURL          string
 	mailReceiveKey      string
 	emailQueueDir       string
+	inboundTLSCertFile  string
+	inboundTLSKeyFile   string
 	apiToken            string
 	smtpHost            string
 	smtpPort            string
@@ -57,7 +60,8 @@ type config struct {
 }
 
 type server struct {
-	cfg config
+	cfg           config
+	smtpTLSConfig *tls.Config
 }
 
 type sendRequest struct {
@@ -234,6 +238,14 @@ func main() {
 
 // listenSMTP accepts inbound SMTP connections on the configured port.
 func (s *server) listenSMTP() error {
+	certificate, err := tls.LoadX509KeyPair(s.cfg.inboundTLSCertFile, s.cfg.inboundTLSKeyFile)
+	if err != nil {
+		return fmt.Errorf("load inbound SMTP STARTTLS certificate and key: %w", err)
+	}
+	s.smtpTLSConfig = &tls.Config{
+		Certificates: []tls.Certificate{certificate},
+		MinVersion:   tls.VersionTLS12,
+	}
 	listener, err := net.Listen("tcp", ":25")
 	if err != nil {
 		return err
@@ -255,6 +267,8 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 	_ = conn.SetDeadline(time.Now().Add(5 * time.Minute))
 	reader := bufio.NewReader(conn)
 	peerIP := smtpPeerIP(conn.RemoteAddr())
+	startTLSReady := false
+	tlsActive := false
 	writeSMTPResponse(conn, "220 neup.email ESMTP ready")
 	var from string
 	var recipients []string
@@ -266,9 +280,41 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 		command := strings.TrimSpace(line)
 		upper := strings.ToUpper(command)
 		switch {
-		case strings.HasPrefix(upper, "EHLO ") || strings.HasPrefix(upper, "HELO "):
-			_, _ = io.WriteString(conn, "250-neup.email\r\n250 SIZE 26214400\r\n")
+		case strings.HasPrefix(upper, "EHLO "):
+			startTLSReady = true
+			if tlsActive {
+				_, _ = io.WriteString(conn, "250-neup.email\r\n250 SIZE 26214400\r\n")
+			} else {
+				_, _ = io.WriteString(conn, "250-neup.email\r\n250-STARTTLS\r\n250 SIZE 26214400\r\n")
+			}
+		case strings.HasPrefix(upper, "HELO "):
+			startTLSReady = false
+			writeSMTPResponse(conn, "250 neup.email")
+		case upper == "STARTTLS":
+			if tlsActive {
+				writeSMTPResponse(conn, "503 TLS is already active")
+				continue
+			}
+			if !startTLSReady {
+				writeSMTPResponse(conn, "503 issue EHLO before STARTTLS")
+				continue
+			}
+			writeSMTPResponse(conn, "220 ready to start TLS")
+			tlsConn := tls.Server(conn, s.smtpTLSConfig)
+			if err := tlsConn.Handshake(); err != nil {
+				log.Printf("inbound SMTP STARTTLS handshake failed: %v", err)
+				return
+			}
+			conn = tlsConn
+			reader = bufio.NewReader(conn)
+			tlsActive = true
+			startTLSReady = false
+			from, recipients = "", nil
 		case strings.HasPrefix(upper, "MAIL FROM:"):
+			if !tlsActive {
+				writeSMTPResponse(conn, "530 5.7.0 Must issue STARTTLS first")
+				continue
+			}
 			from = parseSMTPPath(command[len("MAIL FROM:"):])
 			recipients = nil
 			writeSMTPResponse(conn, "250 sender accepted")
@@ -546,6 +592,8 @@ func loadConfig() config {
 		appBaseURL:          strings.TrimRight(env("MAILER_APP_BASE_URL", "https://neupgroup.com/mail"), "/"),
 		mailReceiveKey:      os.Getenv("MAILER_RECEIVE_PRIVATE_KEY"),
 		emailQueueDir:       env("MAILER_EMAIL_QUEUE_DIR", "emails"),
+		inboundTLSCertFile:  strings.TrimSpace(os.Getenv("SMTP_TLS_CERT_FILE")),
+		inboundTLSKeyFile:   strings.TrimSpace(os.Getenv("SMTP_TLS_KEY_FILE")),
 		apiToken:            os.Getenv("MAILER_API_TOKEN"),
 		smtpHost:            os.Getenv("SMTP_HOST"),
 		smtpPort:            env("SMTP_PORT", "587"),

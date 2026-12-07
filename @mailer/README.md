@@ -39,8 +39,9 @@ MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/v
 MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
 MAILER_LOG_CANCEL_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts
-MAILER_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mail
-MAILER_UNACCEPTED_URL=https://neupgroup.com/mail/bridge/api.v1/mails/unaccepted
+MAILER_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/receive/mails
+MAILER_QUARANTINED_URL=https://neupgroup.com/mail/bridge/api.v1/receive/mails/quarrantined
+MAILER_REJECTED_URL=https://neupgroup.com/mail/bridge/api.v1/receive/mails/rejected
 MAILER_APP_BASE_URL=https://neupgroup.com/mail
 MAILER_RECEIVE_PRIVATE_KEY=
 MAILER_EMAIL_QUEUE_DIR=emails
@@ -104,9 +105,9 @@ When deployed behind the Neup.Mail base path, the same handlers are available at
 
 These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`. `DELETE /bridge/api.v1/mailer/mails/{identifier}` removes a queue item after the Next.js app has saved it to the database. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/mails` and removes each item from the mailer after its database save succeeds.
 
-Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally, reads the full `DATA`, then asks Next.js to accept or cancel the message. It sends the SMTP acceptance or rejection only after that response. If Next.js is unavailable, the mailer writes a pending `.txt` file under `MAILER_EMAIL_QUEUE_DIR` and retries every five minutes. The Next.js endpoint at `/bridge/api.v1/mail` responds with `{ "status": "received" }` after saving; queued files are removed after a `received` acknowledgement.
+Inbound SMTP messages arrive on port `25`. The mailer accepts `RCPT TO` provisionally and reads the full `DATA`. Accepted messages are immediately POSTed to Next.js at `/bridge/api.v1/receive/mails`; quarantined messages go to `/bridge/api.v1/receive/mails/quarrantined`; rejected messages go to `/bridge/api.v1/receive/mails/rejected`. The mailer sends the SMTP response after the message is durably queued locally. Queue files are retried every five minutes and removed after Next.js responds with `{ "status": "received" }`.
 
-The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Quarantined and rejected messages are queued under `MAILER_EMAIL_QUEUE_DIR/quarantined` and `MAILER_EMAIL_QUEUE_DIR/rejected`, then saved to `emails_messages_unaccepted` through `/bridge/api.v1/mails/unaccepted`. Queue files are removed after the app acknowledges persistence. These records are separate from inbox, sent, and spam messages. `reject` is still refused during SMTP; `defer` asks the sending server to retry and is not stored.
+The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Quarantined and rejected messages are queued under `MAILER_EMAIL_QUEUE_DIR/quarantined` and `MAILER_EMAIL_QUEUE_DIR/rejected`, then saved to `emails_messages_unaccepted` through their matching receive endpoints. These records are separate from inbox, sent, and spam messages. `reject` is still refused during SMTP; `defer` asks the sending server to retry and is not stored.
 
 ### Send Message
 

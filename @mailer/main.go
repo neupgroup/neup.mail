@@ -33,7 +33,8 @@ type config struct {
 	logSendURL          string
 	logCancelURL        string
 	mailReceiveURL      string
-	unacceptedMailURL   string
+	quarantinedMailURL  string
+	rejectedMailURL     string
 	appBaseURL          string
 	mailReceiveKey      string
 	emailQueueDir       string
@@ -538,8 +539,9 @@ func loadConfig() config {
 		logReceiveURL:       env("MAILER_LOG_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts"),
 		logSendURL:          env("MAILER_LOG_SEND_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts"),
 		logCancelURL:        env("MAILER_LOG_CANCEL_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/logCancel.ts"),
-		mailReceiveURL:      env("MAILER_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/mailer/mails"),
-		unacceptedMailURL:   env("MAILER_UNACCEPTED_URL", "https://neupgroup.com/mail/bridge/api.v1/mails/unaccepted"),
+		mailReceiveURL:      env("MAILER_RECEIVE_URL", "https://neupgroup.com/mail/bridge/api.v1/receive/mails"),
+		quarantinedMailURL:  env("MAILER_QUARANTINED_URL", "https://neupgroup.com/mail/bridge/api.v1/receive/mails/quarrantined"),
+		rejectedMailURL:     env("MAILER_REJECTED_URL", "https://neupgroup.com/mail/bridge/api.v1/receive/mails/rejected"),
 		appBaseURL:          strings.TrimRight(env("MAILER_APP_BASE_URL", "https://neupgroup.com/mail"), "/"),
 		mailReceiveKey:      os.Getenv("MAILER_RECEIVE_PRIVATE_KEY"),
 		emailQueueDir:       env("MAILER_EMAIL_QUEUE_DIR", "emails"),
@@ -689,7 +691,11 @@ func (s *server) deliverUnacceptedEmail(path string, email queuedEmail) error {
 	if err != nil {
 		return err
 	}
-	request, err := http.NewRequest(http.MethodPost, s.cfg.unacceptedMailURL, bytes.NewReader(payload))
+	endpoint := s.cfg.quarantinedMailURL
+	if email.Disposition == "reject" {
+		endpoint = s.cfg.rejectedMailURL
+	}
+	request, err := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(payload))
 	if err != nil {
 		return err
 	}
@@ -707,7 +713,7 @@ func (s *server) deliverUnacceptedEmail(path string, email queuedEmail) error {
 	if err := json.NewDecoder(response.Body).Decode(&result); err != nil {
 		return err
 	}
-	if response.StatusCode < 200 || response.StatusCode >= 300 || result.Status != "success" {
+	if response.StatusCode < 200 || response.StatusCode >= 300 || result.Status != "received" {
 		return fmt.Errorf("unaccepted email persistence returned %s", response.Status)
 	}
 	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {

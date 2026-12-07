@@ -19,7 +19,7 @@ go run .
 
 The HTTP API listens on `PORT` when set, otherwise `MAILER_ADDR` (default `:6245`). Inbound SMTP listens on `:25` and requires STARTTLS certificate and key files.
 
-On Linux, port 25 requires a bind capability. After building the `neupmailer` executable and installing the Supervisor config, run `sudo ./enable-smtp-port25.sh` from the deployed mailer directory. The script grants the capability and discovers the Supervisor program name from its config, so it does not depend on the generated program ID.
+On Linux, port 25 requires a bind capability. After building the `neupmailer` executable and installing the Supervisor config, run `sudo ./enable-smtp.sh` from the deployed mailer directory. The script creates `_cert/fullchain.pem` and `_cert/privkey.pem` if either is missing, configures their paths in the matching Supervisor program, grants the low-port capability, and restarts the service.
 
 ## Generate Mail Keys
 
@@ -35,8 +35,8 @@ chmod 600 mail.private.key
 
 ```sh
 MAILER_ADDR=:6245
-SMTP_TLS_CERT_FILE=/etc/letsencrypt/live/mail.example.com/fullchain.pem
-SMTP_TLS_KEY_FILE=/etc/letsencrypt/live/mail.example.com/privkey.pem
+SMTP_TLS_CERT_FILE=/path/to/neup.mailer/_cert/fullchain.pem
+SMTP_TLS_KEY_FILE=/path/to/neup.mailer/_cert/privkey.pem
 MAILER_SECURITY_VALIDATE_URL=https://neupgroup.com/mail/bridge/api.v1/security/validate
 MAILER_LOG_RECEIVE_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logReceive.ts
 MAILER_LOG_SEND_URL=https://neupgroup.com/mail/bridge/api.v1/mailer/logSend.ts
@@ -65,7 +65,7 @@ IMAP_MAILBOX=INBOX
 IMAP_LIMIT=50
 ```
 
-Inbound SMTP advertises `STARTTLS` after `EHLO`. If a client sends a message without negotiating TLS, the mailer stores it in `emails/rejected`, pushes the rejection record to the app, and returns a permanent `550`; it never delivers that message as accepted mail. Set `SMTP_TLS_CERT_FILE` and `SMTP_TLS_KEY_FILE` to the certificate chain and private key for the SMTP hostname before starting the service. Outbound SMTP on ports other than `465` also requires STARTTLS; `SMTP_TLS=true` or port `465` uses implicit TLS.
+Inbound SMTP advertises `STARTTLS` after `EHLO`. If a client sends a message without negotiating TLS, the mailer stores it in `emails/rejected`, pushes the rejection record to the app, and returns a permanent `550`; it never delivers that message as accepted mail. `enable-smtp.sh` generates a self-signed certificate using `SMTP_TLS_HOSTNAME` or `hostname -f` when certificate files are missing. Use a publicly trusted certificate with the same paths for production mail delivery. Outbound SMTP on ports other than `465` also requires STARTTLS; `SMTP_TLS=true` or port `465` uses implicit TLS.
 
 If `MAILER_API_TOKEN` is set, application requests must send:
 

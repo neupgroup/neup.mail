@@ -15,6 +15,7 @@ import {
   RefreshCw,
   Search,
   Send,
+  ShieldAlert,
   Tag,
   Trash2,
 } from "lucide-react"
@@ -63,17 +64,19 @@ export function Mail({
   const [mail, setMail] = useMail()
   const searchInputRef = React.useRef<HTMLInputElement>(null)
 
+  const standardMails = React.useMemo(() => mails.filter((item) => item.folder !== "unaccepted"), [mails])
+  const unacceptedMails = React.useMemo(() => mails.filter((item) => item.folder === "unaccepted"), [mails])
   const inboxMails = React.useMemo(
-    () => mails.filter((item) => item.direction !== "outgoing" && item.spam == null),
-    [mails],
+    () => standardMails.filter((item) => item.direction !== "outgoing" && item.spam == null),
+    [standardMails],
   )
   const scamMails = React.useMemo(
-    () => mails.filter((item) => item.direction !== "outgoing" && item.spam != null),
-    [mails],
+    () => standardMails.filter((item) => item.direction !== "outgoing" && item.spam != null),
+    [standardMails],
   )
-  const draftMails = React.useMemo(() => mails.filter((item) => item.folder === "drafts"), [mails])
-  const sentMails = React.useMemo(() => mails.filter((item) => item.direction === "outgoing" && item.folder !== "drafts"), [mails])
-  const folderMails = activeFolder === "Sent" ? sentMails : activeFolder === "Drafts" ? draftMails : activeFolder === "Scam" ? scamMails : activeFolder === "All Mail" ? mails : inboxMails
+  const draftMails = React.useMemo(() => standardMails.filter((item) => item.folder === "drafts"), [standardMails])
+  const sentMails = React.useMemo(() => standardMails.filter((item) => item.direction === "outgoing" && item.folder !== "drafts"), [standardMails])
+  const folderMails = activeFolder === "Sent" ? sentMails : activeFolder === "Drafts" ? draftMails : activeFolder === "Scam" ? scamMails : activeFolder === "Unaccepted" ? unacceptedMails : activeFolder === "All Mail" ? standardMails : inboxMails
   const unreadCount = React.useMemo(() => inboxMails.filter((item) => !item.read).length, [inboxMails])
   const updatesCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("updates")).length, [inboxMails])
   const promotionsCount = React.useMemo(() => inboxMails.filter((m) => m.labels.includes("promotions")).length, [inboxMails])
@@ -248,6 +251,12 @@ export function Mail({
                   title: "Scam",
                   label: "",
                   icon: ArchiveX,
+                  variant: "ghost",
+                },
+                {
+                  title: "Unaccepted",
+                  label: unacceptedMails.length ? unacceptedMails.length.toString() : "",
+                  icon: ShieldAlert,
                   variant: "ghost",
                 },
                 {

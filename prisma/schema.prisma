@@ -145,6 +145,7 @@ model EmailMessageUnaccepted {
   to          String[]
   reason      String                           @db.VarChar(128)
   identifier  String                           @unique
+  receivedAt  DateTime                         @default(now()) @map("received_at")
 
   @@map("emails_messages_unaccepted")
 }

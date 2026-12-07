@@ -142,13 +142,14 @@ type queuedEmail struct {
 }
 
 type unacceptedEmailRequest struct {
-	Identifier  string   `json:"identifier"`
-	Disposition string   `json:"disposition"`
-	Summary     string   `json:"summary"`
-	Body        string   `json:"body"`
-	From        string   `json:"from"`
-	To          []string `json:"to"`
-	Reason      string   `json:"reason"`
+	Identifier  string    `json:"identifier"`
+	Disposition string    `json:"disposition"`
+	Summary     string    `json:"summary"`
+	Body        string    `json:"body"`
+	From        string    `json:"from"`
+	To          []string  `json:"to"`
+	Reason      string    `json:"reason"`
+	ReceivedAt  time.Time `json:"receivedAt"`
 }
 
 type pendingEmail struct {
@@ -687,7 +688,7 @@ func (s *server) deliverUnacceptedEmail(path string, email queuedEmail) error {
 	if strings.TrimSpace(s.cfg.mailReceiveKey) == "" {
 		return errors.New("MAILER_RECEIVE_PRIVATE_KEY is not configured")
 	}
-	payload, err := json.Marshal(unacceptedEmailRequest{Identifier: email.ID, Disposition: email.Disposition, Summary: email.Summary, Body: email.Body, From: email.From, To: email.To, Reason: email.Reason})
+	payload, err := json.Marshal(unacceptedEmailRequest{Identifier: email.ID, Disposition: email.Disposition, Summary: email.Summary, Body: email.Body, From: email.From, To: email.To, Reason: email.Reason, ReceivedAt: email.ReceivedAt})
 	if err != nil {
 		return err
 	}

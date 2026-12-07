@@ -1,0 +1,2 @@
+ALTER TABLE "emails_messages_unaccepted"
+ADD COLUMN "received_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

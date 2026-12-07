@@ -241,7 +241,7 @@ export function MailDisplay({ mail, onEditDraft }: MailDisplayProps) {
             {mail.subject}
           </h2>
           <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-            {mail.folder === "drafts" ? "Draft" : mail.direction === "outgoing" ? "Sent" : "Inbox"}
+            {mail.folder === "unaccepted" ? "Unaccepted" : mail.folder === "drafts" ? "Draft" : mail.direction === "outgoing" ? "Sent" : "Inbox"}
           </span>
           {mail.folder === "drafts" && onEditDraft && (
             <Button type="solid" variant="primary" size="sm" onClick={() => onEditDraft(mail)}>
@@ -258,6 +258,12 @@ export function MailDisplay({ mail, onEditDraft }: MailDisplayProps) {
             <span className="sr-only">Open in new window</span>
           </Button>
         </div>
+        {mail.folder === "unaccepted" && (
+          <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p className="font-semibold">{mail.unacceptedDisposition === "reject" ? "Rejected" : "Quarantined"}</p>
+            <p className="mt-1">{mail.unacceptedReason}</p>
+          </div>
+        )}
         <div className="flex items-start">
           <div className="flex min-w-0 items-start gap-4 text-sm">
             <Avatar className="h-10 w-10">

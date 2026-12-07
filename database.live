@@ -94,6 +94,7 @@ Fields:
 > to: string array;
 > reason: varchar(128);
 > identifier: string, unique;
+> received_at: timestamp, default: current_timestamp;
 
 Table: mailbox, Model: Mailbox
 Fields:

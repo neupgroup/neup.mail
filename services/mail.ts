@@ -33,7 +33,9 @@ type Mail = {
   summary?: string | null;
   spam?: SpamAssessment | null;
   direction?: "incoming" | "outgoing";
-  folder?: "drafts";
+  folder?: "drafts" | "unaccepted";
+  unacceptedDisposition?: "quarrantine" | "reject";
+  unacceptedReason?: string;
   meta?: unknown;
   senderImage?: string | null;
 };
@@ -313,7 +315,7 @@ export async function getMails(): Promise<Mail[]> {
   const authToken = (await cookies()).get("auth")?.value;
   const activeAccount = await getOrCreateActiveAccount(authToken);
 
-  const [mailBodies, emailMessages, identities, draftMessages] = await Promise.all([
+  const [mailBodies, emailMessages, identities, draftMessages, unacceptedMessages] = await Promise.all([
     prisma.mailBody.findMany({
       include: { mailbox: true },
       orderBy: { doneOn: "desc" },
@@ -323,6 +325,7 @@ export async function getMails(): Promise<Mail[]> {
     activeAccount
       ? prisma.draftEmailMessage.findMany({ where: { accountId: activeAccount.id } })
       : Promise.resolve([]),
+    prisma.emailMessageUnaccepted.findMany({ orderBy: { id: "desc" } }),
   ]);
 
   const legacyMails = await Promise.all(mailBodies.map(async (mail) => {
@@ -393,7 +396,29 @@ export async function getMails(): Promise<Mail[]> {
     };
   }));
 
-  return [...legacyMails, ...savedEmails, ...drafts].map((mail) => applyIdentity(mail, identities)).sort(
+  const unacceptedMails = await Promise.all(unacceptedMessages.map(async (message) => {
+    const body = await renderInboundMailBody(message.body);
+    return {
+      id: message.id,
+      name: message.fromAddress,
+      email: message.fromAddress,
+      subject: message.summary || "Unaccepted email",
+      text: body.text,
+      body: body.html,
+      date: message.receivedAt.toISOString(),
+      read: true,
+      labels: ["unaccepted", message.disposition === "reject" ? "rejected" : "quarantined"],
+      attachments: [],
+      recipients: message.to,
+      direction: "incoming" as const,
+      folder: "unaccepted" as const,
+      unacceptedDisposition: message.disposition,
+      unacceptedReason: message.reason,
+      senderImage: null,
+    };
+  }));
+
+  return [...legacyMails, ...savedEmails, ...drafts, ...unacceptedMails].map((mail) => applyIdentity(mail, identities)).sort(
     (first, second) => Date.parse(second.date) - Date.parse(first.date),
   );
 }
@@ -499,9 +524,10 @@ function extractSubjectTopics(subject: string) {
 
 // getMailById returns one stored message with its MIME-rendered body and raw source.
 export async function getMailById(id: string): Promise<MailDetail | null> {
-  const [legacyMail, savedEmail, identities] = await Promise.all([
+  const [legacyMail, savedEmail, unacceptedEmail, identities] = await Promise.all([
     prisma.mailBody.findUnique({ where: { id }, include: { mailbox: true } }),
     prisma.emailMessage.findUnique({ where: { id } }),
+    prisma.emailMessageUnaccepted.findUnique({ where: { id } }),
     prisma.identity.findMany({ select: { email: true, name: true, image: true } }),
   ]);
 
@@ -521,6 +547,29 @@ export async function getMailById(id: string): Promise<MailDetail | null> {
       labels,
       attachments: legacyMail.attachments,
       recipients: getRecipientsFromTags(legacyMail.tags),
+      senderImage: null,
+    }, identities);
+  }
+
+  if (!savedEmail && unacceptedEmail) {
+    const body = await renderInboundMailBody(unacceptedEmail.body);
+    return applyIdentity({
+      id: unacceptedEmail.id,
+      name: unacceptedEmail.fromAddress,
+      email: unacceptedEmail.fromAddress,
+      subject: unacceptedEmail.summary || "Unaccepted email",
+      text: body.text,
+      body: body.html,
+      rawBody: unacceptedEmail.body,
+      date: unacceptedEmail.receivedAt.toISOString(),
+      read: true,
+      labels: ["unaccepted", unacceptedEmail.disposition === "reject" ? "rejected" : "quarantined"],
+      attachments: [],
+      recipients: unacceptedEmail.to,
+      direction: "incoming" as const,
+      folder: "unaccepted" as const,
+      unacceptedDisposition: unacceptedEmail.disposition,
+      unacceptedReason: unacceptedEmail.reason,
       senderImage: null,
     }, identities);
   }

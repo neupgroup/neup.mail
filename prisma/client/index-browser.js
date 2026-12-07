@@ -209,7 +209,8 @@ exports.Prisma.EmailMessageUnacceptedScalarFieldEnum = {
   fromAddress: 'fromAddress',
   to: 'to',
   reason: 'reason',
-  identifier: 'identifier'
+  identifier: 'identifier',
+  receivedAt: 'receivedAt'
 };
 
 exports.Prisma.MailboxScalarFieldEnum = {

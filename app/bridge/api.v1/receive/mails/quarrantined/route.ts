@@ -9,6 +9,7 @@ const quarantinedMailSchema = z.object({
   from: z.string().trim().min(1),
   to: z.array(z.string().trim().min(1)),
   reason: z.string().trim().min(1).max(128),
+  receivedAt: z.coerce.date().optional(),
 });
 
 // POST /bridge/api.v1/receive/mails/quarrantined stores quarantined mail separately.

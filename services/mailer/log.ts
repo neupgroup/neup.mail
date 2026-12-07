@@ -29,6 +29,7 @@ export type LogUnacceptedMailInput = {
   from: string;
   to: string[];
   reason: string;
+  receivedAt?: Date;
 };
 
 // logUnacceptedMail stores quarantined and rejected messages outside inbox mail.
@@ -43,6 +44,7 @@ export async function logUnacceptedMail(input: LogUnacceptedMailInput) {
       fromAddress: input.from,
       to: input.to,
       reason: input.reason.slice(0, 128),
+      receivedAt: input.receivedAt,
     },
     update: {
       disposition: input.disposition,
@@ -51,6 +53,7 @@ export async function logUnacceptedMail(input: LogUnacceptedMailInput) {
       fromAddress: input.from,
       to: input.to,
       reason: input.reason.slice(0, 128),
+      receivedAt: input.receivedAt,
     },
   });
 }

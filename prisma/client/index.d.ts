@@ -11051,6 +11051,7 @@ export namespace Prisma {
     fromAddress: string | null
     reason: string | null
     identifier: string | null
+    receivedAt: Date | null
   }
 
   export type EmailMessageUnacceptedMaxAggregateOutputType = {
@@ -11061,6 +11062,7 @@ export namespace Prisma {
     fromAddress: string | null
     reason: string | null
     identifier: string | null
+    receivedAt: Date | null
   }
 
   export type EmailMessageUnacceptedCountAggregateOutputType = {
@@ -11072,6 +11074,7 @@ export namespace Prisma {
     to: number
     reason: number
     identifier: number
+    receivedAt: number
     _all: number
   }
 
@@ -11084,6 +11087,7 @@ export namespace Prisma {
     fromAddress?: true
     reason?: true
     identifier?: true
+    receivedAt?: true
   }
 
   export type EmailMessageUnacceptedMaxAggregateInputType = {
@@ -11094,6 +11098,7 @@ export namespace Prisma {
     fromAddress?: true
     reason?: true
     identifier?: true
+    receivedAt?: true
   }
 
   export type EmailMessageUnacceptedCountAggregateInputType = {
@@ -11105,6 +11110,7 @@ export namespace Prisma {
     to?: true
     reason?: true
     identifier?: true
+    receivedAt?: true
     _all?: true
   }
 
@@ -11189,6 +11195,7 @@ export namespace Prisma {
     to: string[]
     reason: string
     identifier: string
+    receivedAt: Date
     _count: EmailMessageUnacceptedCountAggregateOutputType | null
     _min: EmailMessageUnacceptedMinAggregateOutputType | null
     _max: EmailMessageUnacceptedMaxAggregateOutputType | null
@@ -11217,6 +11224,7 @@ export namespace Prisma {
     to?: boolean
     reason?: boolean
     identifier?: boolean
+    receivedAt?: boolean
   }, ExtArgs["result"]["emailMessageUnaccepted"]>
 
   export type EmailMessageUnacceptedSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11228,6 +11236,7 @@ export namespace Prisma {
     to?: boolean
     reason?: boolean
     identifier?: boolean
+    receivedAt?: boolean
   }, ExtArgs["result"]["emailMessageUnaccepted"]>
 
   export type EmailMessageUnacceptedSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11239,6 +11248,7 @@ export namespace Prisma {
     to?: boolean
     reason?: boolean
     identifier?: boolean
+    receivedAt?: boolean
   }, ExtArgs["result"]["emailMessageUnaccepted"]>
 
   export type EmailMessageUnacceptedSelectScalar = {
@@ -11250,9 +11260,10 @@ export namespace Prisma {
     to?: boolean
     reason?: boolean
     identifier?: boolean
+    receivedAt?: boolean
   }
 
-  export type EmailMessageUnacceptedOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "disposition" | "summary" | "body" | "fromAddress" | "to" | "reason" | "identifier", ExtArgs["result"]["emailMessageUnaccepted"]>
+  export type EmailMessageUnacceptedOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "disposition" | "summary" | "body" | "fromAddress" | "to" | "reason" | "identifier" | "receivedAt", ExtArgs["result"]["emailMessageUnaccepted"]>
 
   export type $EmailMessageUnacceptedPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "EmailMessageUnaccepted"
@@ -11266,6 +11277,7 @@ export namespace Prisma {
       to: string[]
       reason: string
       identifier: string
+      receivedAt: Date
     }, ExtArgs["result"]["emailMessageUnaccepted"]>
     composites: {}
   }
@@ -11697,6 +11709,7 @@ export namespace Prisma {
     readonly to: FieldRef<"EmailMessageUnaccepted", 'String[]'>
     readonly reason: FieldRef<"EmailMessageUnaccepted", 'String'>
     readonly identifier: FieldRef<"EmailMessageUnaccepted", 'String'>
+    readonly receivedAt: FieldRef<"EmailMessageUnaccepted", 'DateTime'>
   }
 
 
@@ -15502,7 +15515,8 @@ export namespace Prisma {
     fromAddress: 'fromAddress',
     to: 'to',
     reason: 'reason',
-    identifier: 'identifier'
+    identifier: 'identifier',
+    receivedAt: 'receivedAt'
   };
 
   export type EmailMessageUnacceptedScalarFieldEnum = (typeof EmailMessageUnacceptedScalarFieldEnum)[keyof typeof EmailMessageUnacceptedScalarFieldEnum]
@@ -16262,6 +16276,7 @@ export namespace Prisma {
     to?: StringNullableListFilter<"EmailMessageUnaccepted">
     reason?: StringFilter<"EmailMessageUnaccepted"> | string
     identifier?: StringFilter<"EmailMessageUnaccepted"> | string
+    receivedAt?: DateTimeFilter<"EmailMessageUnaccepted"> | Date | string
   }
 
   export type EmailMessageUnacceptedOrderByWithRelationInput = {
@@ -16273,6 +16288,7 @@ export namespace Prisma {
     to?: SortOrder
     reason?: SortOrder
     identifier?: SortOrder
+    receivedAt?: SortOrder
   }
 
   export type EmailMessageUnacceptedWhereUniqueInput = Prisma.AtLeast<{
@@ -16287,6 +16303,7 @@ export namespace Prisma {
     fromAddress?: StringFilter<"EmailMessageUnaccepted"> | string
     to?: StringNullableListFilter<"EmailMessageUnaccepted">
     reason?: StringFilter<"EmailMessageUnaccepted"> | string
+    receivedAt?: DateTimeFilter<"EmailMessageUnaccepted"> | Date | string
   }, "id" | "identifier">
 
   export type EmailMessageUnacceptedOrderByWithAggregationInput = {
@@ -16298,6 +16315,7 @@ export namespace Prisma {
     to?: SortOrder
     reason?: SortOrder
     identifier?: SortOrder
+    receivedAt?: SortOrder
     _count?: EmailMessageUnacceptedCountOrderByAggregateInput
     _max?: EmailMessageUnacceptedMaxOrderByAggregateInput
     _min?: EmailMessageUnacceptedMinOrderByAggregateInput
@@ -16315,6 +16333,7 @@ export namespace Prisma {
     to?: StringNullableListFilter<"EmailMessageUnaccepted">
     reason?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
     identifier?: StringWithAggregatesFilter<"EmailMessageUnaccepted"> | string
+    receivedAt?: DateTimeWithAggregatesFilter<"EmailMessageUnaccepted"> | Date | string
   }
 
   export type MailboxWhereInput = {
@@ -17113,6 +17132,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedCreatetoInput | string[]
     reason: string
     identifier: string
+    receivedAt?: Date | string
   }
 
   export type EmailMessageUnacceptedUncheckedCreateInput = {
@@ -17124,6 +17144,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedCreatetoInput | string[]
     reason: string
     identifier: string
+    receivedAt?: Date | string
   }
 
   export type EmailMessageUnacceptedUpdateInput = {
@@ -17135,6 +17156,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedUpdatetoInput | string[]
     reason?: StringFieldUpdateOperationsInput | string
     identifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmailMessageUnacceptedUncheckedUpdateInput = {
@@ -17146,6 +17168,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedUpdatetoInput | string[]
     reason?: StringFieldUpdateOperationsInput | string
     identifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmailMessageUnacceptedCreateManyInput = {
@@ -17157,6 +17180,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedCreatetoInput | string[]
     reason: string
     identifier: string
+    receivedAt?: Date | string
   }
 
   export type EmailMessageUnacceptedUpdateManyMutationInput = {
@@ -17168,6 +17192,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedUpdatetoInput | string[]
     reason?: StringFieldUpdateOperationsInput | string
     identifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmailMessageUnacceptedUncheckedUpdateManyInput = {
@@ -17179,6 +17204,7 @@ export namespace Prisma {
     to?: EmailMessageUnacceptedUpdatetoInput | string[]
     reason?: StringFieldUpdateOperationsInput | string
     identifier?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MailboxCreateInput = {
@@ -18027,6 +18053,7 @@ export namespace Prisma {
     to?: SortOrder
     reason?: SortOrder
     identifier?: SortOrder
+    receivedAt?: SortOrder
   }
 
   export type EmailMessageUnacceptedMaxOrderByAggregateInput = {
@@ -18037,6 +18064,7 @@ export namespace Prisma {
     fromAddress?: SortOrder
     reason?: SortOrder
     identifier?: SortOrder
+    receivedAt?: SortOrder
   }
 
   export type EmailMessageUnacceptedMinOrderByAggregateInput = {
@@ -18047,6 +18075,7 @@ export namespace Prisma {
     fromAddress?: SortOrder
     reason?: SortOrder
     identifier?: SortOrder
+    receivedAt?: SortOrder
   }
 
   export type EnumEmailMessageUnacceptedDispositionWithAggregatesFilter<$PrismaModel = never> = {

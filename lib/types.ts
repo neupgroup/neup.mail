@@ -13,7 +13,9 @@ export type Mail = {
   summary?: string | null
   spam?: { likeliness: 'low' | 'mid' | 'high' } | null
   direction?: "incoming" | "outgoing"
-  folder?: "drafts"
+  folder?: "drafts" | "unaccepted"
+  unacceptedDisposition?: "quarrantine" | "reject"
+  unacceptedReason?: string
   senderImage?: string | null
 }
 

@@ -81,7 +81,7 @@ if [[ -n "$service_user" ]]; then
 else
 	certificate_owner="$(stat -c '%U:%G' "$BINARY_PATH")"
 fi
-sudo chown "$certificate_owner" "$CERT_FILE" "$KEY_FILE"
+sudo chown "$certificate_owner" "$CERT_DIR" "$CERT_FILE" "$KEY_FILE"
 sudo chmod 750 "$CERT_DIR"
 sudo chmod 644 "$CERT_FILE"
 sudo chmod 640 "$KEY_FILE"

@@ -311,10 +311,6 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 			startTLSReady = false
 			from, recipients = "", nil
 		case strings.HasPrefix(upper, "MAIL FROM:"):
-			if !tlsActive {
-				writeSMTPResponse(conn, "530 5.7.0 Must issue STARTTLS first")
-				continue
-			}
 			from = parseSMTPPath(command[len("MAIL FROM:"):])
 			recipients = nil
 			writeSMTPResponse(conn, "250 sender accepted")
@@ -339,6 +335,18 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 				continue
 			}
 			message.From, message.To = from, recipients
+			if !tlsActive {
+				message.Disposition = "reject"
+				message.Reason = "Message rejected because the SMTP session did not negotiate STARTTLS."
+				if err := s.saveUnacceptedEmail(message, "reject", message.Reason); err != nil {
+					log.Printf("save plaintext SMTP rejection failed: %v", err)
+					writeSMTPResponse(conn, "451 temporary delivery failure")
+					return
+				}
+				writeSMTPResponse(conn, "550 5.7.0 message rejected: STARTTLS is required")
+				from, recipients = "", nil
+				continue
+			}
 			decision, err := evaluateDMARC(context.Background(), peerIP, from, raw)
 			if err != nil {
 				decision.Disposition = "defer"

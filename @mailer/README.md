@@ -65,7 +65,7 @@ IMAP_MAILBOX=INBOX
 IMAP_LIMIT=50
 ```
 
-Inbound SMTP advertises `STARTTLS` after `EHLO` and rejects `MAIL FROM` until TLS is active. Set `SMTP_TLS_CERT_FILE` and `SMTP_TLS_KEY_FILE` to the certificate chain and private key for the SMTP hostname before starting the service. Outbound SMTP on ports other than `465` also requires STARTTLS; `SMTP_TLS=true` or port `465` uses implicit TLS.
+Inbound SMTP advertises `STARTTLS` after `EHLO`. If a client sends a message without negotiating TLS, the mailer stores it in `emails/rejected`, pushes the rejection record to the app, and returns a permanent `550`; it never delivers that message as accepted mail. Set `SMTP_TLS_CERT_FILE` and `SMTP_TLS_KEY_FILE` to the certificate chain and private key for the SMTP hostname before starting the service. Outbound SMTP on ports other than `465` also requires STARTTLS; `SMTP_TLS=true` or port `465` uses implicit TLS.
 
 If `MAILER_API_TOKEN` is set, application requests must send:
 
@@ -109,7 +109,7 @@ When deployed behind the Neup.Mail base path, the same handlers are available at
 
 These endpoints list, read, or delete pending files in `MAILER_EMAIL_QUEUE_DIR`. `DELETE /bridge/api.v1/mailer/mails/{identifier}` removes a queue item after the Next.js app has saved it to the database. Timestamps use RFC3339; an optional `=<identifier>` adds an inclusive ID tie-breaker at that timestamp. Responses use `{ "status": true, "result": ... }`. The Next.js app reads this list from `https://neupgroup.com/mailer/mails` and removes each item from the mailer after its database save succeeds.
 
-Inbound SMTP messages arrive on port `25` over a required STARTTLS connection. The mailer accepts `RCPT TO` provisionally and reads the full `DATA` only after TLS negotiation. Accepted messages are immediately POSTed to Next.js at `/bridge/api.v1/receive/mails`; quarantined messages go to `/bridge/api.v1/receive/mails/quarrantined`; rejected messages go to `/bridge/api.v1/receive/mails/rejected`. The mailer sends the SMTP response after the message is durably queued locally. Queue files are retried every five minutes and removed after Next.js responds with `{ "status": "received" }`.
+Inbound SMTP messages arrive on port `25`. The mailer advertises STARTTLS and immediately POSTs accepted messages to Next.js at `/bridge/api.v1/receive/mails`; quarantined messages go to `/bridge/api.v1/receive/mails/quarrantined`; rejected messages go to `/bridge/api.v1/receive/mails/rejected`. A message sent without STARTTLS is saved to the rejected queue and receives a permanent `550` response. The mailer sends the SMTP response after the message is durably queued locally. Queue files are retried every five minutes and removed after Next.js responds with `{ "status": "received" }`.
 
 The mailer uses `disposition` values `accept`, `quarrantine`, `reject`, and `defer`. Quarantined and rejected messages are queued under `MAILER_EMAIL_QUEUE_DIR/quarantined` and `MAILER_EMAIL_QUEUE_DIR/rejected`, then saved to `emails_messages_unaccepted` through their matching receive endpoints. These records are separate from inbox, sent, and spam messages. `reject` is still refused during SMTP; `defer` asks the sending server to retry and is not stored.
 

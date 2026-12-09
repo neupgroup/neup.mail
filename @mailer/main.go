@@ -238,10 +238,19 @@ func main() {
 
 // listenSMTP accepts inbound SMTP connections on the configured port.
 func (s *server) listenSMTP() error {
+	if s.cfg.inboundTLSCertFile == "" {
+		log.Printf("inbound SMTP TLS certificate path is missing; set SMTP_TLS_CERT_FILE")
+	}
+	if s.cfg.inboundTLSKeyFile == "" {
+		log.Printf("inbound SMTP TLS private key path is missing; set SMTP_TLS_KEY_FILE")
+	}
 	certificate, err := tls.LoadX509KeyPair(s.cfg.inboundTLSCertFile, s.cfg.inboundTLSKeyFile)
 	if err != nil {
+		log.Printf("unable to load inbound SMTP TLS certificate %q and private key %q: %v", s.cfg.inboundTLSCertFile, s.cfg.inboundTLSKeyFile, err)
 		return fmt.Errorf("load inbound SMTP STARTTLS certificate and key: %w", err)
 	}
+	log.Printf("inbound SMTP TLS certificate and private key loaded from %q and %q", s.cfg.inboundTLSCertFile, s.cfg.inboundTLSKeyFile)
+	log.Printf("Keys are logged")
 	s.smtpTLSConfig = &tls.Config{
 		Certificates: []tls.Certificate{certificate},
 		MinVersion:   tls.VersionTLS12,

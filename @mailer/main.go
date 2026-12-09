@@ -349,6 +349,7 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 			}
 			decision, err := evaluateDMARC(context.Background(), peerIP, from, raw)
 			if err != nil {
+				log.Printf("inbound DMARC verification failed for peer %s, envelope sender %q: %v", peerIP, from, err)
 				decision.Disposition = "defer"
 			}
 			if decision.Disposition == "defer" {
@@ -507,9 +508,6 @@ func lookupDMARCPolicy(ctx context.Context, domain string) (dmarcPolicy, string,
 				return policy, candidate, true, nil
 			}
 			return policy, candidate, true, nil
-		}
-		if candidate != domain {
-			return dmarcPolicy{}, candidate, false, nil
 		}
 	}
 	return dmarcPolicy{}, "", false, nil

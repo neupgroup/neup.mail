@@ -350,12 +350,16 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 			decision, err := evaluateDMARC(context.Background(), peerIP, from, raw)
 			if err != nil {
 				log.Printf("inbound DMARC verification failed for peer %s, envelope sender %q: %v", peerIP, from, err)
-				decision.Disposition = "defer"
+				decision = dmarcDecision{
+					Disposition: "reject",
+					Reason:      "DMARC verification could not be completed; message retained for review. " + err.Error(),
+				}
 			}
 			if decision.Disposition == "defer" {
-				writeSMTPResponse(conn, "451 4.7.5 temporary DMARC verification failure; retry later")
-				from, recipients = "", nil
-				continue
+				decision = dmarcDecision{
+					Disposition: "reject",
+					Reason:      "DMARC verification could not be completed; message retained for review.",
+				}
 			}
 			message.Reason = decision.Reason
 			if decision.Disposition == "reject" {
@@ -365,12 +369,22 @@ func (s *server) handleSMTPConnection(conn net.Conn) {
 					writeSMTPResponse(conn, "451 temporary delivery failure")
 					return
 				}
-				writeSMTPResponse(conn, "550 5.7.1 message rejected by sender domain DMARC policy")
+				writeSMTPResponse(conn, "250 message accepted for review")
 				from, recipients = "", nil
 				continue
 			}
 			message.Disposition = decision.Disposition
 			message.From, message.To = from, recipients
+			if message.Disposition == "quarrantine" {
+				if err := s.saveUnacceptedEmail(message, "quarrantine", message.Reason); err != nil {
+					log.Printf("save quarantined email failed: %v", err)
+					writeSMTPResponse(conn, "451 temporary delivery failure")
+					return
+				}
+				writeSMTPResponse(conn, "250 message accepted for quarantine")
+				from, recipients = "", nil
+				continue
+			}
 			delivery, err := s.deliverOrQueue(message)
 			if err != nil {
 				log.Printf("queue received email failed: %v", err)
@@ -437,7 +451,7 @@ func evaluateDMARC(ctx context.Context, ip net.IP, envelopeFrom string, raw []by
 	spfAligned := false
 	if ip != nil && spfDomain != "" {
 		result, spfErr := spf.CheckHostWithSender(ip, spfDomain, envelopeFrom, spf.WithContext(ctx))
-		if spfErr != nil {
+		if spfErr != nil && !isSPFMatchError(spfErr) {
 			return dmarcDecision{}, spfErr
 		}
 		spfAligned = result == spf.Pass && dmarcDomainsAlign(fromDomain, spfDomain, policy.aspfRelaxed)
@@ -469,6 +483,16 @@ func evaluateDMARC(ctx context.Context, ip net.IP, envelopeFrom string, raw []by
 	default:
 		return dmarcDecision{Disposition: "accept"}, nil
 	}
+}
+
+// isSPFMatchError identifies the library's informational errors for matched SPF mechanisms.
+func isSPFMatchError(err error) bool {
+	return errors.Is(err, spf.ErrMatchedAll) ||
+		errors.Is(err, spf.ErrMatchedA) ||
+		errors.Is(err, spf.ErrMatchedIP) ||
+		errors.Is(err, spf.ErrMatchedMX) ||
+		errors.Is(err, spf.ErrMatchedPTR) ||
+		errors.Is(err, spf.ErrMatchedExists)
 }
 
 type dmarcPolicy struct {
